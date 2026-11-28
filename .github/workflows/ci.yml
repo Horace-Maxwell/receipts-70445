@@ -20,7 +20,9 @@ jobs:
       - run: ruff check receipts eval tests app.py
       - run: pytest
       - name: Re-score the stored midpoint answers (must still pass)
-        run: python -m eval.run --runs 3 --tag midpoint | tee /tmp/eval.txt && grep -q '"agent_passes": true' /tmp/eval.txt
+        run: |
+          python -m eval.run --runs 3 --tag midpoint | tee /tmp/eval.txt
+          grep -q '"agent_passes": true' /tmp/eval.txt
 
   docker:
     runs-on: ubuntu-latest
