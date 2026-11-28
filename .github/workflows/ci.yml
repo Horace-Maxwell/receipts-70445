@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check receipts eval tests app.py
+      - run: pytest
+      - name: Re-score the stored midpoint answers (must still pass)
+        run: python -m eval.run --runs 3 --tag midpoint | tee /tmp/eval.txt && grep -q '"agent_passes": true' /tmp/eval.txt
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t receipts .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name r receipts
+          for i in $(seq 1 20); do curl -fs localhost:8000/healthz && break; sleep 1; done
+          curl -fs localhost:8000/api/v1/briefs/NVDA | grep -q '"call"'

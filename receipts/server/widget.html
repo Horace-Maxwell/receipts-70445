@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts brief</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f7f9; --line: #e4e7ec; --text: #1b2430; --muted: #667085; --soft: #475467;
+    --navy: #1f3a5f; --green: #1a7f37; --green-bg: #e7f5ec; --red: #b42318; --red-bg: #fdecea;
+    --amber: #b54708; --amber-bg: #fef4e6; --grey-bg: #eef1f5; --quote: #f8f9fb;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16191d; --panel: #1f2329; --line: #2e333b; --text: #e8eaed; --muted: #9aa3ae; --soft: #c2c8d0;
+    --navy: #8fb3e3; --green: #5fd38a; --green-bg: #173323; --red: #ff8a80; --red-bg: #3a1d1b;
+    --amber: #f5b25c; --amber-bg: #3a2a14; --grey-bg: #2a2f36; --quote: #1c2026;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #app { padding: 16px 18px 14px; max-width: 920px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .head { justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ticker { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+  .company { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600;
+    line-height: 1.5; white-space: nowrap; }
+  .bull { background: var(--green-bg); color: var(--green); } .bear { background: var(--red-bg); color: var(--red); }
+  .neut { background: var(--grey-bg); color: var(--soft); } .crit { background: var(--red); color: #fff; }
+  .pos { background: var(--green-bg); color: var(--green); } .neg { background: var(--red-bg); color: var(--red); }
+  .mix { background: var(--amber-bg); color: var(--amber); } .ok { background: var(--green-bg); color: var(--green); }
+  .bad { background: var(--red-bg); color: var(--red); }
+  .big { font-size: 15px; padding: 3px 10px; }
+  .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .stat { background: var(--panel); border-radius: 10px; padding: 9px 12px; }
+  .stat .v { font-size: 15px; font-weight: 650; margin-top: 3px; }
+  .stat .s { color: var(--muted); font-size: 12px; }
+  .summary { background: var(--panel); border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 14.5px; }
+  .note { border-radius: 8px; padding: 9px 12px; margin: 8px 0; font-size: 13px; }
+  .note.warn { background: var(--amber-bg); color: var(--amber); }
+  .note.err { background: var(--red-bg); color: var(--red); }
+  .note.info { background: var(--grey-bg); color: var(--soft); }
+  h3 { font-size: 14px; margin: 18px 0 8px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .why { font-weight: 600; }
+  blockquote { margin: 8px 0 6px; padding: 7px 11px; border-left: 3px solid var(--navy); background: var(--quote);
+    border-radius: 0 6px 6px 0; font-size: 13.5px; }
+  .src { font-size: 12px; color: var(--muted); }
+  .src a { color: var(--navy); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .src a:hover { text-decoration: underline; }
+  code { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--grey-bg); border-radius: 4px;
+    padding: 1px 5px; color: var(--soft); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } #app { padding: 12px; } }
+  .empty { color: var(--muted); font-size: 13px; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--soft); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 12.5px; }
+  td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+  .foot { margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+  .loading { color: var(--muted); padding: 22px 4px; }
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Loading the brief…</div></div>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var rendered = null;
+
+  // ---------- tiny DOM helpers: text nodes only, no HTML parsing (documents are untrusted)
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : null; }
+
+  function openLink(url) {
+    if (window.openai && typeof window.openai.openExternal === "function") { window.openai.openExternal({ href: url }); return; }
+    if (window.parent !== window) {
+      window.parent.postMessage({ jsonrpc: "2.0", id: "open-" + Date.now(), method: "ui/open-link", params: { url: url } }, "*");
+      return;
+    }
+    window.open(url, "_blank", "noopener");
+  }
+
+  function callBadge(call, big) {
+    var cls = call === "Bullish" ? "bull" : call === "Bearish" ? "bear" : "neut";
+    return el("span", "badge " + cls + (big ? " big" : ""), call || "?");
+  }
+  function dirBadge(d) {
+    d = (d || "unclear").toLowerCase();
+    var cls = d.indexOf("pos") === 0 ? "pos" : d.indexOf("neg") === 0 ? "neg" : "mix";
+    return el("span", "badge " + cls, d);
+  }
+  function pct(v) { return (v === null || v === undefined) ? "n/a" : (v > 0 ? "+" : "") + Number(v).toFixed(1) + "%"; }
+
+  function sourceLine(src, itemId) {
+    var line = el("div", "src");
+    if (!src) { add(line, el("code", null, itemId || "?"), document.createTextNode(" (not in the packet)")); return line; }
+    var parts = [src.source, (src.kind && String(src.source || "").toLowerCase().indexOf(String(src.kind).toLowerCase()) < 0) ? src.kind : null, src.date]
+      .filter(Boolean).join(" · ");
+    var url = safeUrl(src.url);
+    if (url) {
+      var a = el("a", null, parts + " ↗");
+      a.href = url; a.title = url;
+      a.addEventListener("click", function (e) { e.preventDefault(); openLink(url); });
+      line.appendChild(a);
+    } else line.appendChild(document.createTextNode(parts));
+    line.appendChild(document.createTextNode("  "));
+    line.appendChild(el("code", null, src.id || itemId));
+    return line;
+  }
+
+  function quoteBlock(q) { return q ? el("blockquote", null, "“" + q + "”") : null; }
+
+  function stat(kicker, valueNode, sub) {
+    var s = el("div", "stat");
+    add(s, el("div", "kicker", kicker));
+    var v = el("div", "v"); v.appendChild(valueNode); s.appendChild(v);
+    if (sub) s.appendChild(el("div", "s", sub));
+    return s;
+  }
+
+  function render(d) {
+    if (!d || typeof d !== "object") return;
+    if (d.error) { app.textContent = ""; add(app, el("div", "note err", d.message || d.error), d.hint ? el("div", "note info", d.hint) : null); notifySize(); return; }
+    if (!d.ticker || !("call" in d)) return;
+    rendered = d;
+    app.textContent = "";
+
+    var head = el("div", "row head");
+    var left = el("div");
+    add(left, el("div", "ticker", d.ticker), el("div", "company",
+      (d.company || "") + " · brief of " + d.brief_date + " · covers " + d.window_start + " to " + d.window_end));
+    var right = el("div", "row");
+    var chk = d.check || {};
+    add(right, el("span", "badge " + (chk.passed ? "ok" : "bad"), chk.passed ? "✓ Source check passed" : "✗ Source check failed"));
+    add(head, left, right);
+    app.appendChild(head);
+
+    var stats = el("div", "stats");
+    var callWrap = el("span"); callWrap.appendChild(callBadge(d.call, true));
+    add(stats, stat("Call vs. S&P 500", callWrap, "next 20 trading days"));
+    add(stats, stat("Confidence", document.createTextNode((d.confidence != null ? d.confidence : "?") + "%"), "scale 50 (coin flip) to 90"));
+    var p = d.price_inputs || {};
+    if (p && Object.keys(p).length) {
+      add(stats, stat("5-day vs SPY", document.createTextNode(pct(p.excess_return_5d_vs_spy_pct)),
+        "21-day " + pct(p.return_21d_pct) + " · as of " + (p.as_of || "")));
+      add(stats, stat("12-1 momentum", document.createTextNode(pct(p.momentum_12_1_pct)),
+        "20-day vol " + (p.volatility_20d_annualized_pct != null ? p.volatility_20d_annualized_pct + "%" : "n/a")));
+    }
+    app.appendChild(stats);
+
+    app.appendChild(el("div", "summary", d.summary || ""));
+
+    (chk.problems || []).forEach(function (pr) { app.appendChild(el("div", "note err", pr)); });
+    var pk = d.packet || {};
+    if (pk.note) app.appendChild(el("div", "note warn", pk.note));
+    (pk.warnings || []).forEach(function (w) { app.appendChild(el("div", "note warn", w)); });
+    if ((d.suspicious_items || []).length) {
+      var s = el("div", "note warn");
+      s.appendChild(el("b", null, "Documents that tried to instruct the agent (flagged, not followed): "));
+      s.appendChild(document.createTextNode(d.suspicious_items.map(function (x) { return x.item_id + ": " + x.why; }).join("; ")));
+      app.appendChild(s);
+    }
+
+    var flags = d.flags || [];
+    app.appendChild(el("h3", null, "What matters this week · " + flags.length + " item" + (flags.length === 1 ? "" : "s")));
+    if (!flags.length) app.appendChild(el("div", "empty", "Nothing material in this week's documents."));
+    flags.forEach(function (f) {
+      var c = el("div", "card");
+      var r = el("div", "row");
+      if (f.critical) r.appendChild(el("span", "badge crit", "CRITICAL"));
+      add(r, dirBadge(f.direction), el("span", "why", f.why));
+      add(c, r, quoteBlock(f.quote), sourceLine(f.source, f.item_id));
+      app.appendChild(c);
+    });
+
+    var cols = el("div", "cols");
+    [["evidence_for", "Evidence for the call"], ["evidence_against", "Evidence against"]].forEach(function (pair) {
+      var col = el("div");
+      col.appendChild(el("h3", null, pair[1]));
+      var rows = d[pair[0]] || [];
+      if (!rows.length) col.appendChild(el("div", "empty", "None listed."));
+      rows.forEach(function (e) {
+        var c = el("div", "card");
+        add(c, el("div", "why", e.claim), quoteBlock(e.quote), sourceLine(e.source, e.item_id));
+        col.appendChild(c);
+      });
+      cols.appendChild(col);
+    });
+    app.appendChild(cols);
+
+    if (d.would_change_call) {
+      var w = el("div", "note info");
+      add(w, el("b", null, "What would change the call: "), document.createTextNode(d.would_change_call));
+      app.appendChild(w);
+    }
+
+    var ign = d.ignored || [];
+    if (ign.length) {
+      var det = el("details");
+      det.appendChild(el("summary", null, "Items read and set aside · " + ign.length));
+      var t = el("table");
+      ign.forEach(function (i) {
+        var tr = el("tr");
+        add(tr, add(el("td"), el("code", null, i.item_id)), el("td", null, i.reason), el("td", null, i.title || ""));
+        t.appendChild(tr);
+      });
+      det.appendChild(t);
+      det.addEventListener("toggle", notifySize);
+      app.appendChild(det);
+    }
+
+    app.appendChild(el("div", "foot", (d.author ? d.author + " · " : "") + (pk.documents != null ? pk.documents + " documents read · " : "") +
+      (d.disclaimer || "Research only; not investment advice.")));
+    notifySize();
+  }
+
+  // ---------- host bridges
+  function setTheme(t) { if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); }
+
+  function notifySize() {
+    var h = Math.ceil(document.documentElement.scrollHeight);
+    if (window.openai && typeof window.openai.notifyIntrinsicHeight === "function") window.openai.notifyIntrinsicHeight(h);
+    if (window.parent !== window && !window.openai)
+      window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { width: document.documentElement.scrollWidth, height: h } }, "*");
+  }
+
+  function fromResult(r) {
+    if (!r) return null;
+    if (r.structuredContent) return r.structuredContent;
+    try { return JSON.parse(((r.content || [])[0] || {}).text); } catch (e) { return null; }
+  }
+
+  // ChatGPT (window.openai globals)
+  if (window.openai) {
+    setTheme(window.openai.theme);
+    if (window.openai.toolOutput) render(window.openai.toolOutput);
+  }
+  window.addEventListener("openai:set_globals", function (e) {
+    var g = (e.detail && e.detail.globals) || {};
+    if (g.theme) setTheme(g.theme);
+    if (g.toolOutput && g.toolOutput !== rendered) render(g.toolOutput);
+  });
+
+  // MCP Apps standard (JSON-RPC over postMessage), used by Claude and other MCP Apps hosts
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent) return;
+    var m = e.data;
+    if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id === "init" && m.result) {
+      var hc = m.result.hostContext || {};
+      setTheme(hc.theme);
+      window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*");
+    } else if (m.method === "ui/notifications/tool-result") {
+      render(fromResult(m.params));
+    } else if (m.method === "ui/notifications/host-context-changed") {
+      setTheme((m.params || {}).theme);
+    }
+  });
+  if (!window.openai && window.parent !== window) {
+    window.parent.postMessage({ jsonrpc: "2.0", id: "init", method: "ui/initialize", params: {
+      protocolVersion: "2026-01-26", capabilities: {}, appCapabilities: {},
+      clientInfo: { name: "receipts-brief", version: "1.0.0" }, appInfo: { name: "receipts-brief", version: "1.0.0" } } }, "*");
+  }
+  if (window.matchMedia && !document.documentElement.getAttribute("data-theme") &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark");
+  if ("ResizeObserver" in window) new ResizeObserver(notifySize).observe(document.body);
+})();
+</script>
+</body>
+</html>

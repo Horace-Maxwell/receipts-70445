@@ -83,7 +83,13 @@ def main():
             except llm.Pending as p:
                 pending.append(str(p))
                 continue
-            (outdir / "briefs" / f"{path.name}__r{r}.json").write_text(json.dumps(brief, indent=2))
+            out = outdir / "briefs" / f"{path.name}__r{r}.json"
+            if out.exists():  # re-scoring a stored answer keeps the prompt version that produced it
+                old = json.loads(out.read_text())
+                same = {k: v for k, v in old.items() if k != "_check"} == {k: v for k, v in brief.items() if k != "_check"}
+                if same and "prompt_version" in old.get("_check", {}):
+                    brief["_check"]["prompt_version"] = old["_check"]["prompt_version"]
+            out.write_text(json.dumps(brief, indent=2))
             rows.append({"case": path.name, "run": r, **score_run(brief, expected, traps, items)})
     if pending:
         print(f"{len(pending)} requests waiting in relay/requests/:")

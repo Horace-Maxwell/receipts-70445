@@ -24,14 +24,18 @@ FORM4_CODES = {"P": "open-market purchase", "S": "open-market sale", "A": "grant
 
 
 def _tickers():
-    return get("https://www.sec.gov/files/company_tickers.json", sec=True, as_json=True)
+    return get("https://www.sec.gov/files/company_tickers.json", sec=True, as_json=True, ttl=7 * 86400)
+
+
+class UnknownTicker(KeyError):
+    """The ticker is not in SEC EDGAR's company list."""
 
 
 def cik_for(ticker):
     for row in _tickers().values():
         if row["ticker"].upper() == ticker.upper():
             return int(row["cik_str"]), row["title"]
-    raise KeyError(ticker)
+    raise UnknownTicker(ticker)
 
 
 def _clean(html):
@@ -103,7 +107,8 @@ def _form4_summary(cik, acc, doc):
 def filings(ticker, start, end):
     """Return items for every filing dated start..end (inclusive, YYYY-MM-DD)."""
     cik, title = cik_for(ticker)
-    sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", sec=True, as_json=True)
+    # The submissions index grows every day, so a cached copy is only trusted for 6 hours.
+    sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", sec=True, as_json=True, ttl=6 * 3600)
     rec = sub["filings"]["recent"]
     items = []
     for i, form in enumerate(rec["form"]):
