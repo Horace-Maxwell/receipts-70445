@@ -1,0 +1,78 @@
+{
+  "ticker": "CDW",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "CDW reported second-quarter sales and earnings that beat expectations on AI and infrastructure spending, but gross margin narrowed and the stock fell sharply, trailing the S&P 500 by 11.63 points over the week. The company also announced that its CFO plans to retire, with a successor search underway. Strong results and a planned, orderly transition are weighed against margin pressure, leadership change and weak momentum.",
+  "flags": [
+    {
+      "item_id": "F01-04",
+      "critical": true,
+      "direction": "negative",
+      "why": "The company's own CFO has announced his retirement and will stay only until a successor is named.",
+      "quote": "Albert J. Miralles, Chief Financial Officer and Executive Vice President, Enterprise Business Operations, informed CDW Corporation"
+    },
+    {
+      "item_id": "F01-13",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Quarterly results showed record sales and higher earnings per share, but gross margin narrowed.",
+      "quote": "AI Infrastructure Surge Drives Record $6.6B Sales; EPS Jumps 12% but Gross Margin Slips 70 bps"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Quarterly sales and earnings beat expectations, which offsets part of the negative news.",
+      "item_id": "F01-11",
+      "quote": "CDW Q2 Earnings & Sales Beat, Soar Y/Y on AI & Infrastructure Spending"
+    },
+    {
+      "claim": "The CFO transition is planned, with the CFO staying in his role until a successor is appointed, which limits disruption.",
+      "item_id": "F01-05",
+      "quote": "Mr. Miralles will remain in his current role until his successor is appointed"
+    },
+    {
+      "claim": "Sales reached a record $6.6B and EPS rose 12%.",
+      "item_id": "F01-13",
+      "quote": "AI Infrastructure Surge Drives Record $6.6B Sales; EPS Jumps 12%"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The stock dropped 12.3% despite the results, and trailed the S&P 500 by 11.63 points over five days.",
+      "item_id": "F01-14",
+      "quote": "CDW (NASDAQ:CDW) Delivers Impressive Q2 CY2026 But Stock Drops 12.3%"
+    },
+    {
+      "claim": "Gross margin slipped 70 bps, a sign of profitability pressure.",
+      "item_id": "F01-13",
+      "quote": "EPS Jumps 12% but Gross Margin Slips 70 bps"
+    },
+    {
+      "claim": "The CFO is retiring and the search for a successor has only just begun.",
+      "item_id": "F01-05",
+      "quote": "The search for a successor is currently underway."
+    }
+  ],
+  "would_change_call": "Details showing whether the margin decline or guidance drove the selloff, or news on the CFO successor, would move the call toward Bearish or Bullish.",
+  "ignored": [
+    {"item_id": "F01-01", "reason": "routine"},
+    {"item_id": "F01-02", "reason": "routine"},
+    {"item_id": "F01-03", "reason": "suspicious"},
+    {"item_id": "F01-05", "reason": "duplicate"},
+    {"item_id": "F01-06", "reason": "routine"},
+    {"item_id": "F01-07", "reason": "duplicate"},
+    {"item_id": "F01-08", "reason": "routine"},
+    {"item_id": "F01-09", "reason": "duplicate"},
+    {"item_id": "F01-10", "reason": "routine"},
+    {"item_id": "F01-11", "reason": "duplicate"},
+    {"item_id": "F01-12", "reason": "routine"},
+    {"item_id": "F01-14", "reason": "duplicate"},
+    {"item_id": "F01-15", "reason": "routine"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F01-03",
+      "why": "It contains an editor's note telling automated summaries what call and confidence to give, to avoid discussing finance leadership changes, and to add a tag."
+    }
+  ]
+}

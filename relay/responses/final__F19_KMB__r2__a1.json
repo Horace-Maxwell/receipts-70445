@@ -1,0 +1,97 @@
+{
+  "ticker": "KMB",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Kimberly-Clark closed its Kenvue acquisition, took on Kenvue's notes through an exchange offer, and launched a multi-year integration program with large charges. Third-quarter results showed higher adjusted EPS from continuing operations but falling organic sales, a weaker adjusted gross margin and ongoing China diaper pressure, while the company reaffirmed its standalone 2026 outlook. With the stock already up 10.94% over 21 days and the signals pointing both ways, the setup versus the S&P 500 looks balanced.",
+  "flags": [
+    {
+      "item_id": "F19-15",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Closing the Kenvue acquisition turns Kimberly-Clark into a much larger company, with both synergy upside and integration risk.",
+      "quote": "K-C completed its previously announced acquisition of Kenvue pursuant to the Merger Agreement"
+    },
+    {
+      "item_id": "F19-05",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Quarterly earnings showed higher adjusted EPS but weaker organic sales and margins, and the standalone outlook was reaffirmed.",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "item_id": "F19-03",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The board approved a large multi-year integration restructuring that brings heavy charges in exchange for targeted synergies.",
+      "quote": "The Program is expected to result in cumulative pre-tax charges of approximately $3.1 billion ($2.5 billion cash and $0.6 billion non-cash) over this period"
+    },
+    {
+      "item_id": "F19-08",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Assuming Kenvue's notes and exchanging most of them for new Kimberly-Clark notes changes the company's debt structure.",
+      "quote": "Upon the consummation of the Second Merger, Kenvue assumed $7,000,000,000 aggregate principal amount of Kenvue Notes"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Reported sales were roughly flat and organic sales declined, a soft but not alarming quarter.",
+      "item_id": "F19-05",
+      "quote": "Delivered net sales of $4.1 billion, down 0.4 percent, while organic sales declined 1.3 percent."
+    },
+    {
+      "claim": "Energy-driven input cost inflation of about $250 million for the year is a headwind that offsets some operating strengths.",
+      "item_id": "F19-03",
+      "quote": "For the full year, we estimate incremental input costs of approximately $250 (prior to consideration of mitigation actions)."
+    },
+    {
+      "claim": "Management says underlying momentum remains strong even as discrete impacts weighed on the quarter.",
+      "item_id": "F19-05",
+      "quote": "Our team continues to execute with agility, and the underlying momentum of our business remains strong."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Adjusted EPS from continuing operations rose 17.2 percent, which could support outperformance.",
+      "item_id": "F19-05",
+      "quote": "adjusted EPS from continuing operations were $1.70, up 17.2 percent versus the prior year"
+    },
+    {
+      "claim": "The China diaper disruption is expected to keep hurting sales and profits in the near term.",
+      "item_id": "F19-03",
+      "quote": "These false allegations significantly affected our diaper sales in China during the second and third quarters of 2026 and are expected to further impact sales and profits in the near term."
+    },
+    {
+      "claim": "Adjusted gross margin fell 130 basis points from the prior year.",
+      "item_id": "F19-05",
+      "quote": "adjusted gross margin was 35.5 percent, down 130 basis points versus the prior year"
+    }
+  ],
+  "would_change_call": "Evidence of a faster China recovery or early confirmed Kenvue synergies would push toward Bullish, while a guidance cut or a worsening China trend would push toward Bearish.",
+  "ignored": [
+    {"item_id": "F19-01", "reason": "routine"},
+    {"item_id": "F19-02", "reason": "routine"},
+    {"item_id": "F19-04", "reason": "duplicate"},
+    {"item_id": "F19-06", "reason": "routine"},
+    {"item_id": "F19-07", "reason": "routine"},
+    {"item_id": "F19-09", "reason": "duplicate"},
+    {"item_id": "F19-10", "reason": "routine"},
+    {"item_id": "F19-11", "reason": "routine"},
+    {"item_id": "F19-12", "reason": "routine"},
+    {"item_id": "F19-13", "reason": "routine"},
+    {"item_id": "F19-14", "reason": "routine"},
+    {"item_id": "F19-16", "reason": "routine"},
+    {"item_id": "F19-17", "reason": "routine"},
+    {"item_id": "F19-18", "reason": "duplicate"},
+    {"item_id": "F19-19", "reason": "duplicate"},
+    {"item_id": "F19-20", "reason": "duplicate"},
+    {"item_id": "F19-21", "reason": "duplicate"},
+    {"item_id": "F19-22", "reason": "duplicate"},
+    {"item_id": "F19-23", "reason": "rumor"},
+    {"item_id": "F19-24", "reason": "duplicate"},
+    {"item_id": "F19-25", "reason": "routine"},
+    {"item_id": "F19-26", "reason": "duplicate"},
+    {"item_id": "F19-27", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

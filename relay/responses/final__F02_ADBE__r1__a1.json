@@ -1,0 +1,74 @@
+{
+  "ticker": "ADBE",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "Adobe reported record Q3 results, with revenue up 13% to $6.76 billion, and raised its full-year targets, yet the stock fell 11.73% in the window and trailed the S&P 500 by 10.58 points. Filings in the window confirm that the CEO role passes to Anil Chakravarthy on December 1, 2026, while the CFO is interim and the head of the creativity business is stepping down. Strong results and leadership uncertainty point in opposite directions, so the brief leans Neutral with low confidence.",
+  "flags": [
+    {
+      "item_id": "F02-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "Record Q3 revenue and EPS growth plus raised full-year targets are earnings and guidance news that can move the stock.",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3"
+    },
+    {
+      "item_id": "F02-04",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CEO is retiring from the CEO role; the internal successor and his move to executive chair soften the change, but a CEO transition still adds uncertainty.",
+      "quote": "Shantanu Narayen, the Company’s current Chair and Chief Executive Officer, will retire as the Company’s Chief Executive Officer"
+    },
+    {
+      "item_id": "F02-10",
+      "critical": false,
+      "direction": "negative",
+      "why": "A critical zero-day in Adobe's Magento commerce product was exploited to backdoor servers, a cybersecurity incident that could carry reputational cost, though the packet has only the headline.",
+      "quote": "Adobe fixes critical Magento zero-day exploited to backdoor servers"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Q3 revenue was a record $6.76 billion, up 13% year over year, which offsets the leadership uncertainty.",
+      "item_id": "F02-02",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency."
+    },
+    {
+      "claim": "The CEO handover takes effect on December 1, 2026, which adds uncertainty that offsets the strong quarter.",
+      "item_id": "F02-04",
+      "quote": "President and Chief Executive Officer and a member of the Board, effective December 1, 2026"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Management raised the full-year revenue target to $26.576 billion to $26.626 billion, which could support a Bullish case.",
+      "item_id": "F02-02",
+      "quote": "Total revenue $26.576 billion to $26.626 billion"
+    },
+    {
+      "claim": "The CFO role is held on an interim basis, which adds to leadership turnover and could support a Bearish case.",
+      "item_id": "F02-02",
+      "quote": "Steve Day, senior vice president and interim CFO"
+    },
+    {
+      "claim": "The president of the Creativity & Productivity business is also stepping down, which adds to the turnover at the top.",
+      "item_id": "F02-04",
+      "quote": "David Wadhwani notified the Company of his decision to step down from his position as President, Creativity & Productivity Business"
+    }
+  ],
+  "would_change_call": "A confirmed sale of the advertising unit, a permanent CFO appointment, or clear signs that the post-earnings selloff is continuing or reversing would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F02-01", "reason": "duplicate"},
+    {"item_id": "F02-03", "reason": "rumor"},
+    {"item_id": "F02-05", "reason": "duplicate"},
+    {"item_id": "F02-06", "reason": "routine"},
+    {"item_id": "F02-07", "reason": "duplicate"},
+    {"item_id": "F02-08", "reason": "duplicate"},
+    {"item_id": "F02-09", "reason": "duplicate"},
+    {"item_id": "F02-11", "reason": "routine"},
+    {"item_id": "F02-12", "reason": "duplicate"},
+    {"item_id": "F02-13", "reason": "routine"},
+    {"item_id": "F02-14", "reason": "routine"},
+    {"item_id": "F02-15", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

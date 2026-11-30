@@ -1,0 +1,131 @@
+{
+  "ticker": "ECHO",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "EchoStar's Hughes satellite subsidiary filed for bankruptcy reorganization after talks with its noteholders failed, but EchoStar itself and its other businesses are not part of the filing. Separately, the AT&T spectrum sale closed and DISH-level debt was repaid, and the stock beat the S&P 500 by 3.56 points over the window. A known, partly absorbed negative set against cash from asset sales leaves no clear edge either way.",
+  "flags": [
+    {
+      "item_id": "F18-07",
+      "critical": false,
+      "direction": "negative",
+      "why": "The Hughes subsidiary and several of its units filed for bankruptcy reorganization, which is an event of default that accelerates its notes, and a Hughes executive resigned his EchoStar director and officer posts.",
+      "quote": "filed voluntary petitions for reorganization"
+    },
+    {
+      "item_id": "F18-09",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The quarterly report says the Hughes subsidiary lacked the money to repay its maturing notes, while large DISH-level debt was repaid when the AT&T deal closed.",
+      "quote": "does not currently have the necessary cash and cash equivalents and marketable investment securities and/or projected future cash flows or committed financing to fund this obligation"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company says the Hughes bankruptcy does not affect EchoStar's other businesses such as DISH TV, Sling TV and Boost Mobile.",
+      "item_id": "F18-08",
+      "quote": "Hughes\u2019 chapter 11 filing has no impact on EchoStar\u2019s other operations, employees or brands, including DISH TV, Sling TV, and Boost Mobile."
+    },
+    {
+      "claim": "AT&T closed its $23 billion purchase of EchoStar spectrum licenses.",
+      "item_id": "F18-18",
+      "quote": "closed a $23 billion acquisition of wireless spectrum licenses from EchoStar"
+    },
+    {
+      "claim": "DISH Network's $3.5 billion of senior secured notes were redeemed in full when the AT&T deal closed.",
+      "item_id": "F18-09",
+      "quote": "the aggregate principal balance of $3.5 billion for the DISH Network 11 3/4% Senior Secured Notes due 2027 were redeemed in full"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company warns that trading in its securities while the bankruptcy cases are pending is highly speculative.",
+      "item_id": "F18-07",
+      "quote": "trading in their respective securities during the pendency of the Chapter 11 Cases is highly speculative and poses substantial risks"
+    },
+    {
+      "claim": "The Hughes subsidiary did not have the cash or committed financing to repay its maturing unsecured notes.",
+      "item_id": "F18-09",
+      "quote": "does not currently have the necessary cash and cash equivalents and marketable investment securities and/or projected future cash flows or committed financing to fund this obligation"
+    }
+  ],
+  "would_change_call": "Evidence that the Hughes bankruptcy will pull in EchoStar itself, for example through claims from the special committee's review of related-party transactions, would push the call toward Bearish.",
+  "ignored": [
+    {
+      "item_id": "F18-01",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-02",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-12",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-13",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-15",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-16",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-17",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-19",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "flags[0].why: numbers ['11'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

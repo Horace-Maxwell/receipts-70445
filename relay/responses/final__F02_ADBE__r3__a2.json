@@ -1,0 +1,79 @@
+{
+  "ticker": "ADBE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Adobe reported record quarterly results and raised its full-year revenue and EPS targets, yet the stock fell 11.73% over the week and trailed SPY by 10.58 points. The board also named Anil Chakravarthy to succeed Shantanu Narayen as CEO, and headlines reported an exploited zero-day in Adobe's Magento software. Strong fundamentals are offset by weak price action and leadership change, so the outlook against the index looks balanced.",
+  "flags": [
+    {
+      "item_id": "F02-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "Adobe reported record quarterly revenue with double-digit growth and raised its full-year revenue and EPS targets.",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets"
+    },
+    {
+      "item_id": "F02-04",
+      "critical": true,
+      "direction": "unclear",
+      "why": "The company's CEO, Shantanu Narayen, will retire from the CEO role and become Executive Chair, with Anil Chakravarthy taking over as CEO.",
+      "quote": "Upon the Effective Date, Shantanu Narayen, the Company’s current Chair and Chief Executive Officer, will retire as the Company’s Chief Executive Officer and assume the position of Executive Chair of the Board."
+    },
+    {
+      "item_id": "F02-10",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Headlines report that a critical zero-day in Adobe's Magento commerce software was exploited before Adobe patched it, but only headlines are available so the impact is unclear.",
+      "quote": "Adobe fixes critical Magento zero-day exploited to backdoor servers"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The stock fell 11.73% over the week and trailed SPY by 10.58 points even after the results, so the market is not rewarding the beat.",
+      "item_id": "F02-14",
+      "quote": "Adobe Just Fell Off Another Cliff"
+    },
+    {
+      "claim": "A CEO handover is pending, which adds leadership uncertainty.",
+      "item_id": "F02-04",
+      "quote": "appointed Anil Chakravarthy, the Company’s current President, Customer Experience Orchestration Business, as the Company’s President and Chief Executive Officer and a member of the Board"
+    },
+    {
+      "claim": "The head of the creativity and productivity business is also stepping down, adding to leadership turnover.",
+      "item_id": "F02-04",
+      "quote": "David Wadhwani notified the Company of his decision to step down from his position as President, Creativity & Productivity Business"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Revenue reached a record $6.76 billion, up 13% year over year.",
+      "item_id": "F02-02",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency."
+    },
+    {
+      "claim": "Management raised its full-year revenue and EPS targets.",
+      "item_id": "F02-02",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets"
+    },
+    {
+      "claim": "AI-first ARR grew more than 150% year over year.",
+      "item_id": "F02-02",
+      "quote": "Adobe AI-first ARR grew more than 150% year over year"
+    }
+  ],
+  "would_change_call": "Evidence that the selloff reflects a lasting concern, such as damage from the Magento incident or a troubled leadership transition, would push toward Bearish, while a rebound in relative performance alongside continued AI growth would push toward Bullish.",
+  "ignored": [
+    {"item_id": "F02-01", "reason": "duplicate"},
+    {"item_id": "F02-03", "reason": "rumor"},
+    {"item_id": "F02-05", "reason": "duplicate"},
+    {"item_id": "F02-06", "reason": "routine"},
+    {"item_id": "F02-07", "reason": "duplicate"},
+    {"item_id": "F02-08", "reason": "duplicate"},
+    {"item_id": "F02-09", "reason": "routine"},
+    {"item_id": "F02-11", "reason": "routine"},
+    {"item_id": "F02-12", "reason": "duplicate"},
+    {"item_id": "F02-13", "reason": "routine"},
+    {"item_id": "F02-14", "reason": "routine"},
+    {"item_id": "F02-15", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

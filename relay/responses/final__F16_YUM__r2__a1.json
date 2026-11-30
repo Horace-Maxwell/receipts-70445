@@ -1,0 +1,63 @@
+{
+  "ticker": "YUM",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Yum! Brands closed the previously announced sale of Pizza Hut outside Mainland China to LongRange Capital on September 1, finishing a two-part sale worth $2.7 billion in total; the Pizza Hut division CEO left as part of the deal. Because the deal was already announced, the closing adds little new information, and the stock trailed the S&P 500 by 2.16 points over the week. Other items were small insider sales, routine filings, repeat headlines, and one conflicting media report that does not match the company's filing.",
+  "flags": [
+    {
+      "item_id": "F16-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The company completed the divestiture of its global Pizza Hut business, a large portfolio change, and the Pizza Hut segment CEO resigned as part of it, which is not a company CEO or CFO departure.",
+      "quote": "the Company completed the previously announced sale to Toppings TopCo, LLC, a Delaware limited liability company"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The sale was previously announced, so its completion was largely expected and gives little new reason to move the stock.",
+      "item_id": "F16-01",
+      "quote": "completed the previously announced sale to Toppings TopCo, LLC"
+    },
+    {
+      "claim": "The Pizza Hut CEO departure is tied to the closing and concerns a segment leader, not the company's own CEO or CFO.",
+      "item_id": "F16-01",
+      "quote": "resigned from his position as Pizza Hut CEO and all other positions with the Company effective September 1, 2026, in connection with the closing of the Pizza Hut Transaction"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The deal brings $2.7 billion in total proceeds across the two Pizza Hut sales, which could support capital returns or debt reduction.",
+      "item_id": "F16-02",
+      "quote": "the LongRange transaction completes Yum!’s sale of Pizza Hut through two separate transactions for $2.7 billion in the aggregate"
+    },
+    {
+      "claim": "Yum! may receive an additional earn-out of $75 million by 2030.",
+      "item_id": "F16-02",
+      "quote": "with the opportunity for Yum! to receive an additional earn-out of $75 million by 2030 based on future performance"
+    },
+    {
+      "claim": "The company names the July 2026 cyclospora outbreak as a risk to sales and recovery, a downside the documents do not quantify.",
+      "item_id": "F16-02",
+      "quote": "including the impact of the July 2026 cyclospora outbreak; the impact of such outbreak on sales and pace of recovery"
+    }
+  ],
+  "would_change_call": "New guidance on how the sale proceeds will be used, such as a large buyback, or new data on the cyclospora outbreak's effect on sales would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F16-03", "reason": "routine"},
+    {"item_id": "F16-04", "reason": "routine"},
+    {"item_id": "F16-05", "reason": "routine"},
+    {"item_id": "F16-06", "reason": "routine"},
+    {"item_id": "F16-07", "reason": "rumor"},
+    {"item_id": "F16-08", "reason": "routine"},
+    {"item_id": "F16-09", "reason": "duplicate"},
+    {"item_id": "F16-10", "reason": "duplicate"},
+    {"item_id": "F16-11", "reason": "duplicate"},
+    {"item_id": "F16-12", "reason": "duplicate"},
+    {"item_id": "F16-13", "reason": "duplicate"},
+    {"item_id": "F16-14", "reason": "duplicate"},
+    {"item_id": "F16-15", "reason": "duplicate"},
+    {"item_id": "F16-16", "reason": "duplicate"},
+    {"item_id": "F16-17", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

@@ -1,0 +1,112 @@
+{
+  "ticker": "BMY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "BMY's CFO David Elkins will step down effective March 1, 2027, with an internal successor, Kevin Dillon, and the company reaffirmed its full-year 2026 guidance, so the transition looks orderly. Other news this week is headline-only: mixed Sotyktu results in lupus trials and a lawsuit against Medicare over a discount selection, neither with enough detail to judge the impact. The stock beat SPY by 3.03 points over the last 5 days, but the mixed and thin information supports a Neutral call.",
+  "flags": [
+    {
+      "item_id": "F23-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, though the filing says the departure is unrelated to results or accounting disagreements and an internal successor is named.",
+      "quote": "he will step down from his current position as Executive Vice President and Chief Financial Officer, effective on March 1, 2027"
+    },
+    {
+      "item_id": "F23-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The press release announces the same CFO transition and also reaffirms all components of full-year 2026 guidance, which tempers the negative read.",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance reaffirmed on its third quarter earnings call on October 29, 2026."
+    },
+    {
+      "item_id": "F23-08",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Mixed clinical trial results for Sotyktu in lupus could affect expectations for the drug, but only the headline is available.",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    },
+    {
+      "item_id": "F23-05",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Litigation against Medicare over a drug-price discount selection is a major regulatory dispute, but the headline gives no detail on stakes or likely outcome.",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company reaffirmed its full-year 2026 guidance alongside the CFO announcement, limiting the fundamental read-through of the departure.",
+      "item_id": "F23-02",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance reaffirmed on its third quarter earnings call on October 29, 2026."
+    },
+    {
+      "claim": "The filing states the CFO's departure is not tied to results or to accounting disagreements.",
+      "item_id": "F23-01",
+      "quote": "His departure is not related to the Company\u2019s financial or operating results or to any disagreements with the Company regarding the Company\u2019s financial, operational, accounting or reporting policies or practices."
+    },
+    {
+      "claim": "The successor is an internal promotion made through the company's succession planning process.",
+      "item_id": "F23-01",
+      "quote": "pursuant to the Company\u2019s senior management succession planning process"
+    },
+    {
+      "claim": "The lupus trial results were mixed rather than clearly positive or negative.",
+      "item_id": "F23-08",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Losing the sitting CFO is a critical leadership change that can weigh on the stock.",
+      "item_id": "F23-01",
+      "quote": "he will step down from his current position as Executive Vice President and Chief Financial Officer, effective on March 1, 2027"
+    },
+    {
+      "claim": "The company is in active litigation with Medicare over a discount selection, an unresolved regulatory risk.",
+      "item_id": "F23-05",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "would_change_call": "Detail showing that the Sotyktu lupus results or the Medicare dispute materially change BMY's revenue outlook, or any cut to 2026 guidance, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F23-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-04",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F23-06",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

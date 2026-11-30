@@ -1,0 +1,110 @@
+{
+  "ticker": "HSY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The one material event this week was a CFO change: Hershey named long-time internal finance executive Dave Hulays as CFO, and Steve Voskuil stepped down ahead of a planned retirement. The handover looks orderly, Voskuil stays on to support the transition, and the filing contains no guidance or earnings news. The other documents are routine insider filings, product and lifestyle coverage, or not about the company, so there is little to suggest a large move against the S&P 500.",
+  "flags": [
+    {
+      "item_id": "F03-02",
+      "critical": true,
+      "direction": "unclear",
+      "why": "The company's own CFO left the role, which counts as critical, though it looks like a planned internal succession tied to retirement rather than a sudden exit.",
+      "quote": "Steven E. Voskuil stepped down from his role as Senior Vice President, Chief Financial Officer, effective September 2, 2026."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The departing CFO stays with the company to manage the handover until he retires, which points to an orderly transition.",
+      "item_id": "F03-02",
+      "quote": "will focus on key Company initiatives and the transition of his responsibilities until his retirement from the Company in the first quarter of 2027"
+    },
+    {
+      "claim": "The successor is a long-tenured insider, which lowers the risk of a strategy break.",
+      "item_id": "F03-02",
+      "quote": "Mr. Hulays has been with the Company since March 2012."
+    },
+    {
+      "claim": "The press release presents the change as a planned succession tied to retirement.",
+      "item_id": "F03-03",
+      "quote": "announced his intent to retire in early 2027"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A CFO change is a leadership event that can unsettle investors, and the stock trailed the S&P 500 by 3.4 points over the past 5 days.",
+      "item_id": "F03-02",
+      "quote": "Steven E. Voskuil stepped down from his role as Senior Vice President, Chief Financial Officer, effective September 2, 2026."
+    },
+    {
+      "claim": "The controlling trust kept selling shares on the open market during the window, which may weigh on sentiment.",
+      "item_id": "F03-01",
+      "quote": "Form 4 insider filing by HERSHEY TRUST CO TRUSTEE IN TRUST FOR MILTON HERSHEY SCHOOL."
+    }
+  ],
+  "would_change_call": "A guidance revision, an earnings update, or signs that the CFO change was not planned would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F03-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-03",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F03-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F03-06",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F03-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F03-14",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

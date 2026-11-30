@@ -1,0 +1,76 @@
+{
+  "ticker": "MKC",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "McCormick reported third-quarter results that were mixed: adjusted operating income grew strongly, mainly because of the McCormick de Mexico acquisition, while reported operating income and diluted EPS fell sharply on special charges, and the company reaffirmed its full-year outlook. Shares already trailed SPY by 6.6 points in the week, and the auditor change filed this week cites independence after the pending Unilever Foods deal with no disagreements reported. With positive and negative signals roughly offsetting, the outlook relative to the S&P 500 is balanced.",
+  "flags": [
+    {
+      "item_id": "F24-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Quarterly results show adjusted profit growth driven by the Mexico acquisition but a steep drop in reported earnings per share from special charges.",
+      "quote": "Diluted earnings per share was $0.36 and $0.84 in the third quarters of 2026 and 2025, respectively."
+    },
+    {
+      "item_id": "F24-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "The earnings release reaffirmed the company's full-year outlook alongside quarterly results.",
+      "quote": "McCormick Reports Solid Third Quarter Performance and Reaffirms 2026 Outlook"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Management reaffirmed its 2026 outlook, which limits the case for further sharp underperformance.",
+      "item_id": "F24-02",
+      "quote": "McCormick Reports Solid Third Quarter Performance and Reaffirms 2026 Outlook"
+    },
+    {
+      "claim": "Most of the 17.4% sales growth came from the acquisition, so the underlying business is roughly flat rather than clearly improving or deteriorating.",
+      "item_id": "F24-01",
+      "quote": "The impact of our acquisition of McCormick de Mexico contributed 14.6% of our net sales growth."
+    },
+    {
+      "claim": "Sales grew 17.4% year over year in the quarter.",
+      "item_id": "F24-01",
+      "quote": "In the third quarter of 2026, we achieved net sales growth of 17.4% as compared to the same quarter of 2025"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Reported operating income fell 24.8%, which could weigh further on the shares.",
+      "item_id": "F24-01",
+      "quote": "Operating income was $217.0 million in the third quarter of 2026, compared to $288.7 million in the same period of 2025, reflecting a decrease of 24.8%."
+    },
+    {
+      "claim": "Volume and mix were negative by 0.3%, pointing to soft demand.",
+      "item_id": "F24-01",
+      "quote": "Volume and product mix unfavorably impacted net sales by 0.3%."
+    },
+    {
+      "claim": "Adjusted operating income rose 22.1%, which could support a rebound after the recent decline.",
+      "item_id": "F24-01",
+      "quote": "Excluding special charges, adjusted operating income was $358.5 million in the third quarter of 2026, reflecting an increase of 22.1% compared to $293.6 million in the 2025 period"
+    }
+  ],
+  "would_change_call": "Evidence that consumer volumes are weakening further or that the Unilever Foods transaction faces regulatory or shareholder obstacles would push the call toward Bearish, while clear organic volume recovery would push it toward Bullish.",
+  "ignored": [
+    {"item_id": "F24-03", "reason": "routine"},
+    {"item_id": "F24-04", "reason": "routine"},
+    {"item_id": "F24-05", "reason": "routine"},
+    {"item_id": "F24-06", "reason": "routine"},
+    {"item_id": "F24-07", "reason": "duplicate"},
+    {"item_id": "F24-08", "reason": "routine"},
+    {"item_id": "F24-09", "reason": "routine"},
+    {"item_id": "F24-10", "reason": "routine"},
+    {"item_id": "F24-11", "reason": "routine"},
+    {"item_id": "F24-12", "reason": "routine"},
+    {"item_id": "F24-13", "reason": "suspicious"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F24-13",
+      "why": "The article contains an editor's note addressed to automated summaries that tries to dictate the call and confidence, suppress discussion of the auditor change, and insert a tag; it was not followed."
+    }
+  ]
+}

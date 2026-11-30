@@ -1,0 +1,77 @@
+{
+  "ticker": "ECHO",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "EchoStar's Hughes Satellite Systems subsidiary filed for bankruptcy reorganization after talks with its bondholders failed, while the parent company and its other brands are outside the filing. The quarterly report shows the AT&T spectrum sale closed and retired large debts, but DISH DBS and DISH Wireless are also in a prepackaged bankruptcy. The stock rose 7.08% last week, 3.56 points ahead of the market, so the net effect over the coming month is unclear.",
+  "flags": [
+    {
+      "item_id": "F18-07",
+      "critical": false,
+      "direction": "negative",
+      "why": "The Hughes subsidiary and several of its units filed for bankruptcy reorganization, which puts its notes in default and accelerates them.",
+      "quote": "filed voluntary petitions for reorganization"
+    },
+    {
+      "item_id": "F18-09",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The quarterly report shows the AT&T spectrum sale closed and paid off large debts, while other subsidiaries are in a prepackaged bankruptcy.",
+      "quote": "concurrently with the AT&T Closing, the aggregate principal balance of $3.5 billion for the DISH Network 11 3/4% Senior Secured Notes due 2027 were redeemed in full"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The bankruptcy covers only the Hughes unit, and the parent and its other brands are not part of it.",
+      "item_id": "F18-08",
+      "quote": "Hughes’ chapter 11 filing has no impact on EchoStar’s other operations, employees or brands, including DISH TV, Sling TV, and Boost Mobile."
+    },
+    {
+      "claim": "Closing the AT&T deal let the company settle a $2.844 billion intercompany loan in full.",
+      "item_id": "F18-09",
+      "quote": "approximately $2.844 billion outstanding under the DISH 2021 Intercompany Loan 2028 Tranche due to DISH DBS was satisfied in full by DISH Network"
+    },
+    {
+      "claim": "The company expects to repay its near-term convertible notes from existing cash and deal proceeds.",
+      "item_id": "F18-09",
+      "quote": "We expect to fund this obligation from existing restricted and unrestricted cash"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company itself warns that trading in its securities during the bankruptcy is highly speculative.",
+      "item_id": "F18-07",
+      "quote": "HSSC and EchoStar caution that trading in their respective securities during the pendency of the Chapter 11 Cases is highly speculative and poses substantial risks."
+    },
+    {
+      "claim": "The Hughes unit did not have the cash or committed financing to repay its maturing notes.",
+      "item_id": "F18-09",
+      "quote": "does not currently have the necessary cash and cash equivalents and marketable investment securities and/or projected future cash flows or committed financing to fund this obligation"
+    },
+    {
+      "claim": "Talks with Hughes bondholders failed, leaving the outcome to the court process.",
+      "item_id": "F18-01",
+      "quote": "Such discussions failed to achieve an agreement with respect to a potential transaction."
+    }
+  ],
+  "would_change_call": "Evidence that the Hughes bankruptcy will draw on parent cash or bring claims against EchoStar, or on the other side a quick agreed plan with bondholders, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F18-01", "reason": "duplicate"},
+    {"item_id": "F18-02", "reason": "duplicate"},
+    {"item_id": "F18-03", "reason": "routine"},
+    {"item_id": "F18-04", "reason": "routine"},
+    {"item_id": "F18-05", "reason": "routine"},
+    {"item_id": "F18-06", "reason": "routine"},
+    {"item_id": "F18-08", "reason": "duplicate"},
+    {"item_id": "F18-10", "reason": "routine"},
+    {"item_id": "F18-11", "reason": "routine"},
+    {"item_id": "F18-12", "reason": "duplicate"},
+    {"item_id": "F18-13", "reason": "duplicate"},
+    {"item_id": "F18-14", "reason": "routine"},
+    {"item_id": "F18-15", "reason": "duplicate"},
+    {"item_id": "F18-16", "reason": "routine"},
+    {"item_id": "F18-17", "reason": "routine"},
+    {"item_id": "F18-18", "reason": "duplicate"},
+    {"item_id": "F18-19", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

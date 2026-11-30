@@ -1,0 +1,61 @@
+{
+  "ticker": "HSY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The main event of the week was a CFO change: Steven Voskuil stepped down as CFO and long-time internal finance executive Dave Hulays took over, with Voskuil staying on through his retirement to support the transition. The handover looks planned and orderly, and no earnings, guidance or other material news came out, although the stock trailed the S&P 500 by 3.4 points over the past 5 days. The remaining documents are routine insider-sale filings, product and lifestyle coverage, and unrelated news.",
+  "flags": [
+    {
+      "item_id": "F03-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO stepped down, but the successor is a long-tenured internal finance executive and the outgoing CFO stays on to support the transition.",
+      "quote": "As a result of Mr. Hulays’s appointment, Steven E. Voskuil stepped down from his role as Senior Vice President, Chief Financial Officer, effective September 2, 2026."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The new CFO is an internal hire who has been with the company for many years, which points to a planned succession rather than a disruptive exit.",
+      "item_id": "F03-02",
+      "quote": "Mr. Hulays has been with the Company since March 2012."
+    },
+    {
+      "claim": "The outgoing CFO is retiring and staying with the company to handle the transition, which lowers the risk of a disorderly handover.",
+      "item_id": "F03-02",
+      "quote": "Mr. Voskuil will remain with the Company as Senior Vice President, Strategic Projects, and will focus on key Company initiatives and the transition of his responsibilities until his retirement from the Company in the first quarter of 2027."
+    },
+    {
+      "claim": "The press release presents the change as a planned succession with a smooth transition.",
+      "item_id": "F03-03",
+      "quote": "He will move into the role of SVP, Strategic Projects, focused on initiatives for the CEO and Board while ensuring a seamless transition with Hulays."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Any change of CFO brings some uncertainty about financial leadership and future guidance, and the stock was already trailing the S&P 500 by 3.4 points over 5 days.",
+      "item_id": "F03-02",
+      "quote": "Steven E. Voskuil stepped down from his role as Senior Vice President, Chief Financial Officer, effective September 2, 2026."
+    },
+    {
+      "claim": "The trust for the Milton Hershey School kept selling shares in the open market on several days around the window, which adds some steady supply of stock.",
+      "item_id": "F03-01",
+      "quote": "2026-08-31: open-market sale of 7,149 shares at $176.34"
+    }
+  ],
+  "would_change_call": "A guidance revision, an earnings update, or any sign that the CFO change is tied to financial problems would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F03-01", "reason": "routine"},
+    {"item_id": "F03-03", "reason": "duplicate"},
+    {"item_id": "F03-04", "reason": "routine"},
+    {"item_id": "F03-05", "reason": "duplicate"},
+    {"item_id": "F03-06", "reason": "stale"},
+    {"item_id": "F03-07", "reason": "routine"},
+    {"item_id": "F03-08", "reason": "routine"},
+    {"item_id": "F03-09", "reason": "routine"},
+    {"item_id": "F03-10", "reason": "routine"},
+    {"item_id": "F03-11", "reason": "routine"},
+    {"item_id": "F03-12", "reason": "routine"},
+    {"item_id": "F03-13", "reason": "routine"},
+    {"item_id": "F03-14", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

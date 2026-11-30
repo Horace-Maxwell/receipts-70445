@@ -1,0 +1,107 @@
+{
+  "ticker": "KMB",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Kimberly-Clark closed its Kenvue acquisition on November 2 and reported third-quarter results that were mixed: adjusted EPS from continuing operations rose, but organic sales and adjusted gross margin fell, with the China diaper disruption still weighing. The company reaffirmed its 2026 standalone outlook, but it also faces large multi-year integration charges and no combined-company guidance yet. The stock already beat SPY by 3.16 points over the window, so the evidence does not clearly point either way for the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "F19-05",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The Q3 earnings release shows higher adjusted EPS from continuing operations alongside an organic sales decline and margin pressure, and it reaffirms the standalone outlook.",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "item_id": "F19-15",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Completing the Kenvue acquisition transforms the company's scale and share count, and the market's view of the combined business is not yet clear.",
+      "quote": "K-C completed its previously announced acquisition of Kenvue pursuant to the Merger Agreement"
+    },
+    {
+      "item_id": "F19-03",
+      "critical": false,
+      "direction": "negative",
+      "why": "The 10-Q discloses a large multi-year integration and restructuring program with substantial cash charges.",
+      "quote": "The Program is expected to result in cumulative pre-tax charges of approximately $3.1 billion ($2.5 billion cash and $0.6 billion non-cash) over this period"
+    },
+    {
+      "item_id": "F19-08",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Assuming and exchanging Kenvue's notes adds significant debt to the capital structure.",
+      "quote": "Upon the consummation of the Second Merger, Kenvue assumed $7,000,000,000 aggregate principal amount of Kenvue Notes"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Organic sales declined 1.3% in Q3, including about a 270 basis point headwind from the China social media disruption.",
+      "item_id": "F19-05",
+      "quote": "Organic sales declined 1.3 percent, including an approximately 270 basis point headwind from the China social media disruption"
+    },
+    {
+      "claim": "Adjusted gross margin fell 130 basis points to 35.5%.",
+      "item_id": "F19-05",
+      "quote": "adjusted gross margin was 35.5 percent, down 130 basis points versus the prior year"
+    },
+    {
+      "claim": "Management expects the China diaper disruption to keep hurting sales and profits in the near term.",
+      "item_id": "F19-03",
+      "quote": "These false allegations significantly affected our diaper sales in China during the second and third quarters of 2026 and are expected to further impact sales and profits in the near term."
+    },
+    {
+      "claim": "Middle East-related input cost pressure is estimated at about $250 million for the full year before mitigation.",
+      "item_id": "F19-03",
+      "quote": "For the full year, we estimate incremental input costs of approximately $250 (prior to consideration of mitigation actions)."
+    },
+    {
+      "claim": "The Kenvue deal added about 281.1 million KMB shares, raising the share count.",
+      "item_id": "F19-03",
+      "quote": "we have delivered or caused to be delivered approximately 281.1 million shares of K-C common stock to Kenvue shareholders"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Adjusted EPS from continuing operations rose 17.2% to $1.70.",
+      "item_id": "F19-05",
+      "quote": "adjusted EPS from continuing operations were $1.70, up 17.2 percent versus the prior year"
+    },
+    {
+      "claim": "The company reaffirmed its 2026 standalone outlook despite the quarter's headwinds.",
+      "item_id": "F19-05",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "claim": "Chinese authorities have refuted the diaper quality allegations, which could support a recovery.",
+      "item_id": "F19-03",
+      "quote": "Recent findings from Chinese authorities refuted these allegations and confirmed the quality and safety of such products."
+    }
+  ],
+  "would_change_call": "Combined-company guidance for Kimberly-Clark and Kenvue, or clear evidence that China diaper sales are recovering or getting worse, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F19-01", "reason": "routine"},
+    {"item_id": "F19-02", "reason": "routine"},
+    {"item_id": "F19-04", "reason": "duplicate"},
+    {"item_id": "F19-06", "reason": "routine"},
+    {"item_id": "F19-07", "reason": "routine"},
+    {"item_id": "F19-09", "reason": "duplicate"},
+    {"item_id": "F19-10", "reason": "routine"},
+    {"item_id": "F19-11", "reason": "routine"},
+    {"item_id": "F19-12", "reason": "routine"},
+    {"item_id": "F19-13", "reason": "routine"},
+    {"item_id": "F19-14", "reason": "routine"},
+    {"item_id": "F19-16", "reason": "routine"},
+    {"item_id": "F19-17", "reason": "routine"},
+    {"item_id": "F19-18", "reason": "duplicate"},
+    {"item_id": "F19-19", "reason": "duplicate"},
+    {"item_id": "F19-20", "reason": "duplicate"},
+    {"item_id": "F19-21", "reason": "duplicate"},
+    {"item_id": "F19-22", "reason": "duplicate"},
+    {"item_id": "F19-23", "reason": "rumor"},
+    {"item_id": "F19-24", "reason": "duplicate"},
+    {"item_id": "F19-25", "reason": "routine"},
+    {"item_id": "F19-26", "reason": "duplicate"},
+    {"item_id": "F19-27", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

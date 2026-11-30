@@ -1,0 +1,74 @@
+{
+  "ticker": "ADBE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Adobe reported record Q3 revenue up 13% and raised its full-year revenue and EPS targets, but the same week it disclosed that long-time CEO Shantanu Narayen will hand the CEO role to Anil Chakravarthy on December 1, 2026, and headlines reported an exploited Magento zero-day. The stock still fell 11.73% over the week and trailed the S&P 500 by 10.58 points, so the strong results and the leadership and security concerns roughly offset for the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "F02-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "Q3 results showed double-digit revenue growth and management raised full-year revenue and EPS targets.",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth"
+    },
+    {
+      "item_id": "F02-04",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CEO is retiring from the CEO role, a planned succession that keeps him on as Executive Chair.",
+      "quote": "Upon the Effective Date, Shantanu Narayen, the Company’s current Chair and Chief Executive Officer, will retire as the Company’s Chief Executive Officer and assume the position of Executive Chair of the Board."
+    },
+    {
+      "item_id": "F02-10",
+      "critical": false,
+      "direction": "negative",
+      "why": "A critical zero-day in Adobe's Magento product was exploited before being patched, a cybersecurity issue whose scale is not described in this headline-only item.",
+      "quote": "Adobe fixes critical Magento zero-day exploited to backdoor servers"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "A CEO handover adds execution uncertainty that can offset a strong quarter.",
+      "item_id": "F02-04",
+      "quote": "appointed Anil Chakravarthy, the Company’s current President, Customer Experience Orchestration Business, as the Company’s President and Chief Executive Officer"
+    },
+    {
+      "claim": "The outgoing CEO stays on as executive chair, which limits the disruption from the transition.",
+      "item_id": "F02-05",
+      "quote": "Shantanu Narayen will transition to executive chair and work closely with Chakravarthy to ensure a smooth transition"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Management raised full-year targets after double-digit growth, which could support outperformance.",
+      "item_id": "F02-02",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets"
+    },
+    {
+      "claim": "Q4 non-GAAP EPS is targeted at $6.30 to $6.35, above the Q3 non-GAAP EPS of $6.13.",
+      "item_id": "F02-02",
+      "quote": "Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non-GAAP basis"
+    },
+    {
+      "claim": "An exploited zero-day in a company product is a downside risk if customer impact turns out to be large.",
+      "item_id": "F02-12",
+      "quote": "Adobe Patches Magento Zero-Day Exploited to Deploy Rust Backdoor and PHP Web Shell"
+    }
+  ],
+  "would_change_call": "Confirmation from Adobe of the reported ad-unit sale, or details showing the Magento exploit caused wide customer damage, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F02-01", "reason": "duplicate"},
+    {"item_id": "F02-03", "reason": "rumor"},
+    {"item_id": "F02-05", "reason": "duplicate"},
+    {"item_id": "F02-06", "reason": "routine"},
+    {"item_id": "F02-07", "reason": "duplicate"},
+    {"item_id": "F02-08", "reason": "duplicate"},
+    {"item_id": "F02-09", "reason": "duplicate"},
+    {"item_id": "F02-11", "reason": "routine"},
+    {"item_id": "F02-12", "reason": "duplicate"},
+    {"item_id": "F02-13", "reason": "routine"},
+    {"item_id": "F02-14", "reason": "routine"},
+    {"item_id": "F02-15", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

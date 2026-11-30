@@ -1,0 +1,118 @@
+{
+  "ticker": "YUM",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Yum! completed the previously announced sale of Pizza Hut outside Mainland China, finishing a two-part sale of the brand, so the main event this week was the expected close of a deal announced in June rather than new information. The Pizza Hut CEO left as part of the sale; he ran a business unit and is not the company CEO. The stock trailed the S&P 500 by 2.16 points over the week, and with no new guidance, the evidence points to a roughly market-like path over the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "F16-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The 8-K confirms the close of the Pizza Hut sale (excluding Mainland China) for cash, which brings in proceeds and narrows the company's focus but takes away a brand, and the deal had already been announced.",
+      "quote": "in exchange for $1,488,000,000 in cash, subject to certain adjustments"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The deal that closed had already been announced, so much of its effect is likely already in the price.",
+      "item_id": "F16-01",
+      "quote": "the Company completed the previously announced sale to Toppings TopCo, LLC"
+    },
+    {
+      "claim": "Both Pizza Hut sales are now closed for $2.7 billion in total, which ends the uncertainty about the deal but adds no new surprise.",
+      "item_id": "F16-02",
+      "quote": "completes Yum!\u2019s sale of Pizza Hut through two separate transactions for $2.7 billion in the aggregate"
+    },
+    {
+      "claim": "The executive who left ran the Pizza Hut business, not the whole company, and left because the sale closed, so this is not a top-management change.",
+      "item_id": "F16-01",
+      "quote": "Aaron Powell, the Chief Executive Officer of the Pizza Hut business"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A possible additional earn-out of $75 million by 2030 adds some upside on top of the cash price.",
+      "item_id": "F16-02",
+      "quote": "the opportunity for Yum! to receive an additional earn-out of $75 million by 2030 based on future performance"
+    },
+    {
+      "claim": "The company lists the July 2026 cyclospora outbreak as a risk to sales, which could weigh on near-term results.",
+      "item_id": "F16-02",
+      "quote": "including the impact of the July 2026 cyclospora outbreak"
+    }
+  ],
+  "would_change_call": "New details on how badly the cyclospora outbreak has hit sales, or an announced use of the proceeds such as a large buyback or debt paydown, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F16-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F16-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F16-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F16-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F16-07",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F16-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F16-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-10",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-12",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-13",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-14",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-15",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-16",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F16-17",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

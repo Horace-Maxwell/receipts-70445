@@ -1,0 +1,73 @@
+{
+  "ticker": "GEHC",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "GE HealthCare reported third-quarter results that headlines describe as beating estimates, with a raised full-year outlook, and the stock finished the week well ahead of the S&P 500. Only headlines were available, not the earnings release itself, and the 10-Q shows tariffs still weighing on profit, with future tariff refunds uncertain. Much of the good news looks like it is already in the price, so the brief is Neutral at low confidence.",
+  "flags": [
+    {
+      "item_id": "F12-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "The company raised its full-year outlook along with strong organic revenue and EPS growth, which is earnings and guidance news.",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "item_id": "F12-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The 10-Q shows tariffs still cutting operating income, partly offset by tariff refunds whose future timing and amount are uncertain.",
+      "quote": "Direct tariffs negatively impacted our Operating income by $53 million and $209 million for the three and nine months ended September 30, 2026, respectively"
+    },
+    {
+      "item_id": "F12-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The 8-K furnishes the Q3 results release and discloses a segment CEO's resignation, which is not the company CEO or CFO and so is not critical.",
+      "quote": "Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The stock jumped 8.07% on the results day, and the price inputs show it 7.73 points ahead of the S&P 500 over 5 days, so much of the good news may already be priced in.",
+      "item_id": "F12-11",
+      "quote": "GE Healthcare Technologies Inc Stock (GEHC) Moved Up by 8.07% on Oct 28"
+    },
+    {
+      "claim": "Management says its tariff mitigation will not fully offset the costs of tariffs.",
+      "item_id": "F12-01",
+      "quote": "we do not expect that our mitigation actions will fully offset the additional costs or other negative impacts resulting from the tariffs"
+    },
+    {
+      "claim": "Part of this year's profit came from tariff refunds, and further refunds are uncertain.",
+      "item_id": "F12-01",
+      "quote": "The timing and amount of any additional refunds remain uncertain and are subject to eligibility requirements, administrative processing, and other limitations."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company raised its full-year outlook, with EPS up 25% to $1.34.",
+      "item_id": "F12-08",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "claim": "Third-quarter earnings and revenue beat estimates.",
+      "item_id": "F12-04",
+      "quote": "GE HealthCare Technologies (GEHC) Q3 Earnings and Revenues Beat Estimates"
+    },
+    {
+      "claim": "One outlet called it the company's best earnings report since the spin-off.",
+      "item_id": "F12-06",
+      "quote": "GE HealthCare Stock Eyes Breakout On Best Earnings Since Spinoff"
+    }
+  ],
+  "would_change_call": "Seeing the full earnings release with the size of the guidance raise, or an official company announcement confirming the reported acquisition, would change the call.",
+  "ignored": [
+    {"item_id": "F12-03", "reason": "rumor"},
+    {"item_id": "F12-05", "reason": "duplicate"},
+    {"item_id": "F12-07", "reason": "routine"},
+    {"item_id": "F12-09", "reason": "duplicate"},
+    {"item_id": "F12-10", "reason": "routine"},
+    {"item_id": "F12-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

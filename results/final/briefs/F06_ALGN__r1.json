@@ -1,0 +1,102 @@
+{
+  "ticker": "ALGN",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Align announced that its long-time CEO will retire at year end and named an outside successor from Procter & Gamble, in what the company describes as an orderly transition. A headline says third-quarter results beat earnings and revenue estimates, but no figures or guidance are in the packet, and the stock fell 2.99% in the window, trailing the S&P 500 by 2.43 points. An unconfirmed report of takeover interest was treated as a rumor.",
+  "flags": [
+    {
+      "item_id": "F06-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CEO is retiring and an outside successor will take over, a critical leadership change even though it appears planned and orderly.",
+      "quote": "at which time he will retire and begin serving as a strategic advisor to the Company"
+    },
+    {
+      "item_id": "F06-12",
+      "critical": false,
+      "direction": "positive",
+      "why": "The headline reports that quarterly results beat earnings and revenue estimates, though no figures or guidance are given.",
+      "quote": "Align Technology (ALGN) Beats Q3 Earnings and Revenue Estimates"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CEO change is a planned succession, with the outgoing CEO supporting the handover, which limits the shock to the business.",
+      "item_id": "F06-02",
+      "quote": "pleased that he will support Jen, the Board and the company through an orderly transition"
+    },
+    {
+      "claim": "Commentary on the quarter was mixed, pointing to more scanner installations but lower scanner revenue.",
+      "item_id": "F06-09",
+      "quote": "More iTero Installations, Lower Scanner Revenue"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The quarter beat earnings and revenue estimates, which could support outperformance.",
+      "item_id": "F06-12",
+      "quote": "Align Technology (ALGN) Beats Q3 Earnings and Revenue Estimates"
+    },
+    {
+      "claim": "The new CEO comes from outside the company, which adds uncertainty about strategy and execution during the transition.",
+      "item_id": "F06-01",
+      "quote": "Prior to joining the Company, she served as Chief Executive Officer, Health Care of The Procter"
+    }
+  ],
+  "would_change_call": "The actual quarterly figures and guidance, or company confirmation of the reported takeover interest, would be needed to move the call off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F06-04",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F06-03",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F06-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F06-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F06-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F06-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F06-10",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F06-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F06-13",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "flags[0].why: numbers ['31'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

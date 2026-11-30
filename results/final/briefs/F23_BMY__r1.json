@@ -1,0 +1,112 @@
+{
+  "ticker": "BMY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "BMY's CFO David Elkins will step down effective March 1, 2027, with an internal successor named, a departure the company says is unrelated to results, and the company reaffirmed all components of its 2026 guidance. Headlines also report mixed Sotyktu results in lupus trials and a BMS lawsuit against Medicare over a discount pick, but only headlines are available, so their impact is unclear. The stock already beat SPY by 3.03 points over the past 5 days.",
+  "flags": [
+    {
+      "item_id": "F23-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is critical by definition, though the transition is planned, has an internal successor, and is stated to be unrelated to results or disagreements.",
+      "quote": "will step down from his current position as Executive Vice President and Chief Financial Officer, effective on March 1, 2027"
+    },
+    {
+      "item_id": "F23-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "The company reaffirmed all components of its full-year guidance alongside the CFO announcement, reducing uncertainty around the transition.",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance"
+    },
+    {
+      "item_id": "F23-08",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Mixed late-stage trial results for Sotyktu in lupus could affect expectations for a pipeline product, but only the headline is available.",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    },
+    {
+      "item_id": "F23-05",
+      "critical": false,
+      "direction": "unclear",
+      "why": "BMS suing Medicare over a drug-price discount selection is major litigation tied to regulatory pricing, but the headline gives no detail on the drug or stakes.",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CFO departure is described as unrelated to financial results or accounting disagreements, limiting the signal of trouble.",
+      "item_id": "F23-01",
+      "quote": "His departure is not related to the Company\u2019s financial or operating results"
+    },
+    {
+      "claim": "The successor is an internal promotion under the company's succession planning process, suggesting continuity.",
+      "item_id": "F23-01",
+      "quote": "pursuant to the Company\u2019s senior management succession planning process"
+    },
+    {
+      "claim": "The Sotyktu lupus results were mixed rather than clearly positive or negative, so the net direction is uncertain.",
+      "item_id": "F23-08",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Reaffirming all components of 2026 guidance could support further outperformance.",
+      "item_id": "F23-02",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance"
+    },
+    {
+      "claim": "Losing the sitting CFO adds leadership-transition risk that could weigh on the stock.",
+      "item_id": "F23-01",
+      "quote": "will step down from his current position as Executive Vice President and Chief Financial Officer, effective on March 1, 2027"
+    },
+    {
+      "claim": "A lawsuit against Medicare over a discount selection signals exposure to drug-price negotiation on at least one product.",
+      "item_id": "F23-05",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "would_change_call": "Full details showing the Sotyktu lupus results failed key endpoints, or that the Medicare discount pick covers a major revenue product, would shift the call toward Bearish, while clearly positive trial detail would shift it toward Bullish.",
+  "ignored": [
+    {
+      "item_id": "F23-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-04",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F23-06",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

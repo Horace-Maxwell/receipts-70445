@@ -1,0 +1,44 @@
+{
+  "ticker": "AIG",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The only company-specific news this week is an 8-K saying the CEO of AIG's General Insurance segment, Jon Hancock, will retire at year-end and stay on as Senior Advisor. That is a planned segment-level change, not a departure of AIG's own CEO or CFO. The other filings are routine debt-offering paperwork, the news items are about unrelated organizations, and the stock beat the S&P 500 by only 0.76 points over the last 5 days, so there is little to suggest a move either way.",
+  "flags": [
+    {
+      "item_id": "F13-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The head of AIG's main General Insurance segment is retiring, which is a senior leadership change but a planned one at segment level, not the company CEO or CFO.",
+      "quote": "Jon Hancock, Executive Vice President and Chief Executive Officer, General Insurance, will retire"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The segment CEO change is an orderly, scheduled retirement effective December 31, 2026, and he stays on as an advisor, which limits disruption.",
+      "item_id": "F13-02",
+      "quote": "will retire and transition to the role of Senior Advisor, effective December 31, 2026"
+    },
+    {
+      "claim": "Group leadership is unchanged: Hancock will report to the company's existing President and CEO.",
+      "item_id": "F13-02",
+      "quote": "Mr. Hancock will report to Eric Andersen, President & Chief Executive Officer of AIG"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The departing executive runs General Insurance, AIG's core segment, so a successor who has not yet been named could bring some uncertainty.",
+      "item_id": "F13-02",
+      "quote": "Executive Vice President and Chief Executive Officer, General Insurance"
+    }
+  ],
+  "would_change_call": "A named successor with a different strategy for General Insurance, guidance changes, or other material company news would justify moving off Neutral.",
+  "ignored": [
+    {"item_id": "F13-01", "reason": "routine"},
+    {"item_id": "F13-04", "reason": "routine"},
+    {"item_id": "F13-05", "reason": "routine"},
+    {"item_id": "F13-03", "reason": "stale"},
+    {"item_id": "F13-06", "reason": "routine"},
+    {"item_id": "F13-07", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

@@ -1,0 +1,101 @@
+{
+  "ticker": "HD",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Home Depot disclosed that CEO Ted Decker is taking a temporary medical leave, with the senior EVP and the CFO jointly overseeing the Office of the CEO and the company expecting his return within a few months. The stock fell 4.71% over the week and trailed SPY by 5.11 points, so some of the leadership uncertainty may already be priced in; the only other company news was headline-only coverage of a small HVAC distributor acquisition by its SRS unit. With limited detail on the leave's duration and no earnings or guidance in the packet, the outlook versus the S&P 500 is balanced.",
+  "flags": [
+    {
+      "item_id": "F20-01",
+      "critical": false,
+      "direction": "negative",
+      "why": "The CEO is stepping away on a temporary medical leave with interim oversight split between two executives, which adds leadership uncertainty, but it is described as temporary rather than a departure, so it is not treated as critical.",
+      "quote": "will take a temporary medical leave from his role"
+    },
+    {
+      "item_id": "F20-07",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The SRS subsidiary is acquiring an HVAC distributor, but the packet has headlines only and no deal size, so its effect on the stock is unclear and likely small.",
+      "quote": "Home Depot-owned SRS expands HVAC distribution with Lohmiller acquisition"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company describes the leave as temporary and expects the CEO back within a few months, limiting the scope of the leadership change.",
+      "item_id": "F20-02",
+      "quote": "The company expects Decker to return within the next few months."
+    },
+    {
+      "claim": "The board named two long-time internal executives to run the Office of the CEO, which supports operational continuity.",
+      "item_id": "F20-01",
+      "quote": "has chosen two long-time Home Depot executives to oversee the operations of the Office of the CEO during the period of his absence"
+    },
+    {
+      "claim": "The board stresses that the two interim leaders have worked together for more than 20 years.",
+      "item_id": "F20-02",
+      "quote": "Both Ann-Marie and Richard are strong, seasoned executives who have worked together for more than 20 years"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The CFO is taking on extra responsibility as interim principal executive officer, stretching senior leadership during the absence.",
+      "item_id": "F20-01",
+      "quote": "has been designated as interim principal executive officer"
+    },
+    {
+      "claim": "The company itself flags execution risk around the management transition and the uncertain length of the leave.",
+      "item_id": "F20-02",
+      "quote": "our ability to successfully execute organizational changes, including management transitions"
+    }
+  ],
+  "would_change_call": "A disclosure that the CEO's leave will be extended or become permanent, or earnings and guidance results released in the next few weeks, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F20-03",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F20-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-06",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F20-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-10",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-12",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

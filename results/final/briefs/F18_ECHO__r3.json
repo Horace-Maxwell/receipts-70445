@@ -1,0 +1,136 @@
+{
+  "ticker": "ECHO",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "EchoStar's Hughes satellite subsidiary and several of its affiliates filed for bankruptcy reorganization after talks with bondholders on its maturing notes failed, while EchoStar itself and its other businesses are outside the filing. At the parent level, the AT&T spectrum sale closed and a large block of DISH Network secured notes was redeemed. The stock rose 7.08% for the week, 3.56 points ahead of the S&P 500, but is down 8.08% over 21 days with 51.3% annualized volatility, so the signals point in different directions.",
+  "flags": [
+    {
+      "item_id": "F18-07",
+      "critical": false,
+      "direction": "mixed",
+      "why": "EchoStar's Hughes subsidiary and several affiliates filed for bankruptcy reorganization, accelerating its notes, though EchoStar itself is not a debtor and the departing officer is not the company's CEO or CFO.",
+      "quote": "filed voluntary petitions for reorganization"
+    },
+    {
+      "item_id": "F18-09",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The quarterly report shows the Hughes unit lacked the cash to repay its maturing notes while parent-level debt was being retired after the AT&T closing.",
+      "quote": "does not currently have the necessary cash and cash equivalents and marketable investment securities and/or projected future cash flows or committed financing to fund this obligation"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The bankruptcy is limited to the Hughes unit, and the company says it does not affect EchoStar's other operations such as DISH TV, Sling TV and Boost Mobile.",
+      "item_id": "F18-08",
+      "quote": "Hughes\u2019 chapter 11 filing has no impact on EchoStar\u2019s other operations, employees or brands, including DISH TV, Sling TV, and Boost Mobile"
+    },
+    {
+      "claim": "The company disclosed that the Hughes unit could not fund its maturing notes, and the stock still rose 7.08% on the week, beating the S&P 500 by 3.56 points, which suggests the news was largely absorbed.",
+      "item_id": "F18-09",
+      "quote": "does not currently have the necessary cash and cash equivalents and marketable investment securities and/or projected future cash flows or committed financing to fund this obligation"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The AT&T closing let the company redeem $3.5 billion of DISH Network secured notes, a large cut in parent-level debt that could support a Bullish view.",
+      "item_id": "F18-09",
+      "quote": "the aggregate principal balance of $3.5 billion for the DISH Network 11 3/4% Senior Secured Notes due 2027 were redeemed in full"
+    },
+    {
+      "claim": "The company itself warns that trading in its securities during the bankruptcy cases is highly speculative and risky, which could support a Bearish view.",
+      "item_id": "F18-07",
+      "quote": "HSSC and EchoStar caution that trading in their respective securities during the pendency of the Chapter 11 Cases is highly speculative and poses substantial risks"
+    },
+    {
+      "claim": "A second subsidiary group, DISH DBS and certain of its subsidiaries, also entered bankruptcy cases on June 30, 2026.",
+      "item_id": "F18-09",
+      "quote": "On June 30, 2026, our subsidiary, DISH DBS Corporation and certain of its subsidiaries"
+    }
+  ],
+  "would_change_call": "Evidence that the Hughes bankruptcy creates claims against the parent, for example through the related-party transactions the new special committee is reviewing, would push toward Bearish, while a clean separation with no parent liability would push toward Bullish.",
+  "ignored": [
+    {
+      "item_id": "F18-01",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-02",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-12",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-13",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-15",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F18-16",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-17",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-18",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F18-19",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "flags[0].why: numbers ['11'] not in the cited quote or price inputs",
+          "evidence_for[2]: cites unknown item id 'price_inputs'"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

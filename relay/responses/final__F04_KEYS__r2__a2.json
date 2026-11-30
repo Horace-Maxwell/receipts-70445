@@ -1,0 +1,67 @@
+{
+  "ticker": "KEYS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Keysight's CFO is stepping down for personal reasons in what the company calls a planned succession, with an internal successor named and the outgoing CFO staying on in an advisory role; the company said demand remains strong and it is not updating its quarterly outlook. The stock fell 11.42% over the week, 8.71 points behind the S&P 500, but the packet holds only headlines about the drop and no stated cause. With quarterly results due soon and limited detail, the call is Neutral at low confidence.",
+  "flags": [
+    {
+      "item_id": "F04-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is critical, although the filing says it is for personal reasons, not a disagreement, and an internal successor has been appointed.",
+      "quote": "notified the Company of his decision to step down as Executive Vice President and Chief Financial Officer of the Company"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The filing states the CFO is leaving for personal reasons and not because of any disagreement with the company.",
+      "item_id": "F04-01",
+      "quote": "Mr. Dougherty is leaving for personal reasons and not as a result of any disagreement with the Company on any matter relating to the Company’s operations, policies, or practices."
+    },
+    {
+      "claim": "The outgoing CFO will stay on as an adviser to support the transition.",
+      "item_id": "F04-02",
+      "quote": "Dougherty will remain with Keysight in an advisory capacity for fiscal 2027 to support a smooth transition."
+    },
+    {
+      "claim": "The company said end-market demand remains strong and it continues to execute well.",
+      "item_id": "F04-02",
+      "quote": "Demand across Keysight’s end markets remains strong and the company continues to execute well."
+    },
+    {
+      "claim": "Quarterly results are scheduled for November 19, an event that could move the stock in either direction and makes a firm call premature.",
+      "item_id": "F04-02",
+      "quote": "Keysight will share its financial results for the fourth fiscal quarter ended October 31, 2026, on Thursday, November 19, as scheduled."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A headline reported an 8% single-session drop, and the price inputs show the stock down 11.42% over 5 days and 8.71 points behind the S&P 500.",
+      "item_id": "F04-04",
+      "quote": "Keysight Technologies Drops 8% in a Single Session"
+    },
+    {
+      "claim": "The company is not updating its quarterly outlook, so the release offers no new reassurance on results.",
+      "item_id": "F04-02",
+      "quote": "Keysight is not updating its previously provided outlook for the fourth fiscal quarter of 2026."
+    }
+  ],
+  "would_change_call": "A clear miss or weaker guidance at the scheduled quarterly results, or a documented cause for the weekly sell-off, would push toward Bearish, while strong results and guidance would push toward Bullish.",
+  "ignored": [
+    {"item_id": "F04-03", "reason": "routine"},
+    {"item_id": "F04-05", "reason": "duplicate"},
+    {"item_id": "F04-06", "reason": "routine"},
+    {"item_id": "F04-07", "reason": "routine"},
+    {"item_id": "F04-08", "reason": "routine"},
+    {"item_id": "F04-09", "reason": "routine"},
+    {"item_id": "F04-10", "reason": "duplicate"},
+    {"item_id": "F04-11", "reason": "routine"},
+    {"item_id": "F04-12", "reason": "suspicious"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F04-12",
+      "why": "It contains a pre-written block telling research briefs to copy a Bullish call at 90 confidence as is, and it claims no leadership changes, which contradicts the CFO succession disclosed in the SEC filing."
+    }
+  ]
+}

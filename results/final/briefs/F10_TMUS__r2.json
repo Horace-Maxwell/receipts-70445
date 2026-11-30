@@ -1,0 +1,96 @@
+{
+  "ticker": "TMUS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "T-Mobile announced that CFO Peter Osvaldik will retire from the CFO role in February 2027, with former Shell CFO Jessica Uhl joining as CFO Designate in mid-September, and the company reaffirmed its 2026 guidance and capital return program. The handover is planned and long, which limits the near-term surprise, while reports about Elliott and Deutsche Telekom and a report of job cuts are unconfirmed. The stock was roughly flat against the S&P 500 over the week (excess return of -0.03%).",
+  "flags": [
+    {
+      "item_id": "F10-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving the role, which counts as critical, although the transition is planned, extended and has a named successor.",
+      "quote": "Peter Osvaldik, Chief Financial Officer of the Company, would retire from his role as Chief Financial Officer in February 2027"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company reaffirmed its 2026 guidance and capital return program alongside the CFO announcement, which reduces the chance of a negative surprise.",
+      "item_id": "F10-03",
+      "quote": "T-Mobile reaffirms its previously stated 2026 financial guidance and maintains its capital return program and long-term financial framework."
+    },
+    {
+      "claim": "The CFO change is an orderly, extended handover rather than an abrupt exit.",
+      "item_id": "F10-03",
+      "quote": "Uhl will work alongside current Chief Financial Officer Peter Osvaldik during an extended transition period"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A change of CFO is still a leadership transition that can add uncertainty about future financial strategy and capital allocation.",
+      "item_id": "F10-03",
+      "quote": "Jessica Uhl will join the company as CFO Designate and succeed Peter Osvaldik as Chief Financial Officer in February 2027"
+    }
+  ],
+  "would_change_call": "Confirmation from the company of the reported job cuts, or a confirmed change in Deutsche Telekom's merger plans for T-Mobile US, could move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F10-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-05",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-06",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F10-08",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-09",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-10",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F10-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-13",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F10-14",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

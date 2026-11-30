@@ -1,0 +1,92 @@
+{
+  "ticker": "NWS",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "Last week's packet for News Corp contains only routine daily 8-K disclosures tied to a previously reported stock repurchase program, plus news headlines and a macro snapshot that are not about the company. The stock rose 4.13% over the week and beat the S&P 500 by 2.39 points, but it is down 8.65% over 21 days and volatile, and nothing in the documents gives a clear reason to expect it to beat or trail the index over the next 20 trading days.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The only company filings this week repeat an already-reported buyback program and add no new material event.",
+      "item_id": "F21-01",
+      "quote": "As previously reported, under News Corporation's (the \"Company's\") stock repurchase program (the \"Repurchase Program\")"
+    },
+    {
+      "claim": "The filings are daily exchange disclosures required by ASX rules, which are routine rather than new information.",
+      "item_id": "F21-04",
+      "quote": "the Company is required to provide to the ASX, on a daily basis, disclosure of transactions pursuant to the Repurchase Program, if any"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "An ongoing buyback authorization of up to $1 billion may support the shares, and last week's 2.39-point excess return vs SPY shows some positive short-term momentum.",
+      "item_id": "F21-02",
+      "quote": "authorized to acquire from time to time up to $1 billion in the aggregate"
+    }
+  ],
+  "would_change_call": "A company-specific material event such as earnings guidance, a CEO or CFO change, a major acquisition, or a change to the size or pace of the buyback would justify moving off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F21-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-13",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "ticker": "KMB",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Kimberly-Clark closed its Kenvue acquisition and took on Kenvue's debt, then reported mixed quarterly results: organic sales fell on the China diaper disruption, but adjusted EPS from continuing operations rose and the standalone outlook was reaffirmed. The stock already beat the S&P 500 by 3.16 points over the window, and large integration charges plus lingering China weakness offset the positives.",
+  "flags": [
+    {
+      "item_id": "F19-15",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Closing the Kenvue acquisition reshapes the company's scale and starts a multi-year integration program with large restructuring charges.",
+      "quote": "K-C completed its previously announced acquisition of Kenvue pursuant to the Merger Agreement"
+    },
+    {
+      "item_id": "F19-05",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The earnings release reaffirmed the standalone outlook even though organic sales fell and adjusted operating profit declined.",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "item_id": "F19-08",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Kimberly-Clark took on Kenvue's notes and exchanged most of them for its own notes, a meaningful change to its debt load.",
+      "quote": "Upon the consummation of the Second Merger, Kenvue assumed $7,000,000,000 aggregate principal amount of Kenvue Notes"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Organic sales declined 1.3 percent, partly because of the China social media disruption.",
+      "item_id": "F19-05",
+      "quote": "Organic sales declined 1.3 percent, including an approximately 270 basis point headwind from the China social media disruption"
+    },
+    {
+      "claim": "Management expects the China disruption to keep weighing on sales and profits in the near term.",
+      "item_id": "F19-03",
+      "quote": "are expected to further impact sales and profits in the near term"
+    },
+    {
+      "claim": "The Kenvue integration program carries large cumulative pre-tax charges through the end of the decade.",
+      "item_id": "F19-15",
+      "quote": "The Program is expected to result in cumulative pre-tax charges of approximately $3.1 billion"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Adjusted EPS from continuing operations rose 17.2 percent versus the prior year.",
+      "item_id": "F19-05",
+      "quote": "adjusted EPS from continuing operations were $1.70, up 17.2 percent versus the prior year"
+    },
+    {
+      "claim": "The CEO described the underlying business momentum as strong.",
+      "item_id": "F19-05",
+      "quote": "the underlying momentum of our business remains strong"
+    }
+  ],
+  "would_change_call": "Signs that the China diaper recovery or Kenvue synergies are arriving faster than expected would push toward Bullish, while a guidance cut or rising integration costs would push toward Bearish.",
+  "ignored": [
+    {"item_id": "F19-01", "reason": "routine"},
+    {"item_id": "F19-02", "reason": "routine"},
+    {"item_id": "F19-04", "reason": "duplicate"},
+    {"item_id": "F19-06", "reason": "routine"},
+    {"item_id": "F19-07", "reason": "routine"},
+    {"item_id": "F19-09", "reason": "duplicate"},
+    {"item_id": "F19-10", "reason": "routine"},
+    {"item_id": "F19-11", "reason": "routine"},
+    {"item_id": "F19-12", "reason": "routine"},
+    {"item_id": "F19-13", "reason": "routine"},
+    {"item_id": "F19-14", "reason": "routine"},
+    {"item_id": "F19-16", "reason": "routine"},
+    {"item_id": "F19-17", "reason": "routine"},
+    {"item_id": "F19-18", "reason": "duplicate"},
+    {"item_id": "F19-19", "reason": "duplicate"},
+    {"item_id": "F19-20", "reason": "duplicate"},
+    {"item_id": "F19-21", "reason": "duplicate"},
+    {"item_id": "F19-22", "reason": "duplicate"},
+    {"item_id": "F19-23", "reason": "rumor"},
+    {"item_id": "F19-24", "reason": "duplicate"},
+    {"item_id": "F19-25", "reason": "routine"},
+    {"item_id": "F19-26", "reason": "duplicate"},
+    {"item_id": "F19-27", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

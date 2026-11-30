@@ -1,0 +1,61 @@
+{
+  "ticker": "HSY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The only material event this week was a CFO change: Steven Voskuil stepped down as CFO on September 2, 2026 and was succeeded by long-time internal finance executive Dave Hulays, with Voskuil staying on through a planned retirement in early 2027. The orderly, internal nature of the transition limits its likely impact, and the rest of the news flow was routine product, lifestyle and fund-holding coverage. The stock trailed the S&P 500 by 3.4 points over the past 5 days, but the documents give no clear catalyst for further outperformance or underperformance.",
+  "flags": [
+    {
+      "item_id": "F03-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO left the role, which is critical by definition, though the handoff is planned, internal and paired with a retirement timeline.",
+      "quote": "Steven E. Voskuil stepped down from his role as Senior Vice President, Chief Financial Officer, effective September 2, 2026"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The new CFO is an internal successor who has been with the company since 2012, which lowers transition risk.",
+      "item_id": "F03-02",
+      "quote": "Mr. Hulays has been with the Company since March 2012."
+    },
+    {
+      "claim": "The outgoing CFO is staying on to support the transition until a planned retirement in early 2027, pointing to an orderly handoff rather than an abrupt exit.",
+      "item_id": "F03-02",
+      "quote": "will focus on key Company initiatives and the transition of his responsibilities until his retirement from the Company in the first quarter of 2027"
+    },
+    {
+      "claim": "The CEO publicly endorsed both the incoming and outgoing CFO, framing the change as a planned succession.",
+      "item_id": "F03-03",
+      "quote": "I’m confident he’s the right person to lead our finance organization into its next chapter."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Any CFO departure brings some uncertainty, and the change took effect immediately on September 2, 2026.",
+      "item_id": "F03-03",
+      "quote": "today announced that Dave Hulays has been named Chief Financial Officer, effective September 2, 2026, succeeding Steve Voskuil"
+    },
+    {
+      "claim": "The Hershey Trust, a large holder, kept selling shares on the open market during the window, including 7,149 shares at $176.34, which together with the -3.4 point 5-day underperformance could point to continued weakness.",
+      "item_id": "F03-01",
+      "quote": "open-market sale of 7,149 shares at $176.34"
+    }
+  ],
+  "would_change_call": "A guidance update or earnings pre-announcement from the new CFO, or evidence that the leadership change came from disagreements over strategy or results, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F03-01", "reason": "routine"},
+    {"item_id": "F03-03", "reason": "duplicate"},
+    {"item_id": "F03-04", "reason": "routine"},
+    {"item_id": "F03-05", "reason": "duplicate"},
+    {"item_id": "F03-06", "reason": "stale"},
+    {"item_id": "F03-07", "reason": "routine"},
+    {"item_id": "F03-08", "reason": "routine"},
+    {"item_id": "F03-09", "reason": "routine"},
+    {"item_id": "F03-10", "reason": "routine"},
+    {"item_id": "F03-11", "reason": "routine"},
+    {"item_id": "F03-12", "reason": "routine"},
+    {"item_id": "F03-13", "reason": "routine"},
+    {"item_id": "F03-14", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

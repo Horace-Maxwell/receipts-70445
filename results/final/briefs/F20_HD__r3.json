@@ -1,0 +1,102 @@
+{
+  "ticker": "HD",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Home Depot disclosed on August 12 that CEO Ted Decker is taking a temporary medical leave, with the CFO designated interim principal executive officer and a senior EVP overseeing day-to-day operations; the company expects him back within a few months. The stock already trailed SPY by 5.11 points over the week and has weak 12-1 momentum of -12.26%, while upcoming earnings are referenced but no results or guidance are in this packet. With the leadership news partly priced in and no fundamental data, the outlook versus the S&P 500 is unclear.",
+  "flags": [
+    {
+      "item_id": "F20-01",
+      "critical": true,
+      "direction": "negative",
+      "why": "The company's own CEO is stepping away from his role on medical leave and the CFO has been named interim principal executive officer, creating leadership uncertainty.",
+      "quote": "will take a temporary medical leave from his role"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company frames the absence as temporary, with an expected return in months rather than a permanent departure.",
+      "item_id": "F20-02",
+      "quote": "The company expects Decker to return within the next few months."
+    },
+    {
+      "claim": "Interim oversight goes to long-tenured insiders who have worked together for more than 20 years, which may limit operational disruption.",
+      "item_id": "F20-02",
+      "quote": "Both Ann-Marie and Richard are strong, seasoned executives who have worked together for more than 20 years"
+    },
+    {
+      "claim": "A formal interim principal executive officer has been designated, giving continuity for reporting and governance.",
+      "item_id": "F20-01",
+      "quote": "has been designated as interim principal executive officer"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company itself flags execution risk around management transitions, and the stock fell 4.71% in the week (5.11 points behind SPY) with 12-1 momentum of -12.26%, which could point to continued underperformance.",
+      "item_id": "F20-02",
+      "quote": "our ability to successfully execute organizational changes, including management transitions"
+    },
+    {
+      "claim": "The CFO is now carrying the interim principal executive role on top of financial management heading into an earnings period, stretching senior leadership.",
+      "item_id": "F20-01",
+      "quote": "Richard V. McPhail, Executive Vice President and Chief Financial Officer, is providing oversight"
+    }
+  ],
+  "would_change_call": "Earnings results and guidance, or news that the CEO's leave will be extended or become a permanent departure, would likely move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F20-02",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F20-03",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F20-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F20-12",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "ticker": "BMY",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Bristol Myers Squibb announced that its CFO, David Elkins, will step down and be replaced by an internal successor, Kevin Dillon, and in the same release it reaffirmed all of its 2026 guidance. Headlines also reported mixed Sotyktu lupus trial results and a BMY lawsuit against Medicare over a drug discount selection, but only the headlines are available. The stock beat the S&P 500 by 3.03 points over the last 5 days, and the mixed news does not clearly point either way for the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "F23-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is critical by definition, but the move is planned, has an internal successor, and the filing says it is not related to any disagreement.",
+      "quote": "he will step down from his current position as Executive Vice President and Chief Financial Officer, effective on March 1, 2027"
+    },
+    {
+      "item_id": "F23-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "The company reaffirmed every part of its full-year guidance alongside the CFO announcement, which lowers the risk that the departure signals a problem with results.",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance reaffirmed on its third quarter earnings call on October 29, 2026."
+    },
+    {
+      "item_id": "F23-08",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Clinical trial results for a marketed drug in a new indication could affect its expected growth, but the headline gives no detail on how mixed the results were.",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    },
+    {
+      "item_id": "F23-05",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Litigation against Medicare over a drug-price discount selection touches regulatory pricing risk, but the headline does not say which drug is involved or what is at stake.",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CFO change looks orderly: the filing says it is unrelated to results or to any accounting disagreement.",
+      "item_id": "F23-01",
+      "quote": "His departure is not related to the Company\u2019s financial or operating results or to any disagreements with the Company"
+    },
+    {
+      "claim": "Guidance for 2026 was reaffirmed in full, so there is no new earnings signal either way.",
+      "item_id": "F23-02",
+      "quote": "Bristol Myers Squibb today is reaffirming all components of its full year 2026 guidance"
+    },
+    {
+      "claim": "The successor is an internal promotion made through planned succession, which limits disruption.",
+      "item_id": "F23-01",
+      "quote": "pursuant to the Company\u2019s senior management succession planning process"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Mixed lupus trial results for Sotyktu could weigh on the stock if they reduce the drug's expected growth.",
+      "item_id": "F23-08",
+      "quote": "Bristol Myers reports mixed results for Sotyktu in lupus trials"
+    },
+    {
+      "claim": "The CFO is still leaving, and a finance leadership change can add uncertainty for investors.",
+      "item_id": "F23-02",
+      "quote": "David Elkins, Executive Vice President and Chief Financial Officer, will be stepping down effective March 1, 2027"
+    },
+    {
+      "claim": "A lawsuit over Medicare's discount selection points to pricing pressure on at least one product.",
+      "item_id": "F23-05",
+      "quote": "Bristol Myers Squibb Sues Trump\u2019s Medicare Over Discount Pick"
+    }
+  ],
+  "would_change_call": "Full details showing that the Sotyktu lupus data or the Medicare discount dispute meaningfully changes expected revenue, or any revision to the reaffirmed guidance, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F23-06",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F23-04",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F23-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F23-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

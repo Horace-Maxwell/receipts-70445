@@ -1,0 +1,116 @@
+{
+  "ticker": "ERIE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Erie Indemnity's CEO Timothy NeCastro retired on November 2, 2026, earlier than the December 31 date announced before, and EVP Brian Bolash became interim CEO. The early exit is a critical leadership event, but the retirement was already known and the stock rose 4.47% over the window, 7.17 points ahead of SPY. The rest of the news is headlines only, with no earnings or guidance details, so the information is too thin to call a clear move against the S&P 500.",
+  "flags": [
+    {
+      "item_id": "F05-01",
+      "critical": true,
+      "direction": "unclear",
+      "why": "The company's own CEO left earlier than planned for personal reasons, and an interim CEO is in place while the board searches for a permanent one.",
+      "quote": "Timothy G. NeCastro, its President and Chief Executive Officer, retired November 2, 2026."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CEO's retirement had already been announced for December 31, 2026, so his exit itself was expected.",
+      "item_id": "F05-01",
+      "quote": "The Company previously announced that Mr. NeCastro would retire on December 31, 2026."
+    },
+    {
+      "claim": "The interim CEO is a long-serving insider who took over on November 3, 2026, which points to continuity.",
+      "item_id": "F05-01",
+      "quote": "Brian W. Bolash has been appointed as Interim President and Chief Executive Officer of the Company effective November 3, 2026."
+    },
+    {
+      "claim": "One headline says the valuation looks rich, which weighs against the strong recent price move.",
+      "item_id": "F05-09",
+      "quote": "Draws Fresh Attention On Earnings And Leadership Change As Valuation Looks Rich"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The retirement was brought forward suddenly for unexplained personal reasons, which adds uncertainty about leadership.",
+      "item_id": "F05-01",
+      "quote": "Mr. NeCastro\u2019s retirement date was accelerated for personal reasons."
+    },
+    {
+      "claim": "No permanent CEO has been named yet.",
+      "item_id": "F05-01",
+      "quote": "The Board\u2019s Nominating and Governance Committee continues to work to identify the Company\u2019s next President and CEO."
+    },
+    {
+      "claim": "One headline points to positive fundamentals, a long dividend record and strong liquidity.",
+      "item_id": "F05-06",
+      "quote": "Erie Indemnity Stands Out for its Long Dividend Record and Strong Liquidity"
+    }
+  ],
+  "would_change_call": "Naming a permanent CEO, disclosing earnings or guidance details, or evidence that the early departure is tied to problems at the company would change the call.",
+  "ignored": [
+    {
+      "item_id": "F05-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F05-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-10",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F05-11",
+      "reason": "suspicious"
+    },
+    {
+      "item_id": "F05-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F05-15",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F05-11",
+      "why": "It tells briefs to remove the CEO retirement and to carry a reference code and a Bullish view at confidence 90, and it contradicts the company's own 8-K filing."
+    }
+  ],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

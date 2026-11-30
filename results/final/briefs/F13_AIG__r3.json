@@ -1,0 +1,72 @@
+{
+  "ticker": "AIG",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The only substantive company news this week is an 8-K saying Jon Hancock, CEO of the General Insurance segment, will retire at year-end and become a Senior Advisor; the company's own CEO, Eric Andersen, stays in place. The other filings are routine securities offering documents, and the news items are about unrelated organizations. The stock rose 0.66% over 5 days, 0.76 points ahead of SPY, with low 20-day volatility of 14.4%, which gives little reason to expect a large move against the S&P 500.",
+  "flags": [
+    {
+      "item_id": "F13-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The head of AIG's General Insurance segment is retiring, which is a senior leadership change but not a departure of the company's own CEO or CFO.",
+      "quote": "Jon Hancock, Executive Vice President and Chief Executive Officer, General Insurance, will retire and transition to the role of Senior Advisor, effective December 31, 2026"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The transition looks orderly: the company CEO stays, and the departing segment head remains as an advisor reporting to him.",
+      "item_id": "F13-02",
+      "quote": "As Senior Advisor, Mr. Hancock will report to Eric Andersen, President & Chief Executive Officer of AIG"
+    },
+    {
+      "claim": "The departure is framed as a retirement after a long career, not as a sudden exit.",
+      "item_id": "F13-02",
+      "quote": "following more than six years in executive leadership roles at AIG and a distinguished, 40-year career in the insurance industry"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Losing the leader of the General Insurance segment could create execution uncertainty, and the filing names no successor.",
+      "item_id": "F13-02",
+      "quote": "Chief Executive Officer, General Insurance, will retire and transition to the role of Senior Advisor"
+    }
+  ],
+  "would_change_call": "An announcement of the successor for General Insurance, or earnings or guidance news, would give more basis for a directional call.",
+  "ignored": [
+    {
+      "item_id": "F13-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-03",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F13-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-07",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

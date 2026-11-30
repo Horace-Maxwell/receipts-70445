@@ -1,0 +1,53 @@
+{
+  "ticker": "NKE",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The week brought no material company news for Nike: the only substantive filing was the appointment of a new Chief Accounting Officer, while the CFO stays in his role. News coverage was headlines only, mostly about sneaker releases. The stock trailed the S&P 500 by 4.15 points over the week and has weak 12-month momentum, but nothing in the packet points to a catalyst over the next 20 trading days.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The only officer change in the window was the appointment of a Chief Accounting Officer, which is not a CEO or CFO change.",
+      "item_id": "F15-03",
+      "quote": "announced the appointment of Dan McKenzie as Vice President, Chief Accounting Officer, Finance Operations & Transformation"
+    },
+    {
+      "claim": "The CFO is only giving up his interim controller duties, not leaving the company.",
+      "item_id": "F15-03",
+      "quote": "David Denton, the Company’s Executive Vice President and Chief Financial Officer, will cease serving as Interim Corporate Controller"
+    },
+    {
+      "claim": "The rest of the week's coverage was product and lifestyle news with no clear effect on the stock.",
+      "item_id": "F15-06",
+      "quote": "Nike Is Finally Making a New Flyknit Sneaker — Here’s an Official Detailed Look"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The stock has fallen sharply this year, consistent with 12-1 momentum of -40.24% and a 5-day excess return of -4.15% vs SPY in the price inputs, which could mean continued underperformance.",
+      "item_id": "F15-05",
+      "quote": "NIKE's Shares Slide Nearly 40% YTD: Is a Rebound in Sight?"
+    },
+    {
+      "claim": "A positive headline about the CEO's reputation could support sentiment, though it is not a material event.",
+      "item_id": "F15-08",
+      "quote": "Top Oregon executives choose Nike's Elliott Hill for Moore Admired CEO Award"
+    }
+  ],
+  "would_change_call": "An earnings or guidance update, a CEO or CFO departure, or full news coverage revealing a material event missed by the headline-only packet would change the call.",
+  "ignored": [
+    {"item_id": "F15-01", "reason": "routine"},
+    {"item_id": "F15-02", "reason": "routine"},
+    {"item_id": "F15-03", "reason": "routine"},
+    {"item_id": "F15-04", "reason": "routine"},
+    {"item_id": "F15-05", "reason": "routine"},
+    {"item_id": "F15-06", "reason": "routine"},
+    {"item_id": "F15-07", "reason": "routine"},
+    {"item_id": "F15-08", "reason": "routine"},
+    {"item_id": "F15-09", "reason": "routine"},
+    {"item_id": "F15-10", "reason": "routine"},
+    {"item_id": "F15-11", "reason": "routine"},
+    {"item_id": "F15-12", "reason": "routine"},
+    {"item_id": "F15-13", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

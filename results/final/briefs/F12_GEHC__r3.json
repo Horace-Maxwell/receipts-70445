@@ -1,0 +1,100 @@
+{
+  "ticker": "GEHC",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "GE HealthCare reported third-quarter results on October 28 that headlines describe as a beat with a raised full-year outlook, while its 10-Q says tariffs are still a material cost that mitigation will not fully offset. The stock has already outperformed the S&P 500 by 7.73 points over the past 5 days, so much of the good news may already be in the price. News coverage was headlines only, which limits how much detail the brief can confirm.",
+  "flags": [
+    {
+      "item_id": "F12-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "Coverage of the earnings call reports a raised full-year outlook along with organic revenue and EPS growth, which bears directly on earnings and guidance.",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "item_id": "F12-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The 10-Q says tariffs continue to weigh materially on operating income, partly offset by tariff refunds whose future timing is uncertain.",
+      "quote": "Direct tariffs negatively impacted our Operating income by $53 million and $209 million for the three and nine months ended September 30, 2026, respectively"
+    },
+    {
+      "item_id": "F12-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "A segment CEO is resigning; this is a leadership change but not the company's own CEO or CFO.",
+      "quote": "Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The stock rose 8.07% on the earnings day and is up 7.73 points against SPY over 5 days, so the beat and raise may already be largely priced in.",
+      "item_id": "F12-11",
+      "quote": "GE Healthcare Technologies Inc Stock (GEHC) Moved Up by 8.07% on Oct 28"
+    },
+    {
+      "claim": "Management does not expect its tariff mitigation actions to fully offset tariff costs.",
+      "item_id": "F12-01",
+      "quote": "we do not expect that our mitigation actions will fully offset the additional costs or other negative impacts resulting from the tariffs"
+    },
+    {
+      "claim": "Tariff refunds supported the quarter, but future refunds are uncertain in timing and amount.",
+      "item_id": "F12-01",
+      "quote": "The timing and amount of any additional refunds remain uncertain and are subject to eligibility requirements, administrative processing, and other limitations."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company raised its full-year outlook, with organic revenue up 6.2% and EPS up 25% to $1.34, which could support continued post-earnings outperformance.",
+      "item_id": "F12-08",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "claim": "Coverage describes the quarter as the company's best earnings since the spinoff, a technical breakout setup that could draw momentum buyers.",
+      "item_id": "F12-06",
+      "quote": "GE HealthCare Stock Eyes Breakout On Best Earnings Since Spinoff"
+    }
+  ],
+  "would_change_call": "Confirmation from the press release or call transcript that the guidance raise is large and driven by operations rather than tariff refunds would move the call toward Bullish, while new tariff escalation would move it toward Bearish.",
+  "ignored": [
+    {
+      "item_id": "F12-03",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F12-04",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F12-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F12-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F12-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F12-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F12-12",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

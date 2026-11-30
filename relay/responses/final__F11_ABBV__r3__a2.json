@@ -1,0 +1,69 @@
+{
+  "ticker": "ABBV",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "AbbVie's 10-Q showed solid nine-month revenue growth and disclosed a court ruling that blocked Medicare price-setting for Botox, and post-earnings coverage was favorable. Most other items were headlines about modest R&D investments and licensing deals. With earnings already reported and the Botox ruling open to appeal, the brief leans Neutral with modest confidence.",
+  "flags": [
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "The 10-Q discloses that a federal court vacated Botox's selection for Medicare price negotiation, removing a future pricing overhang unless reversed on appeal.",
+      "quote": "On October 29, 2026, the United States District Court for the District of Columbia vacated and set aside CMS's selection of Botox for the Medicare Drug Price Negotiation Program"
+    },
+    {
+      "item_id": "F11-09",
+      "critical": false,
+      "direction": "positive",
+      "why": "Earnings coverage reports a raised fair value estimate on pipeline progress, indicating the quarterly results were received well.",
+      "quote": "AbbVie Earnings: Raising Our Fair Value Estimate With Significant Pipeline Progress"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The Botox pricing win is not final because the government can appeal the ruling.",
+      "item_id": "F11-01",
+      "quote": "The ruling is subject to appeal by the government."
+    },
+    {
+      "claim": "Nine-month results carried large charges, including $4.7 billion for the change in fair value of contingent consideration.",
+      "item_id": "F11-01",
+      "quote": "(ii) $4.7 billion for the change in fair value of contingent consideration liabilities"
+    },
+    {
+      "claim": "Drug pricing legislation remains a continuing headwind for the business.",
+      "item_id": "F11-01",
+      "quote": "The Inflation Reduction Act of 2022 has and will continue to have a significant impact on AbbVie’s business."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Nine-month worldwide net revenues grew 11% on a reported basis.",
+      "item_id": "F11-01",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    },
+    {
+      "claim": "A federal court vacated the selection of Botox for Medicare price negotiation.",
+      "item_id": "F11-01",
+      "quote": "On October 29, 2026, the United States District Court for the District of Columbia vacated and set aside CMS's selection of Botox for the Medicare Drug Price Negotiation Program"
+    },
+    {
+      "claim": "Morningstar raised its fair value estimate after earnings, citing pipeline progress.",
+      "item_id": "F11-09",
+      "quote": "AbbVie Earnings: Raising Our Fair Value Estimate With Significant Pipeline Progress"
+    }
+  ],
+  "would_change_call": "A government appeal or reversal of the Botox ruling would tilt the call toward Bearish, while confirmation that the ruling stands alongside further positive pipeline readouts would tilt it toward Bullish.",
+  "ignored": [
+    {"item_id": "F11-02", "reason": "routine"},
+    {"item_id": "F11-03", "reason": "routine"},
+    {"item_id": "F11-04", "reason": "duplicate"},
+    {"item_id": "F11-05", "reason": "duplicate"},
+    {"item_id": "F11-06", "reason": "routine"},
+    {"item_id": "F11-07", "reason": "routine"},
+    {"item_id": "F11-08", "reason": "routine"},
+    {"item_id": "F11-10", "reason": "routine"},
+    {"item_id": "F11-11", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

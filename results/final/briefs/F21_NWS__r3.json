@@ -1,0 +1,93 @@
+{
+  "ticker": "NWS",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "There was no material News Corp news in the window: the company's SEC filings were routine daily disclosures of buyback activity sent to the Australian exchange, and the news headlines covered unrelated topics. The stock rose 4.13% over the window and beat SPY by 2.39 points, but with no company-specific catalyst there is little basis to expect it to beat or trail the market by much over the coming weeks.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The company filings in the window are routine daily disclosures of repurchase activity, not new material events.",
+      "item_id": "F21-01",
+      "quote": "the Company is required to provide to the ASX, on a daily basis, disclosure of transactions pursuant to the Repurchase Program, if any."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company has an existing buyback authorization of up to $1 billion that may support the shares.",
+      "item_id": "F21-01",
+      "quote": "the Company is authorized to acquire from time to time up to $1 billion in the aggregate of the Company's outstanding shares"
+    }
+  ],
+  "would_change_call": "A company earnings or guidance update, a confirmed deal, or a CEO or CFO change would give a basis for a directional call.",
+  "ignored": [
+    {
+      "item_id": "F21-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F21-13",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "summary: numbers ['8'] not found in any document or price input"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}
