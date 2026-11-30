@@ -1,0 +1,17 @@
+{
+  "ticker": "CDW",
+  "window_start": "2026-08-03",
+  "window_end": "2026-08-07",
+  "features": {
+    "as_of": "2026-08-07",
+    "last_close": 134.6,
+    "return_5d_pct": -8.12,
+    "excess_return_5d_vs_spy_pct": -11.63,
+    "return_21d_pct": -3.14,
+    "momentum_12_1_pct": -13.65,
+    "volatility_20d_annualized_pct": 55.3
+  },
+  "warnings": [
+    "News: GDELT did not answer after 2 attempts; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

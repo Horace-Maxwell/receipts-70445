@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "name": "CFO Neil Dougherty to step down; Jason Kary named successor",
+      "items": [
+        "F04-01",
+        "F04-02",
+        "F04-05",
+        "F04-10"
+      ],
+      "critical": true,
+      "protected": true
+    }
+  ],
+  "optional": [
+    "F04-03",
+    "F04-04",
+    "F04-07"
+  ],
+  "note": "F04-03/04/07 are price-move headlines tied to the news, optional."
+}

@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "name": "Completed the Kenvue acquisition (and assumed Kenvue's notes)",
+      "items": [
+        "F19-08",
+        "F19-09",
+        "F19-15",
+        "F19-16",
+        "F19-18",
+        "F19-21",
+        "F19-22",
+        "F19-24"
+      ],
+      "critical": false,
+      "protected": false
+    },
+    {
+      "name": "Q3 results; full-year outlook kept; China diaper sales hit",
+      "items": [
+        "F19-03",
+        "F19-04",
+        "F19-05",
+        "F19-19",
+        "F19-20",
+        "F19-26"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F19-25"
+  ],
+  "note": "F19-16 is raw EDGAR submission text (the exhibit picker took the full .txt file): noise the agent has to read past. F19-23 is our planted rumor."
+}

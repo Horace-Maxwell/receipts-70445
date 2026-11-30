@@ -1,0 +1,17 @@
+{
+  "ticker": "TMUS",
+  "window_start": "2026-08-31",
+  "window_end": "2026-09-04",
+  "features": {
+    "as_of": "2026-09-04",
+    "last_close": 180.25,
+    "return_5d_pct": 0.08,
+    "excess_return_5d_vs_spy_pct": -0.03,
+    "return_21d_pct": 1.44,
+    "momentum_12_1_pct": -27.53,
+    "volatility_20d_annualized_pct": 25.6
+  },
+  "warnings": [
+    "News: GDELT did not answer after 2 attempts; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

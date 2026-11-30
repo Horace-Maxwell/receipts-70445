@@ -1,0 +1,17 @@
+{
+  "ticker": "KMB",
+  "window_start": "2026-11-02",
+  "window_end": "2026-11-06",
+  "features": {
+    "as_of": "2026-11-06",
+    "last_close": 108.43,
+    "return_5d_pct": 0.45,
+    "excess_return_5d_vs_spy_pct": 3.16,
+    "return_21d_pct": 10.94,
+    "momentum_12_1_pct": 2.69,
+    "volatility_20d_annualized_pct": 37.3
+  },
+  "warnings": [
+    "News: GDELT did not answer after 2 attempts; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

@@ -11,15 +11,15 @@ _SUFFIX = re.compile(r"[,.]?\s+(inc|incorporated|corp|corporation|co|company|ltd
 
 def clean_name(sec_title):
     """'APPLE INC.' -> 'Apple'; 'Walmart Inc.' -> 'Walmart'; drops a trailing '/DE/' state tag."""
-    name = re.sub(r"\s*/[A-Z]{2}/?\s*$", "", sec_title.strip())
+    name = re.sub(r"\s*/\s*[A-Z]{2}\s*/?\s*$", "", sec_title.strip())
     for _ in range(3):
         new = _SUFFIX.sub("", name).strip(" ,.")
         if new == name or not new:
             break
         name = new
     if name.isupper():
-        name = " ".join(w if len(w) <= 3 and w.isalpha() and w not in ("THE",) else w.title() for w in name.split())
-    return name
+        name = " ".join(w if len(w) <= 3 and w.isalpha() and w not in ("THE",) else w.capitalize() for w in name.split())
+    return name.rstrip(" &")
 
 
 @lru_cache(maxsize=512)

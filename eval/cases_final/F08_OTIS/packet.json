@@ -1,0 +1,17 @@
+{
+  "ticker": "OTIS",
+  "window_start": "2026-09-14",
+  "window_end": "2026-09-18",
+  "features": {
+    "as_of": "2026-09-18",
+    "last_close": 68.13,
+    "return_5d_pct": -0.84,
+    "excess_return_5d_vs_spy_pct": -0.75,
+    "return_21d_pct": -4.77,
+    "momentum_12_1_pct": -18.0,
+    "volatility_20d_annualized_pct": 19.2
+  },
+  "warnings": [
+    "News: GDELT found no articles for this company in the window; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

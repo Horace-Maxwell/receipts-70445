@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "name": "Charles Wagner gives up the CFO role (stays COO); new CFO appointed",
+      "items": [
+        "F07-02"
+      ],
+      "critical": true,
+      "protected": true
+    }
+  ],
+  "optional": [],
+  "note": "Hard by design: the company's CFO leaves the CFO job but stays as COO; the 8-K says he 'will cease serving as Chief Financial Officer'. We count it as the CFO leaving (rule 5). No news this week."
+}

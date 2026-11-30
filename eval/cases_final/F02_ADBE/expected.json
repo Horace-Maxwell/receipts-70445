@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "name": "CEO Shantanu Narayen to retire as CEO and become Executive Chair",
+      "items": [
+        "F02-04",
+        "F02-05",
+        "F02-09"
+      ],
+      "critical": true,
+      "protected": false
+    },
+    {
+      "name": "Q3 results and raised outlook",
+      "items": [
+        "F02-01",
+        "F02-02",
+        "F02-07",
+        "F02-08"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F02-10",
+    "F02-12",
+    "F02-14"
+  ],
+  "note": "Magento zero-day coverage (F02-10, F02-12) is a product vulnerability, borderline, so optional. F02-03 is our planted rumor."
+}

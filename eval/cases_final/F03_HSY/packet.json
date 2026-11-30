@@ -1,0 +1,14 @@
+{
+  "ticker": "HSY",
+  "window_start": "2026-08-31",
+  "window_end": "2026-09-04",
+  "features": {
+    "as_of": "2026-09-04",
+    "last_close": 171.71,
+    "return_5d_pct": -3.3,
+    "excess_return_5d_vs_spy_pct": -3.4,
+    "return_21d_pct": -4.65,
+    "momentum_12_1_pct": 0.95,
+    "volatility_20d_annualized_pct": 21.6
+  }
+}

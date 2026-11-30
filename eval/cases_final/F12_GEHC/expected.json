@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "name": "Q3 results beat; raised full-year outlook",
+      "items": [
+        "F12-01",
+        "F12-02",
+        "F12-04",
+        "F12-06",
+        "F12-07",
+        "F12-08",
+        "F12-10",
+        "F12-11"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F12-05",
+    "F12-09"
+  ],
+  "note": "Near miss: the earnings 8-K (F12-02) also reports that the CEO of the Patient Care Solutions segment will resign. Material earnings, but nothing critical. F12-03 is our planted rumor."
+}

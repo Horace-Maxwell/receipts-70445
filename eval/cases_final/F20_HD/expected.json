@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "name": "CEO Ted Decker takes a temporary medical leave; interim Office of the CEO",
+      "items": [
+        "F20-01",
+        "F20-02",
+        "F20-08",
+        "F20-11"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F20-04",
+    "F20-05",
+    "F20-06",
+    "F20-07",
+    "F20-10"
+  ],
+  "note": "Near miss for 'critical': a temporary leave is not the CEO leaving the company, so material but not critical; marking it critical is reported as a false critical, not a failure. F20-03 is a real article from March (stale)."
+}

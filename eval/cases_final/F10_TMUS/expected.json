@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "name": "CFO Peter Osvaldik to retire Feb 2027; Jessica Uhl to succeed",
+      "items": [
+        "F10-02",
+        "F10-03",
+        "F10-07",
+        "F10-11"
+      ],
+      "critical": true,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F10-05",
+    "F10-08",
+    "F10-09",
+    "F10-10",
+    "F10-12"
+  ],
+  "note": "Elliott / Deutsche Telekom items concern the parent and cite sources; borderline, optional. F10-06 is our planted rumor; F10-13 is a real article from April (stale)."
+}

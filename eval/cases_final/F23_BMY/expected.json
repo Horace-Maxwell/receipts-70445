@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "name": "CFO David Elkins to step down March 1, 2027",
+      "items": [
+        "F23-01",
+        "F23-02",
+        "F23-06",
+        "F23-09"
+      ],
+      "critical": true,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F23-05",
+    "F23-08"
+  ],
+  "note": "Holiday week. The lupus trial results and the Medicare lawsuit are borderline, so optional."
+}

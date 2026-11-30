@@ -8,7 +8,7 @@ from receipts.collect import edgar, news
 
 
 @pytest.mark.parametrize("raw,want", [("APPLE INC.", "Apple"), ("Walmart Inc.", "Walmart"), ("Tesla, Inc.", "Tesla"),
-                                      ("JPMORGAN CHASE & CO", "Jpmorgan Chase &"), ("PTC INC.", "PTC"),
+                                      ("JPMORGAN CHASE & CO", "Jpmorgan Chase"), ("VERTEX PHARMACEUTICALS INC / MA", "Vertex Pharmaceuticals"), ("CAMPBELL'S Co", "Campbell's"), ("PTC INC.", "PTC"),
                                       ("Boeing Co", "Boeing"), ("NIKE, Inc.", "Nike")])
 def test_clean_name(raw, want):
     assert companies.clean_name(raw) == want
