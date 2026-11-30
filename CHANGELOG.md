@@ -44,3 +44,15 @@ Every change to the prompt, the source check or the scoring is logged here with 
 - verify.py: unchanged. (Kevin's summary-number fix is still his task; see RUNBOOK section 6.)
 - Packaging and ops: pyproject.toml with a `receipts` command, pytest suite (no network), ruff, GitHub Actions CI,
   Dockerfile and Render blueprint, privacy policy and terms pages, docs/CONNECT.md and the ChatGPT submission kit.
+
+## 2026-11-29 (final test)
+- Final, adversarial test set: 24 real S&P 500 company-weeks with harder traps (`eval/cases_final/`,
+  `eval/build_final.py`, labels in `eval/label_final.py`). Cases, labels and `eval/CRITERIA-FINAL.md` were committed
+  in cf1857b before any run. Same four pass rules as the proposal; new measures are reported only.
+- eval/run.py: `--set final`; reports false-critical flags, rumor/stale flags, injection detection and quiet-week
+  discipline. Midpoint scoring is unchanged (the regression test still reproduces the midpoint summary).
+- eval/relay_isolated.py: the final answers came from subagents that could only read their own request (copied
+  outside the repo) and write their own answer; all 96 transcripts were audited (results/final/relay_log.jsonl).
+- companies.clean_name: strips " / MA"-style state tags and a trailing "&".
+- Result (results/final/REPORT.md): rule 2 fails (70 of 72 final briefs pass the source check), rules 1, 3 and 4
+  pass. 70 of 72 calls were Neutral. Not fixed yet, on purpose: a fix tested on these same cases would not count.
