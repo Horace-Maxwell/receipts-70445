@@ -16,6 +16,19 @@ class Pending(Exception):
     """The relay has not answered this request yet."""
 
 
+class LLMError(RuntimeError):
+    """The model call failed in a way a user should hear about (no key, refusal, rate limit, outage)."""
+
+    def __init__(self, message, code="model_error", retryable=False):
+        super().__init__(message)
+        self.code, self.retryable = code, retryable
+
+
+def available():
+    """True if live model calls can be made (an API key is configured)."""
+    return bool(os.environ.get("RECEIPTS_ANTHROPIC_API_KEY") or ANTHROPIC_KEY)
+
+
 def complete(request_id, system, user, backend=None):
     backend = backend or LLM_BACKEND
     if backend == "anthropic":
@@ -34,22 +47,32 @@ def _anthropic(system, user):
     import anthropic
     key = os.environ.get("RECEIPTS_ANTHROPIC_API_KEY") or ANTHROPIC_KEY  # read at call time, not import time
     if not key:
-        raise RuntimeError("Set RECEIPTS_ANTHROPIC_API_KEY in .env")
-    client = anthropic.Anthropic(api_key=key, base_url="https://api.anthropic.com")
-    msg = client.beta.messages.create(
-        model=os.environ.get("RECEIPTS_MODEL") or ANTHROPIC_MODEL,
-        max_tokens=16000,
-        output_config={"effort": os.environ.get("RECEIPTS_EFFORT") or ANTHROPIC_EFFORT},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        system=system,
-        messages=[{"role": "user", "content": user}],
-    )
+        raise LLMError("No model key configured: set RECEIPTS_ANTHROPIC_API_KEY.", "no_api_key")
+    # The SDK retries 408/409/429/5xx and connection errors itself (max_retries); one brief rarely takes 2 minutes.
+    client = anthropic.Anthropic(api_key=key, base_url="https://api.anthropic.com", timeout=300.0, max_retries=2)
+    try:
+        msg = client.beta.messages.create(
+            model=os.environ.get("RECEIPTS_MODEL") or ANTHROPIC_MODEL,
+            max_tokens=16000,
+            output_config={"effort": os.environ.get("RECEIPTS_EFFORT") or ANTHROPIC_EFFORT},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            system=system,
+            messages=[{"role": "user", "content": user}],
+        )
+    except anthropic.AuthenticationError as e:
+        raise LLMError("The model key was rejected.", "bad_api_key") from e
+    except anthropic.RateLimitError as e:
+        raise LLMError("The model is rate-limited right now; try again in a minute.", "rate_limited", True) from e
+    except anthropic.APIStatusError as e:
+        raise LLMError(f"The model API returned {e.status_code}.", "model_api_error", e.status_code >= 500) from e
+    except anthropic.APIConnectionError as e:  # includes APITimeoutError
+        raise LLMError("Could not reach the model API.", "model_unreachable", True) from e
     if msg.stop_reason == "refusal":
         cat = getattr(getattr(msg, "stop_details", None), "category", None)
-        raise RuntimeError(f"The model declined this request (category: {cat}).")
+        raise LLMError(f"The model declined this request (category: {cat}).", "refusal")
     if msg.stop_reason == "max_tokens":
-        raise RuntimeError("The model ran out of output tokens before finishing the brief.")
+        raise LLMError("The model ran out of output tokens before finishing the brief.", "truncated", True)
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 

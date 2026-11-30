@@ -9,18 +9,20 @@ and change it." If a step here is wrong or missing, fix this file in the same co
 ```bash
 git clone https://github.com/Horace-Maxwell/receipts-70445.git
 cd receipts-70445
-python3 -m pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"     # the package, the server, Streamlit and the test tools; adds the `receipts` command
 cp .env.example .env        # set SEC_USER_AGENT to your own name and Andrew email (SEC requires one)
 ```
 
 Leave `RECEIPTS_LLM_BACKEND=relay` until we have an API key. With a key, set `RECEIPTS_LLM_BACKEND=anthropic`
 and `RECEIPTS_ANTHROPIC_API_KEY=...`. Never commit `.env`.
 
-Smoke test, no network or model needed. This re-scores the stored midpoint answers and must print
-`"agent_passes": true`:
+Smoke test, no network or model needed. `pytest` runs the whole suite (it includes re-scoring the stored midpoint
+answers in memory). The eval command re-scores them on disk and must print `"agent_passes": true`:
 
 ```bash
-python3 -m eval.run --runs 3 --tag midpoint
+pytest
+receipts eval --runs 3 --tag midpoint
 git checkout -- results/midpoint     # the rerun only changes the timestamp; throw that away
 ```
 
@@ -37,6 +39,9 @@ git checkout -- results/midpoint     # the rerun only changes the timestamp; thr
 | Check | `receipts/verify.py` | Every quote verbatim in its cited item; every number in the quote or the price inputs | Horace / Kevin |
 | Tests | `eval/build_cases.py`, `eval/run.py`, `eval/CRITERIA.md` | Builds the locked cases with planted traps; runs and scores them | Kevin / Horace |
 | Page | `app.py` | Streamlit page: watchlist briefs, test cases, run a brief | Horace / Kevin |
+| Service | `receipts/service.py`, `receipts/companies.py` | Input checks, stored briefs, packets on demand, the check for briefs written elsewhere | Horace / Kevin |
+| Server | `receipts/server/` | MCP tools + brief card (ChatGPT / Claude), REST API, privacy and terms pages | Horace / Kevin |
+| Tests | `tests/` | pytest suite, no network; CI in `.github/workflows/ci.yml` | Horace / Kevin |
 
 "Second owner" is the person who must be able to change that file alone by the final (see section 6). Most of the code
 was drafted with Claude Code and reviewed by Horace; the owner is the person responsible for it, not its typist.
@@ -44,8 +49,10 @@ was drafted with Claude Code and reviewed by Horace; the owner is the person res
 ## 2. Weekly briefs (every Monday)
 
 ```bash
-python3 -m receipts.weekly --monday 2026-11-23
+receipts weekly --monday 2026-11-23        # same as: python3 -m receipts.weekly --monday 2026-11-23
 ```
+
+A ticker that fails (a source down, a model error) is printed as FAILED and skipped; re-run with `--tickers XOM`.
 
 - With `anthropic`: one pass. Briefs land in `briefs/2026-11-23/<TICKER>.json`.
 - With `relay`: the first run collects the packets and writes one prompt per stock to `relay/requests/`.
@@ -68,22 +75,34 @@ python3 -m receipts.weekly --monday 2026-11-23
 
 ## 4. Changing the prompt, the check or the scoring
 
-1. Make the change on a branch and open a pull request; the other person reviews it before merge.
+1. Make the change on a branch and open a pull request; the other person reviews it before merge. CI must be green.
 2. Add a dated line to `CHANGELOG.md`: what changed, why, and which result made us change it.
 3. Re-run the smoke test in section 0. If the change touches `verify.py` or `prompt.py`, say in the PR
    whether the stored midpoint results would change.
 
 ## 5. Known traps
 
-- **GDELT rate limit.** About one request every five seconds; above that it returns errors and a week can
-  end up with no news, with no error shown (news errors are caught and skipped). `news.py` waits 6 seconds between calls. If a packet has zero news items,
-  delete the packet folder and re-run that ticker alone (`--tickers BA`).
-- **Cache.** Every HTTP response is cached in `data/cache/` (not in git). Delete a file there to force a refetch.
+- **GDELT rate limit.** About one request every five seconds; above that it returns 429 or a text notice.
+  `news.py` waits 6 seconds between calls and retries. If GDELT still fails or finds nothing, the packet uses Google
+  News headlines for the window instead and writes a line in `packet.json` `warnings` (shown on the page and told to
+  the model). Headlines only: if a week matters, delete the packet folder and re-run that ticker alone later.
+- **Cache.** Every HTTP response is cached in `data/cache/` (not in git). Indexes that grow (EDGAR submissions, this
+  week's news and prices) expire after hours; archived documents never do. Delete a file there to force a refetch.
+  If a source is down, an expired copy is used rather than failing.
 - **SEC.** EDGAR blocks requests without a real `SEC_USER_AGENT`.
-- **Yahoo Finance** endpoints are unofficial and undocumented. A price error is not caught: the weekly run
-  stops with a traceback at that ticker. Wait and re-run; finished tickers are skipped because their packets exist.
+- **Yahoo Finance** endpoints are unofficial and undocumented. If prices fail, the brief is made without price inputs
+  and the packet says so. To retry, delete that ticker's packet folder and re-run it.
 - **Frozen sources.** FRED and Federal Register stay as they are: we do not fix or extend them before the
   final. In 40 briefs (30 test runs, 10 watchlist briefs) they produced 2 of 46 flags. If either breaks, remove it from `packet.py` and log it.
+
+## 5b. The server (ChatGPT / Claude / REST)
+
+- Local: `receipts serve`, then open http://localhost:8000 (landing), `/docs` (API), `/widget/preview/NVDA` (the card).
+- Claude Desktop without deploying: `receipts mcp` over stdio (config in `docs/CONNECT.md`).
+- Deploy: `render.yaml` (Docker). Set `RECEIPTS_PUBLIC_URL` and `SEC_USER_AGENT`; a model key is optional.
+- Adding or changing a tool: edit `receipts/server/mcp_app.py`, keep the annotations true to what it does, update the
+  table in `docs/CONNECT.md` and `docs/CHATGPT_APP_SUBMISSION.md`, and add a test in `tests/test_interfaces.py`.
+  Changing the card: bump the `ui://receipts/brief-vN.html` version, because hosts cache it.
 
 ## 6. Knowledge-sharing plan (team charter addendum, Nov 20)
 

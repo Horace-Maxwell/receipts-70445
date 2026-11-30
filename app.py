@@ -40,10 +40,10 @@ for env_name, names in SECRET_NAMES.items():
     if val:
         os.environ[env_name] = val.strip()
 
-from receipts import agent  # noqa: E402
+from receipts import agent, service  # noqa: E402
+from receipts.companies import name as company_name  # noqa: E402
 from receipts.config import CASES_DIR, COMPANIES, WATCHLIST  # noqa: E402
-from receipts.packet import collect, load, number, week_window  # noqa: E402
-from receipts.collect import prices  # noqa: E402
+from receipts.packet import load, week_window  # noqa: E402
 
 REPO = "https://github.com/Horace-Maxwell/receipts-70445"
 RESULTS = ROOT / "results" / "midpoint"
@@ -133,7 +133,7 @@ def dir_badge(d):
 
 
 def company(ticker):
-    return COMPANIES.get(ticker, {}).get("name", ticker)
+    return COMPANIES.get(ticker, {}).get("name") or company_name(ticker)
 
 
 def week_label(start, end):
@@ -201,6 +201,8 @@ def show_brief(brief, items, meta=None):
                         unsafe_allow_html=True)
 
     st.markdown(f'<div class="rc-summary">{esc(brief.get("summary", ""))}</div>', unsafe_allow_html=True)
+    for w in (meta or {}).get("warnings") or []:
+        st.warning(w, icon=":material/report:")
     if not chk.get("passed"):
         for p in (chk.get("attempts") or [{}])[-1].get("problems", []):
             st.error(p)
@@ -472,31 +474,33 @@ with tab_run:
         last_monday = today - timedelta(days=today.weekday())
         mondays = [last_monday - timedelta(weeks=k) for k in range(0, 16)]
         c1, c2 = st.columns(2)
-        t = c1.selectbox("Stock", WATCHLIST + [k for k in COMPANIES if k not in WATCHLIST],
-                         format_func=lambda k: f"{k} · {company(k)}")
+        OTHER = "Other ticker…"
+        pick = c1.selectbox("Stock", WATCHLIST + [k for k in COMPANIES if k not in WATCHLIST] + [OTHER],
+                            format_func=lambda k: k if k == OTHER else f"{k} · {company(k)}")
+        t = pick
+        if pick == OTHER:
+            t = c1.text_input("Any US-listed ticker (SEC filer)", max_chars=10, placeholder="e.g. TSLA").strip().upper()
         monday = c2.selectbox("Week", mondays, format_func=lambda m: f"Brief of Mon {m:%b} {m.day} · covers "
                               f"{week_label(*week_window(m.isoformat()))}")
         n = st.session_state.get("live_runs", 0)
         left = MAX_LIVE_RUNS - n
-        if st.button("Run the agent", type="primary", icon=":material/play_arrow:", disabled=left <= 0):
+        if st.button("Run the agent", type="primary", icon=":material/play_arrow:", disabled=left <= 0 or not t):
             st.session_state["live_runs"] = n + 1
-            start, end = week_window(monday.isoformat())
             try:
                 with st.spinner("Collecting filings and news (GDELT allows one request every few seconds)..."):
-                    items = number(collect(t, start, end), t)
-                    try:
-                        feats = prices.features(t, end)
-                    except Exception:
-                        feats = {}
-                    meta = {"ticker": t, "window_start": start, "window_end": end, "features": feats}
+                    t = service.normalize_ticker(t)
+                    meta, items, _ = service.packet_for(t, monday.isoformat())
                 with st.spinner(f"The model is reading {len(items)} documents..."):
                     brief = agent.run(meta, items, f"live_{t}_{monday}", backend="anthropic")
+            except service.ServiceError as e:
+                st.error(e.message + (f" {e.hint}" if e.hint else ""), icon=":material/error:")
             except Exception as e:
                 st.error(f"The run failed: {type(e).__name__}: {str(e)[:300]}. Try again in a minute, or pick another "
                          "week.", icon=":material/error:")
             else:
                 st.markdown(f"### {esc(t)} · {esc(company(t))}")
-                st.caption(f"Documents from {week_label(start, end)} · {len(items)} items read · live run")
+                st.caption(f"Documents from {week_label(meta['window_start'], meta['window_end'])} · {len(items)} items "
+                           "read · live run")
                 show_brief(brief, items, meta)
         st.caption(f"{max(MAX_LIVE_RUNS - st.session_state.get('live_runs', 0), 0)} of "
                    f"{MAX_LIVE_RUNS} live runs left in this visit. Each run calls a paid model, so please pick weeks "
@@ -534,10 +538,16 @@ with tab_about:
                     f"[Errata]({REPO}/blob/main/eval/ERRATA-2026-11-20.md)\n"
                     f"- [Prompt]({REPO}/blob/main/receipts/prompt.py) · [Source check]({REPO}/blob/main/receipts/verify.py)\n"
                     f"- [Changelog]({REPO}/blob/main/CHANGELOG.md)")
+    st.markdown('<h4 class="rc-section">Use it from ChatGPT, Claude or code</h4>', unsafe_allow_html=True)
+    st.markdown("Receipts also runs as an MCP server (a ChatGPT app or a Claude connector) and a REST API with an "
+                "OpenAPI spec. In a chat, the assistant can open a stored brief, or read a week's documents, write a "
+                "brief and have Receipts check every quote before showing it. Setup and the tool list: "
+                f"[docs/CONNECT.md]({REPO}/blob/main/docs/CONNECT.md).")
     st.markdown('<h4 class="rc-section">Data sources</h4>', unsafe_allow_html=True)
     st.dataframe([
         {"Source": "SEC EDGAR", "Used for": "8-K text and press releases, Form 4, 10-Q/10-K"},
         {"Source": "GDELT DOC 2.0", "Used for": "News for past weeks"},
+        {"Source": "Google News RSS", "Used for": "News headlines when GDELT fails or finds nothing (noted in the brief)"},
         {"Source": "Yahoo Finance", "Used for": "Daily prices for the stock and SPY"},
         {"Source": "FRED, Federal Register", "Used for": "Macro snapshot and sector rules (frozen: no further work)"},
     ], hide_index=True, use_container_width=True)

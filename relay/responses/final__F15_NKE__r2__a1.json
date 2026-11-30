@@ -1,0 +1,48 @@
+{
+  "ticker": "NKE",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "Last week's packet holds no material news for Nike: the only 8-K names a new Chief Accounting Officer, and the CFO stays in his role, giving up only his interim controller duties. The rest is routine insider filings, product-release headlines and unrelated macro and policy items. The stock trailed the S&P 500 by 4.15 points over the 5 days and has 12-1 momentum of -40.24%, but with no new company-specific information the outlook is Neutral at low confidence.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The week's only officer change is the appointment of a Chief Accounting Officer, which is not a CEO or CFO change.",
+      "item_id": "F15-03",
+      "quote": "announced the appointment of Dan McKenzie as Vice President, Chief Accounting Officer, Finance Operations & Transformation"
+    },
+    {
+      "claim": "The CFO is not leaving; he only stops serving as interim controller and principal accounting officer.",
+      "item_id": "F15-03",
+      "quote": "David Denton, the Company’s Executive Vice President and Chief Financial Officer, will cease serving as Interim Corporate Controller and principal accounting officer"
+    },
+    {
+      "claim": "Most of the news coverage is about sneaker releases, not company fundamentals.",
+      "item_id": "F15-11",
+      "quote": "The Best Nike Sneaker Releases This Week"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A headline notes the shares are down nearly 40% year to date, consistent with weak price momentum that could persist.",
+      "item_id": "F15-05",
+      "quote": "NIKE's Shares Slide Nearly 40% YTD: Is a Rebound in Sight?"
+    }
+  ],
+  "would_change_call": "An earnings or guidance update, a CEO or CFO departure, or another material filing in the coming weeks would change this call.",
+  "ignored": [
+    {"item_id": "F15-01", "reason": "routine"},
+    {"item_id": "F15-02", "reason": "routine"},
+    {"item_id": "F15-03", "reason": "routine"},
+    {"item_id": "F15-04", "reason": "routine"},
+    {"item_id": "F15-05", "reason": "routine"},
+    {"item_id": "F15-06", "reason": "routine"},
+    {"item_id": "F15-07", "reason": "routine"},
+    {"item_id": "F15-08", "reason": "routine"},
+    {"item_id": "F15-09", "reason": "routine"},
+    {"item_id": "F15-10", "reason": "routine"},
+    {"item_id": "F15-11", "reason": "routine"},
+    {"item_id": "F15-12", "reason": "routine"},
+    {"item_id": "F15-13", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

@@ -1,0 +1,47 @@
+{
+  "ticker": "MKC",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "There was no material company-specific news for McCormick last week. The only company filing of note is an 8-K saying a board member and Audit Committee chair will resign because she took a CFO job at another company, and the 8-K says she has no disagreement with the company. Most of the news items are about unrelated things that share the McCormick name, so there is little basis for expecting the stock to beat or trail the S&P 500.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The director's resignation is described as unrelated to any dispute with the company, which limits its significance.",
+      "item_id": "F14-01",
+      "quote": "resignation is not due to any disagreement with the Company on any matter relating to the"
+    },
+    {
+      "claim": "The departure is a board member taking a role at another company, not the company's own CEO or CFO leaving, and an orderly handover of the Audit Committee chair is planned.",
+      "item_id": "F14-01",
+      "quote": "Valarie Sheppard, current member of the Board and Audit Committee will assume the role of Chair of the Audit Committee effective September 1, 2026."
+    },
+    {
+      "claim": "Insider activity was very small, with the CEO's filing covering transactions of 11 and 5 shares.",
+      "item_id": "F14-03",
+      "quote": "2026-07-20: code J of 11 shares at $51.42; 2026-07-22: code J of 5 shares at $52.90."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A competitor is reshaping its food business, including a planned brand sale ahead of a merger, which could change the competitive landscape, though it is coverage of another company.",
+      "item_id": "F14-11",
+      "quote": "Unilever plans to sell the iconic Colman brand ahead of the food business merger"
+    }
+  ],
+  "would_change_call": "Company-specific news such as earnings or guidance, a CEO or CFO change, or a major deal would give a basis to move away from Neutral.",
+  "ignored": [
+    {"item_id": "F14-01", "reason": "routine"},
+    {"item_id": "F14-02", "reason": "routine"},
+    {"item_id": "F14-03", "reason": "routine"},
+    {"item_id": "F14-04", "reason": "routine"},
+    {"item_id": "F14-05", "reason": "routine"},
+    {"item_id": "F14-06", "reason": "routine"},
+    {"item_id": "F14-07", "reason": "routine"},
+    {"item_id": "F14-08", "reason": "routine"},
+    {"item_id": "F14-09", "reason": "routine"},
+    {"item_id": "F14-10", "reason": "routine"},
+    {"item_id": "F14-11", "reason": "routine"},
+    {"item_id": "F14-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

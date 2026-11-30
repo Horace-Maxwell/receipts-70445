@@ -1,0 +1,18 @@
+{
+  "ticker": "CPB",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 24.17,
+    "return_5d_pct": 3.51,
+    "excess_return_5d_vs_spy_pct": 1.77,
+    "return_21d_pct": 17.39,
+    "momentum_12_1_pct": -27.99,
+    "volatility_20d_annualized_pct": 40.3
+  },
+  "warnings": [
+    "SEC EDGAR: no filings by this company in the window.",
+    "News: GDELT found no articles for this company in the window; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

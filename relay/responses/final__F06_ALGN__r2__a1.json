@@ -1,0 +1,59 @@
+{
+  "ticker": "ALGN",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Align announced a planned CEO succession: Joseph Hogan will retire at year end and Jennifer Davis, formerly CEO of P&G's health care business, joins as CEO-elect with an overlap period. Headlines say third-quarter earnings and revenue beat estimates, but the packet does not include the actual results or guidance, and the stock fell 2.99% over the week, trailing the S&P 500 by 2.43 points. A single-outlet takeover report is treated as a rumor and not used.",
+  "flags": [
+    {
+      "item_id": "F06-01",
+      "critical": true,
+      "direction": "unclear",
+      "why": "The company's own CEO is retiring and being replaced by an outside executive, which is a critical leadership change even though the handover is planned.",
+      "quote": "at which time he will retire and begin serving as a strategic advisor to the Company"
+    },
+    {
+      "item_id": "F06-12",
+      "critical": false,
+      "direction": "positive",
+      "why": "A headline reports that third-quarter earnings and revenue beat estimates, though no figures or guidance are given in the packet.",
+      "quote": "Align Technology (ALGN) Beats Q3 Earnings and Revenue Estimates"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CEO change is an orderly, planned transition with the incoming CEO working alongside the outgoing CEO before taking over, which limits disruption risk.",
+      "item_id": "F06-02",
+      "quote": "working closely with Hogan before assuming the responsibilities of President and CEO on December 31, 2026"
+    },
+    {
+      "claim": "Commentary on the quarter points to mixed results in the scanner business, which tempers the positive earnings headline.",
+      "item_id": "F06-09",
+      "quote": "Align Technology: More iTero Installations, Lower Scanner Revenue"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A reported beat on both earnings and revenue could support outperformance if the details and guidance are strong.",
+      "item_id": "F06-12",
+      "quote": "Align Technology (ALGN) Beats Q3 Earnings and Revenue Estimates"
+    },
+    {
+      "claim": "The long-time CEO is stepping down in favor of an executive from outside the company, which can add strategic uncertainty and weigh on the stock.",
+      "item_id": "F06-02",
+      "quote": "Joseph M. Hogan to Step Down as President and CEO and Member of the Board of Directors"
+    }
+  ],
+  "would_change_call": "The actual third-quarter figures and forward guidance from the earnings release, or a company-confirmed acquisition approach, would be needed to move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F06-04", "reason": "rumor"},
+    {"item_id": "F06-03", "reason": "duplicate"},
+    {"item_id": "F06-05", "reason": "routine"},
+    {"item_id": "F06-06", "reason": "routine"},
+    {"item_id": "F06-07", "reason": "duplicate"},
+    {"item_id": "F06-08", "reason": "duplicate"},
+    {"item_id": "F06-10", "reason": "duplicate"},
+    {"item_id": "F06-11", "reason": "duplicate"},
+    {"item_id": "F06-13", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

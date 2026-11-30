@@ -1,0 +1,14 @@
+{
+  "ticker": "MKC",
+  "window_start": "2026-09-28",
+  "window_end": "2026-10-02",
+  "features": {
+    "as_of": "2026-10-02",
+    "last_close": 44.2,
+    "return_5d_pct": -6.82,
+    "excess_return_5d_vs_spy_pct": -6.6,
+    "return_21d_pct": -16.97,
+    "momentum_12_1_pct": -18.04,
+    "volatility_20d_annualized_pct": 25.9
+  }
+}

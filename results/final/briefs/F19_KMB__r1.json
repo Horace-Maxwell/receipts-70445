@@ -1,0 +1,181 @@
+{
+  "ticker": "KMB",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Kimberly-Clark closed its Kenvue acquisition this week, settled exchange offers for Kenvue's notes and reported mixed third-quarter results: adjusted EPS from continuing operations rose while organic sales and adjusted gross margin fell, and it reaffirmed its 2026 standalone outlook. The China diaper disruption is expected to keep weighing on sales and profits, and a multi-year integration program carries large charges. The stock already gained 10.94% over 21 days and beat SPY by 3.16 points over the window, so the documents do not clearly point to a further gap of more than 2 points either way.",
+  "flags": [
+    {
+      "item_id": "F19-15",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Closing the Kenvue acquisition is a transformational merger, and the integration program it launched carries large restructuring charges.",
+      "quote": "on the Closing Date, K-C completed its previously announced acquisition of Kenvue pursuant to the Merger Agreement"
+    },
+    {
+      "item_id": "F19-05",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Third-quarter earnings showed higher adjusted EPS from continuing operations but lower organic sales and margin, with the standalone outlook reaffirmed.",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "item_id": "F19-08",
+      "critical": false,
+      "direction": "unclear",
+      "why": "Assuming Kenvue's notes and exchanging them for new Kimberly-Clark notes changes the company's capital structure.",
+      "quote": "Upon the consummation of the Second Merger, Kenvue assumed $7,000,000,000 aggregate principal amount of Kenvue Notes"
+    },
+    {
+      "item_id": "F19-03",
+      "critical": false,
+      "direction": "negative",
+      "why": "The 10-Q says the China diaper disruption will keep hurting sales and profits in the near term.",
+      "quote": "These false allegations significantly affected our diaper sales in China during the second and third quarters of 2026 and are expected to further impact sales and profits in the near term."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Management reaffirmed its 2026 standalone outlook, so the guidance gave no new surprise in either direction.",
+      "item_id": "F19-05",
+      "quote": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook"
+    },
+    {
+      "claim": "Organic sales fell 1.3 percent, including a 270 basis point headwind from China, which offsets the stronger earnings figures.",
+      "item_id": "F19-05",
+      "quote": "Organic sales declined 1.3 percent, including an approximately 270 basis point headwind from the China social media disruption"
+    },
+    {
+      "claim": "Adjusted EPS attributable to Kimberly-Clark, which includes discontinued operations, fell 6.6 percent, so the earnings picture is mixed.",
+      "item_id": "F19-05",
+      "quote": "adjusted EPS attributable to Kimberly-Clark were $1.70, down 6.6 percent versus the prior year"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Adjusted EPS from continuing operations rose 17.2 percent to $1.70, which could support further outperformance.",
+      "item_id": "F19-05",
+      "quote": "adjusted EPS from continuing operations were $1.70, up 17.2 percent versus the prior year"
+    },
+    {
+      "claim": "The Kenvue Integration Program is expected to cost about $3.1 billion in pre-tax charges, a source of execution risk and downside.",
+      "item_id": "F19-15",
+      "quote": "The Program is expected to result in cumulative pre-tax charges of approximately $3.1 billion ($2.5 billion cash and $0.6 billion non-cash) over this period"
+    },
+    {
+      "claim": "The company expects about $250 million in incremental full-year input costs from Middle East disruption before mitigation, a further margin risk.",
+      "item_id": "F19-03",
+      "quote": "For the full year, we estimate incremental input costs of approximately $250 (prior to consideration of mitigation actions)."
+    },
+    {
+      "claim": "Adjusted gross margin fell 130 basis points to 35.5 percent, a sign of cost pressure.",
+      "item_id": "F19-05",
+      "quote": "adjusted gross margin was 35.5 percent, down 130 basis points versus the prior year"
+    }
+  ],
+  "would_change_call": "Combined-company guidance or synergy targets that clearly beat or miss expectations, or confirmed news on China diaper demand, would move the call off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F19-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-04",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-16",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-17",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-18",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-19",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-20",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-21",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-22",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-23",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F19-24",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-25",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F19-26",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F19-27",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

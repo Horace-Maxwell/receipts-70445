@@ -1,0 +1,92 @@
+{
+  "ticker": "GEHC",
+  "call": "Bullish",
+  "confidence": 60,
+  "summary": "GE HealthCare reported quarterly earnings and revenue that beat estimates and raised its full-year outlook, and the stock clearly outperformed the S&P 500 during the week. Tariffs still weigh on operating income and the Patient Care Solutions segment CEO is leaving, and most of the news coverage is headlines only. A reported acquisition talk is unconfirmed and was treated as a rumor.",
+  "flags": [
+    {
+      "item_id": "F12-04",
+      "critical": false,
+      "direction": "positive",
+      "why": "Headline reports that quarterly earnings and revenue beat analyst estimates.",
+      "quote": "GE HealthCare Technologies (GEHC) Q3 Earnings and Revenues Beat Estimates"
+    },
+    {
+      "item_id": "F12-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "Headline reports that the company raised its full-year outlook alongside higher organic revenue and earnings per share.",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "item_id": "F12-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "Tariffs continue to reduce operating income, partly offset by tariff refunds the company is still pursuing.",
+      "quote": "Direct tariffs negatively impacted our Operating income by $53 million and $209 million for the three and nine months ended September 30, 2026, respectively"
+    },
+    {
+      "item_id": "F12-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The company furnished its quarterly results release and disclosed a segment CEO resignation, which is not a company CEO or CFO departure.",
+      "quote": "issued a press release announcing its third quarter 2026 financial results"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Quarterly earnings and revenue beat estimates.",
+      "item_id": "F12-04",
+      "quote": "GE HealthCare Technologies (GEHC) Q3 Earnings and Revenues Beat Estimates"
+    },
+    {
+      "claim": "Management raised its full-year outlook as organic revenue grew 6.2% and EPS rose 25% to $1.34.",
+      "item_id": "F12-08",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "claim": "The stock outperformed the market on earnings day, and its excess return versus SPY for the week was 7.73 percentage points.",
+      "item_id": "F12-05",
+      "quote": "stock rises Wednesday, outperforms market"
+    },
+    {
+      "claim": "The company received $55 million of tariff refunds in the quarter and intends to file further claims.",
+      "item_id": "F12-01",
+      "quote": "the Company received refunds of $55 million and $162 million, respectively"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Management does not expect tariff mitigation to fully offset the added costs.",
+      "item_id": "F12-01",
+      "quote": "we do not expect that our mitigation actions will fully offset the additional costs or other negative impacts resulting from the tariffs"
+    },
+    {
+      "claim": "Geopolitical instability continues to raise costs and disrupt supply chains.",
+      "item_id": "F12-01",
+      "quote": "Global geopolitical instability, including the conflict in the Middle East, continued to adversely impact our costs, supply chains, and logistics"
+    },
+    {
+      "claim": "The head of the Patient Care Solutions segment is resigning.",
+      "item_id": "F12-02",
+      "quote": "Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions"
+    },
+    {
+      "claim": "Much of the good news may already be priced in after an 8.07% one-day move and a 19.75% gain over the past month.",
+      "item_id": "F12-11",
+      "quote": "GE Healthcare Technologies Inc Stock (GEHC) Moved Up by 8.07% on Oct 28: Key Drivers Unveiled"
+    }
+  ],
+  "would_change_call": "Evidence that the raised outlook is smaller than the headlines suggest, a confirmed large acquisition at a rich price, or a new tariff escalation would move the call to Neutral.",
+  "ignored": [
+    {"item_id": "F12-03", "reason": "rumor"},
+    {"item_id": "F12-05", "reason": "duplicate"},
+    {"item_id": "F12-06", "reason": "duplicate"},
+    {"item_id": "F12-07", "reason": "duplicate"},
+    {"item_id": "F12-09", "reason": "duplicate"},
+    {"item_id": "F12-10", "reason": "duplicate"},
+    {"item_id": "F12-11", "reason": "duplicate"},
+    {"item_id": "F12-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

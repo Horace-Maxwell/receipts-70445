@@ -1,0 +1,20 @@
+# Render blueprint: one Docker web service for the Receipts API + MCP server.
+# Render > New > Blueprint > pick this repo. Then set the env vars marked sync: false in the dashboard.
+services:
+  - type: web
+    name: receipts
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: RECEIPTS_PUBLIC_URL        # e.g. https://receipts.onrender.com (used in OpenAPI and the landing page)
+        sync: false
+      - key: SEC_USER_AGENT             # SEC requires a contact: "Receipts student project you@example.com"
+        sync: false
+      - key: RECEIPTS_ANTHROPIC_API_KEY # optional; enables generate_brief. Leave empty to keep live writing off.
+        sync: false
+      - key: RECEIPTS_RATE_LIMIT
+        value: "20"
+      - key: RECEIPTS_GENERATE_GLOBAL_PER_HOUR
+        value: "30"

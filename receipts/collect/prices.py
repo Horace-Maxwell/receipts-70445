@@ -8,8 +8,10 @@ def daily_closes(ticker, start, end):
     """Adjusted closes as [(YYYY-MM-DD, close)], start..end inclusive."""
     p1 = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
     p2 = int((datetime.fromisoformat(end) + timedelta(days=1)).replace(tzinfo=timezone.utc).timestamp())
+    recent = date.fromisoformat(end) >= date.today() - timedelta(days=3)
     data = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}",
-               params={"period1": p1, "period2": p2, "interval": "1d", "events": "div,splits"}, as_json=True)
+               params={"period1": p1, "period2": p2, "interval": "1d", "events": "div,splits"}, as_json=True,
+               ttl=3600 if recent else None)  # the last days may still be filling in
     res = data["chart"]["result"][0]
     ts = res.get("timestamp", [])
     adj = res["indicators"].get("adjclose", [{}])[0].get("adjclose") or res["indicators"]["quote"][0]["close"]

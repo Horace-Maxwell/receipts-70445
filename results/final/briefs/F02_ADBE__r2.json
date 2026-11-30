@@ -1,0 +1,137 @@
+{
+  "ticker": "ADBE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Adobe reported record quarterly revenue, raised its full-year revenue and EPS targets, and announced that Anil Chakravarthy will succeed Shantanu Narayen as CEO, with Narayen becoming Executive Chair. Despite the strong results, the stock fell 11.73% over the week and trailed the S&P 500 by 10.58 points, and headlines also report a patched Magento zero-day that was exploited against servers. The signals point in different directions, so the call is Neutral with low confidence.",
+  "flags": [
+    {
+      "item_id": "F02-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "Quarterly results showed double-digit growth and management raised its full-year revenue and EPS targets.",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth"
+    },
+    {
+      "item_id": "F02-04",
+      "critical": true,
+      "direction": "unclear",
+      "why": "The company's own CEO is retiring from the CEO role and an internal successor takes over, a leadership change whose market effect is uncertain.",
+      "quote": "Shantanu Narayen, the Company\u2019s current Chair and Chief Executive Officer, will retire"
+    },
+    {
+      "item_id": "F02-10",
+      "critical": false,
+      "direction": "negative",
+      "why": "A critical zero-day in Adobe's Magento commerce software was exploited to backdoor servers before it was fixed, a cybersecurity incident that could carry customer and reputational costs.",
+      "quote": "Adobe fixes critical Magento zero-day exploited to backdoor servers"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "A CEO handover adds uncertainty that could weigh on the stock even after strong results.",
+      "item_id": "F02-04",
+      "quote": "Shantanu Narayen, the Company\u2019s current Chair and Chief Executive Officer, will retire"
+    },
+    {
+      "claim": "Management's next-quarter revenue target is only modestly above the revenue just reported, which limits room for a large upside surprise.",
+      "item_id": "F02-02",
+      "quote": "Total revenue $6.80 billion to $6.85 billion"
+    },
+    {
+      "claim": "An exploited zero-day in Adobe's commerce software is a negative that partly offsets the strong quarter.",
+      "item_id": "F02-12",
+      "quote": "Adobe Patches Magento Zero-Day Exploited to Deploy Rust Backdoor and PHP Web Shell"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Revenue reached a record $6.76 billion, up 13% year over year.",
+      "item_id": "F02-02",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth"
+    },
+    {
+      "claim": "AI-first annualized recurring revenue grew more than 150% year over year.",
+      "item_id": "F02-02",
+      "quote": "Adobe AI-first ARR grew more than 150% year over year"
+    },
+    {
+      "claim": "Reuters reported that revenue beat estimates on AI product demand.",
+      "item_id": "F02-08",
+      "quote": "Adobe beats third-quarter revenue estimates on AI product demand"
+    },
+    {
+      "claim": "The company raised its full-year outlook and reported reaching one billion monthly active users.",
+      "item_id": "F02-07",
+      "quote": "Adobe Hits 1 Billion Monthly Active Users, Raises Full-Year Outlook"
+    }
+  ],
+  "would_change_call": "Evidence that the Magento exploit caused broad customer damage or that the market is rejecting the CEO handover would move the call toward Bearish, while signs that the post-earnings selloff is reversing on the raised targets would move it toward Bullish.",
+  "ignored": [
+    {
+      "item_id": "F02-01",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F02-03",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F02-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F02-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F02-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F02-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F02-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F02-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F02-12",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F02-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F02-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F02-15",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "evidence_for[0].claim: numbers ['3'] not in the cited quote or price inputs",
+          "evidence_for[1].claim: numbers ['4'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "ticker": "AIG",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The only substantive company news this week was that the CEO of AIG's General Insurance segment will retire at year-end and become a Senior Advisor; the group CEO is not changing. The other filings are securities offering notices with no terms disclosed, and the news headlines are about unrelated organizations. The stock beat the S&P 500 by 0.76 points over the last 5 days, which is not enough to point to a clear move either way.",
+  "flags": [
+    {
+      "item_id": "F13-02",
+      "critical": false,
+      "direction": "unclear",
+      "why": "The head of AIG's core General Insurance segment is retiring; this is a senior leadership change, but it is a segment CEO, not the company CEO or CFO, and the transition looks planned.",
+      "quote": "Jon Hancock, Executive Vice President and Chief Executive Officer, General Insurance, will retire and transition to the role of Senior Advisor, effective December 31, 2026"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The General Insurance CEO change appears orderly: he stays on as an advisor reporting to the group CEO, which limits disruption risk.",
+      "item_id": "F13-02",
+      "quote": "As Senior Advisor, Mr. Hancock will report to Eric Andersen, President & Chief Executive Officer of AIG"
+    },
+    {
+      "claim": "The securities offering filings disclose no terms, so they give no evidence of a change to the capital structure.",
+      "item_id": "F13-01",
+      "quote": "AMERICAN INTERNATIONAL GROUP, INC. filed a 424B2 (424B2) on 2026-09-16."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Losing the leader of the largest operating segment, with no successor named in the filing, adds some execution uncertainty.",
+      "item_id": "F13-02",
+      "quote": "Jon Hancock, Executive Vice President and Chief Executive Officer, General Insurance, will retire"
+    },
+    {
+      "claim": "The 10-year Treasury yield rose from 4.65 to 5.01 over the month, a rate shift that can affect an insurer's investment income and bond portfolio values.",
+      "item_id": "F13-07",
+      "quote": "10-year Treasury yield (%): 5.01 on 2026-09-18 (was 4.65 on 2026-08-19)"
+    }
+  ],
+  "would_change_call": "A disclosed successor for the General Insurance role, or offering terms showing a large debt or equity raise, would give grounds to move off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F13-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-03",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F13-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F13-07",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

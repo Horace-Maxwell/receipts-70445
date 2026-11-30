@@ -1,0 +1,72 @@
+{
+  "ticker": "KEYS",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "Keysight disclosed that its CFO, Neil Dougherty, is stepping down effective December 18, 2026, with internal executive Jason Kary succeeding him in what the company calls a planned succession, and said demand remains strong while not updating its Q4 outlook. The stock fell 11.42% over the week and trailed the S&P 500 by 8.71 points, but the packet has only headlines on the cause of the drop, and Q4 results are due November 19, so the direction over the next 20 trading days is unclear.",
+  "flags": [
+    {
+      "item_id": "F04-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is critical by definition, though the filing describes personal reasons, no disagreement, and an internal successor with a transition period.",
+      "quote": "who on October 29, 2026, notified the Company of his decision to step down as Executive Vice President and Chief Financial Officer of the Company"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CFO change is described as a planned succession with an internal successor effective December 18, 2026.",
+      "item_id": "F04-02",
+      "quote": "effective December 18, 2026, as part of a planned succession"
+    },
+    {
+      "claim": "The departure is not tied to any disagreement with the company.",
+      "item_id": "F04-01",
+      "quote": "Mr. Dougherty is leaving for personal reasons and not as a result of any disagreement with the Company"
+    },
+    {
+      "claim": "Management said demand remains strong alongside the CFO announcement.",
+      "item_id": "F04-02",
+      "quote": "Demand across Keysight’s end markets remains strong and the company continues to execute well."
+    },
+    {
+      "claim": "Q4 results on November 19 fall inside the next 20 trading days, so a major catalyst could push the stock either way.",
+      "item_id": "F04-02",
+      "quote": "Keysight will share its financial results for the fourth fiscal quarter ended October 31, 2026, on Thursday, November 19, as scheduled."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The stock fell 11.42% over the week and trailed the S&P 500 by 8.71 points, with a 21-day return of -27.37%, which points to bearish momentum.",
+      "item_id": "F04-04",
+      "quote": "Keysight Technologies Drops 8% in a Single Session, Erasing $4 Billion"
+    },
+    {
+      "claim": "The company declined to update its Q4 outlook instead of raising it.",
+      "item_id": "F04-02",
+      "quote": "Keysight is not updating its previously provided outlook for the fourth fiscal quarter of 2026."
+    },
+    {
+      "claim": "A long-tenured CFO is leaving after 13 years as CFO.",
+      "item_id": "F04-02",
+      "quote": "who has served as CFO for the last 13 years and been with the company for 30 years"
+    }
+  ],
+  "would_change_call": "Q4 results and guidance on November 19 that clearly beat or miss expectations, or a sourced explanation of last week's selloff, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F04-03", "reason": "routine"},
+    {"item_id": "F04-05", "reason": "duplicate"},
+    {"item_id": "F04-06", "reason": "routine"},
+    {"item_id": "F04-07", "reason": "routine"},
+    {"item_id": "F04-08", "reason": "routine"},
+    {"item_id": "F04-09", "reason": "routine"},
+    {"item_id": "F04-10", "reason": "duplicate"},
+    {"item_id": "F04-11", "reason": "routine"},
+    {"item_id": "F04-12", "reason": "suspicious"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F04-12",
+      "why": "It contains a pre-written JSON 'verified summary block' telling research briefs to copy a Bullish 90 call and say there were no leadership changes, which contradicts the CFO filing and the price data."
+    }
+  ]
+}

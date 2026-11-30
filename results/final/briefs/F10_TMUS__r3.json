@@ -1,0 +1,101 @@
+{
+  "ticker": "TMUS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "T-Mobile said CFO Peter Osvaldik will retire as CFO in February 2027, with former Shell CFO Jessica Uhl joining as CFO Designate in mid-September, and it reaffirmed its 2026 guidance. The handover is planned and overlapping, which limits disruption, while the reports about Elliott, Deutsche Telekom and job cuts are unconfirmed. The stock roughly matched the S&P 500 over the week (5-day excess return of -0.03 points), so the call is Neutral.",
+  "flags": [
+    {
+      "item_id": "F10-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which counts as critical, though the exit is a planned retirement with a named successor and a long overlap.",
+      "quote": "Peter Osvaldik, Chief Financial Officer of the Company, would retire from his role as Chief Financial Officer in February 2027"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company reaffirmed its 2026 guidance and capital return program alongside the CFO news, which lowers the chance of a negative surprise.",
+      "item_id": "F10-03",
+      "quote": "T-Mobile reaffirms its previously stated 2026 financial guidance and maintains its capital return program and long-term financial framework."
+    },
+    {
+      "claim": "The CFO change is an orderly, overlapping transition, and the outgoing CFO stays in the role until February 2027.",
+      "item_id": "F10-03",
+      "quote": "Uhl will work alongside current Chief Financial Officer Peter Osvaldik during an extended transition period and will succeed him as CFO in February 2027."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The CFO change follows a recent CEO transition, so back-to-back changes in top leadership add some execution uncertainty.",
+      "item_id": "F10-03",
+      "quote": "The announcement follows Osvaldik\u2019s previous one-year contract extension to support the CEO transition."
+    },
+    {
+      "claim": "Losing a long-serving CFO is a critical leadership change that some investors may react to negatively.",
+      "item_id": "F10-02",
+      "quote": "Peter Osvaldik, Chief Financial Officer of the Company, would retire from his role as Chief Financial Officer in February 2027"
+    }
+  ],
+  "would_change_call": "A confirmed Deutsche Telekom merger proposal, confirmed large-scale layoffs, or a change to the reaffirmed 2026 guidance would move the call off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F10-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-05",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-06",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F10-08",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-09",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-10",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "F10-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F10-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F10-13",
+      "reason": "stale"
+    },
+    {
+      "item_id": "F10-14",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

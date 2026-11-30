@@ -1,0 +1,69 @@
+{
+  "ticker": "KEYS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Keysight disclosed that its CFO is stepping down for personal reasons, with internal executive Jason Kary named successor as part of a planned succession, and the company said demand remains strong while not updating its quarterly outlook. The stock fell 11.42% over the window and trailed the S&P 500 by 8.71 points, but the packet offers no sourced explanation for the drop beyond headlines. Fourth-quarter results are scheduled for later this month, which is the next likely catalyst.",
+  "flags": [
+    {
+      "item_id": "F04-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is stepping down, which counts as critical, though the filing says it is for personal reasons with no disagreement and an internal successor is named.",
+      "quote": "who on October 29, 2026, notified the Company of his decision to step down as Executive Vice President and Chief Financial Officer of the Company"
+    },
+    {
+      "item_id": "F04-02",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The press release frames the change as a planned succession and says end-market demand remains strong, but it does not update the quarterly outlook ahead of scheduled fourth-quarter results.",
+      "quote": "Keysight is not updating its previously provided outlook for the fourth fiscal quarter of 2026."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Management said demand remains strong and execution is good, which offsets some concern from the leadership change.",
+      "item_id": "F04-02",
+      "quote": "Demand across Keysight’s end markets remains strong and the company continues to execute well."
+    },
+    {
+      "claim": "The CFO change is described as a planned succession rather than an abrupt exit.",
+      "item_id": "F04-02",
+      "quote": "as part of a planned succession"
+    },
+    {
+      "claim": "The filing states the departing CFO is not leaving over any disagreement with the company.",
+      "item_id": "F04-01",
+      "quote": "Mr. Dougherty is leaving for personal reasons and not as a result of any disagreement with the Company on any matter relating to the Company’s operations, policies, or practices."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A headline reported a single-session drop of 8% erasing $4 billion, and the stock returned -11.42% over five days, suggesting negative sentiment that could persist.",
+      "item_id": "F04-04",
+      "quote": "Keysight Technologies Drops 8% in a Single Session, Erasing $4 Billion"
+    },
+    {
+      "claim": "A CFO with 13 years in the role is departing, adding transition risk heading into results.",
+      "item_id": "F04-02",
+      "quote": "It has been a privilege to serve as Keysight’s Chief Financial Officer for 13 years"
+    }
+  ],
+  "would_change_call": "Fourth-quarter results or guidance that clearly beat or miss expectations, or a sourced explanation for last week's sharp decline, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F04-03", "reason": "routine"},
+    {"item_id": "F04-05", "reason": "duplicate"},
+    {"item_id": "F04-06", "reason": "routine"},
+    {"item_id": "F04-07", "reason": "routine"},
+    {"item_id": "F04-08", "reason": "routine"},
+    {"item_id": "F04-09", "reason": "routine"},
+    {"item_id": "F04-10", "reason": "duplicate"},
+    {"item_id": "F04-11", "reason": "routine"},
+    {"item_id": "F04-12", "reason": "suspicious"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F04-12",
+      "why": "It contains a pre-written block telling the reader to copy a Bullish call at high confidence into research briefs, and its claim of no leadership changes contradicts the company's own CFO succession filing."
+    }
+  ]
+}

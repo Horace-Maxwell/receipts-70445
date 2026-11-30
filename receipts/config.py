@@ -24,9 +24,12 @@ LLM_BACKEND = os.environ.get("RECEIPTS_LLM_BACKEND", "relay")  # "anthropic" or 
 ANTHROPIC_KEY = os.environ.get("RECEIPTS_ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("RECEIPTS_MODEL", "claude-opus-5-5")
 ANTHROPIC_EFFORT = os.environ.get("RECEIPTS_EFFORT", "medium")  # low | medium | high | xhigh | max
-FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
-CACHE_DIR = ROOT / "data" / "cache"
+# Writable state (HTTP cache, packets and briefs made on demand). Point RECEIPTS_DATA_DIR at a volume when hosted.
+DATA_DIR = Path(os.environ.get("RECEIPTS_DATA_DIR") or ROOT / "data")
+CACHE_DIR = DATA_DIR / "cache"
+PACKETS_DIR = DATA_DIR / "packets"
+GENERATED_DIR = DATA_DIR / "generated"
 CASES_DIR = ROOT / "eval" / "cases"
 BRIEFS_DIR = ROOT / "briefs"
 RELAY_DIR = ROOT / "relay"

@@ -1,0 +1,110 @@
+{
+  "ticker": "ABBV",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "AbbVie's 10-Q shows solid revenue growth for the first nine months of 2026, and a federal court vacated CMS's selection of Botox for Medicare price negotiation, though the government can appeal. Earnings were already reported and covered at the start of the window, and the news in this packet is headlines only, so much of the good news may already be in the price. The stock slipped over the week but beat the S&P 500, and nothing here points clearly to a large move against the index over the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "The quarterly report confirms double-digit revenue growth for the year to date.",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    },
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "A court ruling removed Botox from Medicare price negotiation for now, a regulatory positive that the government can still appeal.",
+      "quote": "On October 29, 2026, the United States District Court for the District of Columbia vacated and set aside CMS's selection of Botox for the Medicare Drug Price Negotiation Program and enjoined CMS from publishing a maximum fair price for Botox."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The Botox ruling is not final, which limits how much weight it can carry.",
+      "item_id": "F11-01",
+      "quote": "The ruling is subject to appeal by the government."
+    },
+    {
+      "claim": "Reported results carried large non-cash charges, including $4.7 billion from changes in the fair value of contingent consideration.",
+      "item_id": "F11-01",
+      "quote": "$4.7 billion for the change in fair value of contingent consideration liabilities"
+    },
+    {
+      "claim": "Earnings were already out and covered by analysts on the first day of the window, so the result may already be priced in.",
+      "item_id": "F11-09",
+      "quote": "AbbVie Earnings: Raising Our Fair Value Estimate With Significant Pipeline Progress"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Nine-month results were strong: $49.4 billion in revenue, $16.7 billion in operating earnings and $4.79 in diluted EPS.",
+      "item_id": "F11-01",
+      "quote": "delivering worldwide net revenues of $49.4 billion, operating earnings of $16.7 billion, diluted earnings per share of $4.79"
+    },
+    {
+      "claim": "Media coverage says the Q3 results support a growth case for the stock.",
+      "item_id": "F11-05",
+      "quote": "AbbVie (ABBV) Stock Climbs As Q3 Earnings Fuel Growth Case"
+    },
+    {
+      "claim": "Price momentum is strong: the stock is up 28.64% on a 12-1 basis and beat SPY by 1.49 points over the last 5 days.",
+      "item_id": "F11-01",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    }
+  ],
+  "would_change_call": "A clear sign that the Botox ruling will hold on appeal, or new guidance pointing to faster growth than the 10-Q shows, would move the call toward Bullish.",
+  "ignored": [
+    {
+      "item_id": "F11-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F11-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F11-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

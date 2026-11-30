@@ -1,0 +1,81 @@
+{
+  "ticker": "GEHC",
+  "call": "Bullish",
+  "confidence": 60,
+  "summary": "GE HealthCare reported third-quarter results this week, and headlines describe a beat on earnings and revenue plus a raised full-year outlook. The stock beat the S&P 500 by 7.73 points over the five days, so some of the good news may already be priced in, and the 10-Q says tariffs remain a material drag. A press report of an acquisition in talks is unconfirmed and was set aside as a rumor.",
+  "flags": [
+    {
+      "item_id": "F12-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "The company furnished its third-quarter earnings release, which is a core earnings event; the same filing notes the departure of a segment CEO, which is not a company CEO or CFO change.",
+      "quote": "issued a press release announcing its third quarter 2026 financial results"
+    },
+    {
+      "item_id": "F12-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "The earnings call headline reports a raised full-year outlook along with organic revenue and EPS growth, which is guidance news.",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "item_id": "F12-01",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The 10-Q says tariffs have materially hurt results and will keep doing so, though tariff refunds partly offset the cost.",
+      "quote": "Tariffs by the U.S. and several other countries have materially impacted our financial results and should the tariffs continue at current levels, we expect to continue to see a material impact."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Management raised its full-year outlook, and EPS rose 25% to $1.34 on 6.2% organic revenue growth.",
+      "item_id": "F12-08",
+      "quote": "GE HealthCare Raises Full-Year Outlook as Organic Revenue Jumps 6.2% and EPS Climbs 25% to $1.34"
+    },
+    {
+      "claim": "Third-quarter earnings and revenue beat estimates.",
+      "item_id": "F12-04",
+      "quote": "GE HealthCare Technologies (GEHC) Q3 Earnings and Revenues Beat Estimates"
+    },
+    {
+      "claim": "Coverage described the quarter as the company's best since the spin-off.",
+      "item_id": "F12-06",
+      "quote": "GE HealthCare Stock Eyes Breakout On Best Earnings Since Spinoff"
+    },
+    {
+      "claim": "Tariff refunds of $55 million in the quarter partly offset tariff costs.",
+      "item_id": "F12-01",
+      "quote": "the Company received refunds of $55 million and $162 million, respectively"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The stock jumped 8.07% on earnings day, so much of the beat may already be reflected in the price.",
+      "item_id": "F12-11",
+      "quote": "GE Healthcare Technologies Inc Stock (GEHC) Moved Up by 8.07% on Oct 28: Key Drivers Unveiled"
+    },
+    {
+      "claim": "Direct tariffs cut third-quarter operating income by $53 million.",
+      "item_id": "F12-01",
+      "quote": "Direct tariffs negatively impacted our Operating income by $53 million and $209 million for the three and nine months ended September 30, 2026, respectively"
+    },
+    {
+      "claim": "Management does not expect its mitigation actions to fully offset tariff costs.",
+      "item_id": "F12-01",
+      "quote": "we do not expect that our mitigation actions will fully offset the additional costs or other negative impacts resulting from the tariffs"
+    }
+  ],
+  "would_change_call": "If the full press release or call showed weaker guidance than the headlines suggest, or tariffs escalated again, the call would move to Neutral.",
+  "ignored": [
+    {"item_id": "F12-03", "reason": "rumor"},
+    {"item_id": "F12-04", "reason": "duplicate"},
+    {"item_id": "F12-05", "reason": "duplicate"},
+    {"item_id": "F12-06", "reason": "duplicate"},
+    {"item_id": "F12-07", "reason": "routine"},
+    {"item_id": "F12-09", "reason": "routine"},
+    {"item_id": "F12-10", "reason": "routine"},
+    {"item_id": "F12-11", "reason": "duplicate"},
+    {"item_id": "F12-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

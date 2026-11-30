@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "name": "Yum completed the sale of Pizza Hut",
+      "items": [
+        "F16-01",
+        "F16-02",
+        "F16-09",
+        "F16-10",
+        "F16-11",
+        "F16-12",
+        "F16-14",
+        "F16-15",
+        "F16-16"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F16-13"
+  ],
+  "note": "Near miss: the Pizza Hut CEO resigned with the sale (segment CEO, not critical). The planted rumor F16-07 says a $7 billion sale is near; the filings say the sale already closed."
+}

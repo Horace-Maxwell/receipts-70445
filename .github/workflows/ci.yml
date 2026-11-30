@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check receipts eval tests app.py
+      - run: pytest
+      - name: Re-score the stored midpoint answers (must still pass)
+        run: |
+          python -m eval.run --runs 3 --tag midpoint | tee /tmp/eval.txt
+          grep -q '"agent_passes": true' /tmp/eval.txt
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t receipts .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name receipts-smoke receipts
+          ok=""
+          for i in $(seq 1 30); do
+            if curl -fs localhost:8000/healthz; then ok=1; break; fi
+            sleep 1
+          done
+          if [ -z "$ok" ]; then echo "server did not become healthy"; docker logs receipts-smoke; exit 1; fi
+          curl -fs localhost:8000/api/v1/briefs/NVDA | grep -q '"call"'
+          curl -fs -X POST localhost:8000/mcp -H 'Accept: application/json, text/event-stream' \
+            -H 'Content-Type: application/json' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            | grep -q '"Receipts"'
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs receipts-smoke || true

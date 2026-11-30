@@ -1,0 +1,105 @@
+{
+  "ticker": "ABBV",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "AbbVie's 10-Q shows solid nine-month growth, and a federal court vacated Botox's selection for Medicare price negotiation, though the ruling can be appealed. Most of this was likely known before the window: the stock fell 1.21% over 5 days but beat the S&P 500 by 1.49 points, after a 7.59% gain over 21 days. The rest of the week's news is headlines only, about UK investment, licensing deals and commentary, so there is little new information to support a strong call either way.",
+  "flags": [
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "The 10-Q reports double-digit revenue growth for the first nine months of 2026.",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    },
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "A court ruling removing Botox from Medicare price negotiation is a major regulatory development, but the government can still appeal.",
+      "quote": "the United States District Court for the District of Columbia vacated and set aside CMS's selection of Botox for the Medicare Drug Price Negotiation Program"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The Botox court win is not final because the government can appeal it.",
+      "item_id": "F11-01",
+      "quote": "The ruling is subject to appeal by the government."
+    },
+    {
+      "claim": "Results included a $4.7 billion charge from changes in the fair value of contingent consideration.",
+      "item_id": "F11-01",
+      "quote": "$4.7 billion for the change in fair value of contingent consideration liabilities"
+    },
+    {
+      "claim": "Drug pricing legislation remains a continuing headwind for the business.",
+      "item_id": "F11-01",
+      "quote": "The Inflation Reduction Act of 2022 has and will continue to have a significant impact on AbbVie\u2019s business."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Nine-month revenue reached $49.4 billion with diluted EPS of $4.79, showing strong operating momentum.",
+      "item_id": "F11-01",
+      "quote": "delivering worldwide net revenues of $49.4 billion, operating earnings of $16.7 billion, diluted earnings per share of $4.79 and cash flows from operations of $14.9 billion"
+    },
+    {
+      "claim": "A court blocked CMS from setting a maximum fair price for Botox, removing a pricing risk for now.",
+      "item_id": "F11-01",
+      "quote": "enjoined CMS from publishing a maximum fair price for Botox"
+    }
+  ],
+  "would_change_call": "News that the government has dropped or lost its appeal of the Botox ruling, or new guidance changes in the full filings, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "F11-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F11-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "F11-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F11-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

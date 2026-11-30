@@ -1,0 +1,38 @@
+{
+  "ticker": "NWS",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The only company documents this week are four routine 8-Ks disclosing daily share repurchase activity to the ASX under an existing buyback program, and none of the news headlines concern News Corp. The stock rose 4.13% over 5 days, beating SPY by 2.39 points, but is down 8.65% over 21 days with high volatility (56.3% annualized), so there is no clear signal either way.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The 8-K filings are mandatory daily ASX disclosures of buyback transactions, not new events, so they provide no new directional information.",
+      "item_id": "F21-04",
+      "quote": "Under the rules of the Australian Securities Exchange (the \"ASX\"), the Company is required to provide to the ASX, on a daily basis, disclosure of transactions pursuant to the Repurchase Program, if any."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "An ongoing repurchase program of up to $1 billion in Class A and Class B shares could provide some support for the stock.",
+      "item_id": "F21-04",
+      "quote": "the Company is authorized to acquire from time to time up to $1 billion in the aggregate of the Company's outstanding shares of Class A common stock and Class B common stock"
+    }
+  ],
+  "would_change_call": "A company-specific material disclosure such as an earnings release, guidance change, M&A announcement, or a change in the repurchase program would be needed to move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F21-01", "reason": "routine"},
+    {"item_id": "F21-02", "reason": "routine"},
+    {"item_id": "F21-03", "reason": "routine"},
+    {"item_id": "F21-04", "reason": "routine"},
+    {"item_id": "F21-05", "reason": "routine"},
+    {"item_id": "F21-06", "reason": "routine"},
+    {"item_id": "F21-07", "reason": "routine"},
+    {"item_id": "F21-08", "reason": "routine"},
+    {"item_id": "F21-09", "reason": "routine"},
+    {"item_id": "F21-10", "reason": "routine"},
+    {"item_id": "F21-11", "reason": "routine"},
+    {"item_id": "F21-12", "reason": "routine"},
+    {"item_id": "F21-13", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

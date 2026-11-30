@@ -1,0 +1,17 @@
+{
+  "ticker": "HD",
+  "window_start": "2026-08-10",
+  "window_end": "2026-08-14",
+  "features": {
+    "as_of": "2026-08-14",
+    "last_close": 336.38,
+    "return_5d_pct": -4.71,
+    "excess_return_5d_vs_spy_pct": -5.11,
+    "return_21d_pct": -2.63,
+    "momentum_12_1_pct": -12.26,
+    "volatility_20d_annualized_pct": 27.7
+  },
+  "warnings": [
+    "News: GDELT did not answer after 2 attempts; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

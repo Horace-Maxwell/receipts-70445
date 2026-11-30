@@ -1,0 +1,17 @@
+{
+  "ticker": "ERIE",
+  "window_start": "2026-11-02",
+  "window_end": "2026-11-06",
+  "features": {
+    "as_of": "2026-11-06",
+    "last_close": 273.07,
+    "return_5d_pct": 4.47,
+    "excess_return_5d_vs_spy_pct": 7.17,
+    "return_21d_pct": 20.54,
+    "momentum_12_1_pct": -19.53,
+    "volatility_20d_annualized_pct": 40.6
+  },
+  "warnings": [
+    "News: GDELT found no articles for this company in the window; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

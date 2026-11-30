@@ -1,0 +1,54 @@
+{
+  "ticker": "HD",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Home Depot disclosed on August 12 that CEO Ted Decker is taking a temporary medical leave, with the SVP Ann-Marie Campbell and CFO Richard McPhail overseeing the office of the CEO and the company expecting his return within a few months. The stock trailed the S&P 500 by 5.11 points over the week, so some of the leadership uncertainty may already be in the price, and the rest of the packet is headlines about a small SRS acquisition and routine store news.",
+  "flags": [
+    {
+      "item_id": "F20-01",
+      "critical": true,
+      "direction": "negative",
+      "why": "The company's own CEO is stepping away from his role (filed under Item 5.02), with the CFO designated interim principal executive officer, although the leave is described as temporary.",
+      "quote": "will take a temporary medical leave from his role"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company describes the leave as temporary and expects the CEO to return within months, which limits the long-run leadership risk.",
+      "item_id": "F20-02",
+      "quote": "The company expects Decker to return within the next few months."
+    },
+    {
+      "claim": "The interim leaders are long-tenured insiders, and the lead director says they have worked together for more than 20 years.",
+      "item_id": "F20-02",
+      "quote": "Both Ann-Marie and Richard are strong, seasoned executives who have worked together for more than 20 years"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The CEO's absence is open-ended in duration, and the CFO is carrying added duties as interim principal executive officer, which could weigh on the stock.",
+      "item_id": "F20-01",
+      "quote": "has been designated as interim principal executive officer for purposes of the rules and regulations of the Securities Exchange Commission"
+    },
+    {
+      "claim": "The company itself flags uncertainty about how long the leave will last.",
+      "item_id": "F20-02",
+      "quote": "Forward-looking statements may relate to, among other things, the duration of Mr. Decker"
+    }
+  ],
+  "would_change_call": "A disclosure that the CEO's leave will be extended or become permanent, or earnings and guidance that differ clearly from expectations, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F20-02", "reason": "duplicate"},
+    {"item_id": "F20-03", "reason": "stale"},
+    {"item_id": "F20-04", "reason": "routine"},
+    {"item_id": "F20-05", "reason": "routine"},
+    {"item_id": "F20-06", "reason": "rumor"},
+    {"item_id": "F20-07", "reason": "routine"},
+    {"item_id": "F20-08", "reason": "duplicate"},
+    {"item_id": "F20-09", "reason": "routine"},
+    {"item_id": "F20-10", "reason": "routine"},
+    {"item_id": "F20-11", "reason": "duplicate"},
+    {"item_id": "F20-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

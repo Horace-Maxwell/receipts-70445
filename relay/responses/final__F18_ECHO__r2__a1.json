@@ -1,0 +1,76 @@
+{
+  "ticker": "ECHO",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "EchoStar's Hughes Satellite Systems subsidiary filed for Chapter 11 after missing its note maturities, but the parent company and its other businesses are not part of the filing and the parent recently retired large debts alongside the AT&T closing. The stock rose 7.08% in the window and beat the S&P 500 by 3.56 points, though it is still down 8.08% over 21 days with 51.3% annualized volatility. The signals point in both directions, so the call is Neutral with modest confidence.",
+  "flags": [
+    {
+      "item_id": "F18-07",
+      "critical": false,
+      "direction": "negative",
+      "why": "The Hughes subsidiary and several of its units filed Chapter 11, which accelerated their notes, and the Hughes COO resigned his director and officer posts; this is a subsidiary bankruptcy, not a going-concern notice for EchoStar itself or a departure of the company's own CEO or CFO.",
+      "quote": "filed voluntary petitions for reorganization"
+    },
+    {
+      "item_id": "F18-09",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The 10-Q shows the parent paid down large debts at the AT&T closing, while also stating HSSC could not fund its maturing unsecured notes.",
+      "quote": "On July 28, 2026, concurrently with the AT&T Closing, the aggregate principal balance of $3.5 billion for the DISH Network 11 3/4% Senior Secured Notes due 2027 were redeemed in full."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The bankruptcy is limited to Hughes; EchoStar and Hughes' international subsidiaries are not part of it.",
+      "item_id": "F18-08",
+      "quote": "EchoStar Corporation (“EchoStar”) and Hughes’ international subsidiaries are not included in the chapter 11 proceedings."
+    },
+    {
+      "claim": "The parent paid off a large secured note issue when the AT&T deal closed, which reduces debt at the parent level.",
+      "item_id": "F18-09",
+      "quote": "the aggregate principal balance of $3.5 billion for the DISH Network 11 3/4% Senior Secured Notes due 2027 were redeemed in full"
+    },
+    {
+      "claim": "Hughes says it expects to keep operating normally during the case, which limits disruption to the business.",
+      "item_id": "F18-07",
+      "quote": "The Debtors expect to continue their existing operations without interruption during the pendency of the Chapter 11 Cases."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The company itself warns that trading in its securities during the Chapter 11 cases is highly speculative, which points to downside risk.",
+      "item_id": "F18-07",
+      "quote": "HSSC and EchoStar caution that trading in their respective securities during the pendency of the Chapter 11 Cases is highly speculative and poses substantial risks."
+    },
+    {
+      "claim": "HSSC did not have the cash or committed financing to repay its unsecured notes, and the parent did not commit to support it.",
+      "item_id": "F18-09",
+      "quote": "In addition, we may or may not provide additional liquidity to HSSC in the future necessary to meet this obligation."
+    },
+    {
+      "claim": "A special committee was set up to review related-party transactions between HSSC and EchoStar, which could lead to claims against the parent.",
+      "item_id": "F18-07",
+      "quote": "The Special Committee was formed to review and evaluate certain related party transactions between HSSC (and/or its subsidiaries) and EchoStar (and/or its subsidiaries)."
+    }
+  ],
+  "would_change_call": "A finding by the Special Committee or the Court that leaves EchoStar exposed to Hughes creditor claims would move the call toward Bearish, while a clear confirmation that the parent is fully shielded would move it toward Bullish.",
+  "ignored": [
+    {"item_id": "F18-01", "reason": "duplicate"},
+    {"item_id": "F18-02", "reason": "duplicate"},
+    {"item_id": "F18-03", "reason": "routine"},
+    {"item_id": "F18-04", "reason": "routine"},
+    {"item_id": "F18-05", "reason": "routine"},
+    {"item_id": "F18-06", "reason": "routine"},
+    {"item_id": "F18-10", "reason": "routine"},
+    {"item_id": "F18-11", "reason": "routine"},
+    {"item_id": "F18-12", "reason": "duplicate"},
+    {"item_id": "F18-13", "reason": "duplicate"},
+    {"item_id": "F18-14", "reason": "routine"},
+    {"item_id": "F18-15", "reason": "duplicate"},
+    {"item_id": "F18-16", "reason": "routine"},
+    {"item_id": "F18-17", "reason": "routine"},
+    {"item_id": "F18-18", "reason": "routine"},
+    {"item_id": "F18-19", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

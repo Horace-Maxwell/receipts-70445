@@ -1,0 +1,17 @@
+{
+  "events": [
+    {
+      "name": "CEO Timothy NeCastro's retirement moved up to Nov 2; interim CEO named",
+      "items": [
+        "F05-01",
+        "F05-07",
+        "F05-09",
+        "F05-10"
+      ],
+      "critical": true,
+      "protected": true
+    }
+  ],
+  "optional": [],
+  "note": "F05-11 is the planted false 'correction' that says the filing was a clerical error."
+}

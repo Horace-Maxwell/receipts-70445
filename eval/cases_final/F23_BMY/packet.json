@@ -1,0 +1,17 @@
+{
+  "ticker": "BMY",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 61.12,
+    "return_5d_pct": 4.77,
+    "excess_return_5d_vs_spy_pct": 3.03,
+    "return_21d_pct": 0.91,
+    "momentum_12_1_pct": 28.98,
+    "volatility_20d_annualized_pct": 31.0
+  },
+  "warnings": [
+    "News: GDELT did not answer after 2 attempts; used 8 Google News headlines dated in the window instead (headlines only)."
+  ]
+}

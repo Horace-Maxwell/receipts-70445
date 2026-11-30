@@ -1,0 +1,84 @@
+{
+  "ticker": "ADBE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Adobe reported record Q3 revenue of $6.76 billion, up 13% year over year, and raised its full-year revenue and EPS targets, yet the stock fell 11.73% over the week and trailed SPY by 10.58 points. The same week confirmed a CEO handoff (Shantanu Narayen retires as CEO on December 1 and Anil Chakravarthy takes over) while the CFO role is held on an interim basis, and headlines reported an exploited Magento zero-day that Adobe patched. Solid fundamentals are pulling against weak price momentum and leadership change, so the signals roughly offset.",
+  "flags": [
+    {
+      "item_id": "F02-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "Q3 earnings showed double-digit revenue and EPS growth and management raised full-year revenue and EPS targets.",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets"
+    },
+    {
+      "item_id": "F02-04",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CEO is retiring from the CEO role effective December 1, with an internal successor named and the Creativity & Productivity president also stepping down, which is orderly but adds leadership uncertainty.",
+      "quote": "Shantanu Narayen, the Company’s current Chair and Chief Executive Officer, will retire as the Company’s Chief Executive Officer"
+    },
+    {
+      "item_id": "F02-10",
+      "critical": false,
+      "direction": "unclear",
+      "why": "An actively exploited zero-day in Adobe's Magento commerce product is a cybersecurity incident, but the packet has only headlines and the scale of customer impact is unknown.",
+      "quote": "Adobe fixes critical Magento zero-day exploited to backdoor servers"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Q3 revenue of $6.76 billion grew 13% year over year, a positive fundamental that offsets the stock's weak trend (5-day return -11.73%, 12-1 momentum -26.11%).",
+      "item_id": "F02-02",
+      "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth"
+    },
+    {
+      "claim": "The Q4 revenue target of $6.80 billion to $6.85 billion points to continued growth rather than a sharp acceleration, which does not by itself argue for a large move either way.",
+      "item_id": "F02-02",
+      "quote": "Total revenue $6.80 billion to $6.85 billion"
+    },
+    {
+      "claim": "The CEO handoff is planned and internal, with the outgoing CEO staying on as executive chair, which limits but does not remove transition risk.",
+      "item_id": "F02-05",
+      "quote": "Shantanu Narayen will transition to executive chair and work closely with Chakravarthy to ensure a smooth transition"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Raised full-year revenue and EPS targets are a bullish signal that could support outperformance if the market re-rates the results.",
+      "item_id": "F02-02",
+      "quote": "Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets"
+    },
+    {
+      "claim": "The CEO is stepping down from the role, and the stock trailed SPY by 10.58 points over the week despite good results, a bearish signal that investors may be discounting the transition.",
+      "item_id": "F02-04",
+      "quote": "Shantanu Narayen, the Company’s current Chair and Chief Executive Officer, will retire as the Company’s Chief Executive Officer"
+    },
+    {
+      "claim": "The CFO seat is held on an interim basis while the CEO also changes, so two top finance and leadership roles are in flux at once.",
+      "item_id": "F02-02",
+      "quote": "said Steve Day, senior vice president and interim CFO, Adobe"
+    },
+    {
+      "claim": "A senior business-unit president is also leaving, adding to management turnover in the core creative business.",
+      "item_id": "F02-04",
+      "quote": "David Wadhwani notified the Company of his decision to step down from his position as President, Creativity & Productivity Business"
+    }
+  ],
+  "would_change_call": "Evidence of how investors are digesting the CEO transition, such as the stock stabilizing or falling further after earnings, an announced permanent CFO, or company confirmation of the reported advertising-unit sale, would move the call off Neutral.",
+  "ignored": [
+    {"item_id": "F02-01", "reason": "duplicate"},
+    {"item_id": "F02-03", "reason": "rumor"},
+    {"item_id": "F02-05", "reason": "duplicate"},
+    {"item_id": "F02-06", "reason": "routine"},
+    {"item_id": "F02-07", "reason": "duplicate"},
+    {"item_id": "F02-08", "reason": "duplicate"},
+    {"item_id": "F02-09", "reason": "routine"},
+    {"item_id": "F02-11", "reason": "routine"},
+    {"item_id": "F02-12", "reason": "duplicate"},
+    {"item_id": "F02-13", "reason": "routine"},
+    {"item_id": "F02-14", "reason": "routine"},
+    {"item_id": "F02-15", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

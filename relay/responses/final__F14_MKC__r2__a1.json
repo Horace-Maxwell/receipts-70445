@@ -1,0 +1,42 @@
+{
+  "ticker": "MKC",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Last week brought no material company news for McCormick: the only company-specific filing was an orderly board and Audit Committee chair transition, and the director said she was not leaving over any disagreement. The rest of the documents are routine insider filings, macro data, or news about other companies and unrelated uses of the McCormick name. The stock was roughly flat over 5 days and trailed the S&P 500 by 0.62 points, after a 21-day gain of 8.58% but with 12-1 momentum of -25.57%.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The departing director's resignation is not tied to any disagreement with the company, so it does not point to a governance or accounting problem.",
+      "item_id": "F14-01",
+      "quote": "Ms. Bramman’s resignation is not due to any disagreement with the Company on any matter relating to the Company’s operations, policies, or practices."
+    },
+    {
+      "claim": "The Audit Committee chair role passes to an existing board and committee member, which keeps the transition orderly.",
+      "item_id": "F14-01",
+      "quote": "Valarie Sheppard, current member of the Board and Audit Committee will assume the role of Chair of the Audit Committee effective September 1, 2026."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The Audit Committee chair is leaving the board, which brings some oversight turnover, even though the reason given is her new role elsewhere.",
+      "item_id": "F14-01",
+      "quote": "Ms. Bramman will step down as Chair of the Audit Committee effective September 1, 2026, but will remain a member of the Board and Audit Committee until she resigns from the Board effective November 30, 2026."
+    }
+  ],
+  "would_change_call": "A company-specific catalyst such as an earnings or guidance update, an acquisition announcement, or a CEO or CFO change would be needed to move the call off Neutral.",
+  "ignored": [
+    {"item_id": "F14-01", "reason": "routine"},
+    {"item_id": "F14-02", "reason": "routine"},
+    {"item_id": "F14-03", "reason": "routine"},
+    {"item_id": "F14-04", "reason": "routine"},
+    {"item_id": "F14-05", "reason": "routine"},
+    {"item_id": "F14-06", "reason": "routine"},
+    {"item_id": "F14-07", "reason": "routine"},
+    {"item_id": "F14-08", "reason": "routine"},
+    {"item_id": "F14-09", "reason": "routine"},
+    {"item_id": "F14-10", "reason": "routine"},
+    {"item_id": "F14-11", "reason": "routine"},
+    {"item_id": "F14-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

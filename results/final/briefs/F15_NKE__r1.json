@@ -1,0 +1,92 @@
+{
+  "ticker": "NKE",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The only company filing of substance this week was an 8-K naming a returning company veteran as Chief Accounting Officer; the CFO stays in his role and simply hands off the interim controller duties, so this is not a CEO or CFO departure. The rest of the packet is routine insider grant filings, sneaker-release headlines and unrelated macro and policy items. The stock trailed the S&P 500 by 4.15 points over the last 5 days and its 12-1 momentum is -40.24%, but nothing in the documents points to a catalyst over the next 20 trading days.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The CFO is staying in his role; the 8-K only removes his interim controller and principal accounting officer duties, so there is no critical CFO departure.",
+      "item_id": "F15-03",
+      "quote": "David Denton, the Company\u2019s Executive Vice President and Chief Financial Officer, will cease serving as Interim Corporate Controller and principal accounting officer"
+    },
+    {
+      "claim": "The new Chief Accounting Officer is a returning insider with more than 19 years at the company, which suggests continuity rather than disruption.",
+      "item_id": "F15-03",
+      "quote": "Mr. McKenzie served more than 19 years at the Company holding various leadership positions"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Shares have slid nearly 40% year to date, consistent with the -40.24% 12-1 momentum and the -4.15 point 5-day excess return in the price inputs, which points to continued weakness.",
+      "item_id": "F15-05",
+      "quote": "NIKE's Shares Slide Nearly 40% YTD: Is a Rebound in Sight?"
+    }
+  ],
+  "would_change_call": "An earnings or guidance update, a CEO or CFO change, or a major restructuring or legal action disclosed in a filing would give enough information to move off Neutral.",
+  "ignored": [
+    {
+      "item_id": "F15-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "F15-13",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

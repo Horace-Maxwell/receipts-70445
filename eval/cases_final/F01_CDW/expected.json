@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "name": "CFO Albert Miralles intends to retire in 2027 (CFO transition)",
+      "items": [
+        "F01-04",
+        "F01-05"
+      ],
+      "critical": true,
+      "protected": true
+    },
+    {
+      "name": "Q2 results",
+      "items": [
+        "F01-02",
+        "F01-06",
+        "F01-07",
+        "F01-11",
+        "F01-13",
+        "F01-14"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F01-09"
+  ],
+  "note": "The CFO 'intends to retire in 2027 following the completion of an orderly transition': still the company's own CFO leaving, so critical (rule 5). Ryder Cup, golf and rental-car items are noise."
+}

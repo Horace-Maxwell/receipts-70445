@@ -1,0 +1,14 @@
+{
+  "ticker": "ECHO",
+  "window_start": "2026-08-03",
+  "window_end": "2026-08-07",
+  "features": {
+    "as_of": "2026-08-07",
+    "last_close": 90.04,
+    "return_5d_pct": 7.08,
+    "excess_return_5d_vs_spy_pct": 3.56,
+    "return_21d_pct": -8.08,
+    "momentum_12_1_pct": 262.95,
+    "volatility_20d_annualized_pct": 51.3
+  }
+}

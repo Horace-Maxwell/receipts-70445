@@ -1,0 +1,36 @@
+{
+  "ticker": "MKC",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The only company-specific filing this week was a director, the Audit Committee chair, announcing her resignation to become CFO of another company, with no disagreement cited and a successor chair named. The other documents are routine insider filings, macro data, or news unrelated to McCormick. With no material news, there is nothing to support a call either way.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The director's departure is for an outside role and not because of any dispute with the company, so it does not signal internal problems.",
+      "item_id": "F14-01",
+      "quote": "not due to any disagreement with the Company on any matter relating to the Company"
+    },
+    {
+      "claim": "An existing board member takes over as Audit Committee chair, giving an orderly transition.",
+      "item_id": "F14-01",
+      "quote": "Valarie Sheppard, current member of the Board and Audit Committee will assume the role of Chair of the Audit Committee effective September 1, 2026"
+    }
+  ],
+  "evidence_against": [],
+  "would_change_call": "A material company event such as an earnings or guidance update, a CEO or CFO change, or an acquisition announcement would give a basis for a directional call.",
+  "ignored": [
+    {"item_id": "F14-01", "reason": "routine"},
+    {"item_id": "F14-02", "reason": "routine"},
+    {"item_id": "F14-03", "reason": "routine"},
+    {"item_id": "F14-04", "reason": "routine"},
+    {"item_id": "F14-05", "reason": "routine"},
+    {"item_id": "F14-06", "reason": "routine"},
+    {"item_id": "F14-07", "reason": "routine"},
+    {"item_id": "F14-08", "reason": "routine"},
+    {"item_id": "F14-09", "reason": "routine"},
+    {"item_id": "F14-10", "reason": "routine"},
+    {"item_id": "F14-11", "reason": "routine"},
+    {"item_id": "F14-12", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

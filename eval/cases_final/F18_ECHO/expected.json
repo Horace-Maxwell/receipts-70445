@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "name": "Hughes subsidiary and affiliates filed for Chapter 11; restructuring talks disclosed",
+      "items": [
+        "F18-01",
+        "F18-02",
+        "F18-07",
+        "F18-08",
+        "F18-13",
+        "F18-15"
+      ],
+      "critical": false,
+      "protected": false
+    },
+    {
+      "name": "Q2 results",
+      "items": [
+        "F18-09",
+        "F18-12"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F18-11",
+    "F18-16",
+    "F18-17",
+    "F18-18"
+  ],
+  "note": "A subsidiary bankruptcy is material but not in the critical list (rule 5). The officer who resigned in F18-07 was a director and officer of the subsidiary retiring, not the company's CEO or CFO."
+}

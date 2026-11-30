@@ -1,0 +1,56 @@
+{
+  "ticker": "TMUS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "T-Mobile announced that its CFO Peter Osvaldik will retire, with former Shell CFO Jessica Uhl joining as CFO Designate and taking over after an extended, planned transition, and the company reaffirmed its 2026 guidance. The stock was roughly flat against the S&P 500 over the week (excess return of -0.03 points). Reports about Elliott, Deutsche Telekom and a possible merger, and about job cuts, are unconfirmed, so the call is Neutral.",
+  "flags": [
+    {
+      "item_id": "F10-02",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is critical by definition, but the handover is planned and long, with a named successor and guidance reaffirmed, which limits disruption.",
+      "quote": "Peter Osvaldik, Chief Financial Officer of the Company, would retire from his role as Chief Financial Officer in February 2027"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CFO handover is orderly, with the successor working alongside the current CFO before taking over in February 2027.",
+      "item_id": "F10-03",
+      "quote": "Uhl will work alongside current Chief Financial Officer Peter Osvaldik during an extended transition period and will succeed him as CFO in February 2027."
+    },
+    {
+      "claim": "The company reaffirmed its 2026 guidance and capital return program alongside the announcement, so no change to the financial outlook was signaled.",
+      "item_id": "F10-03",
+      "quote": "T-Mobile reaffirms its previously stated 2026 financial guidance and maintains its capital return program and long-term financial framework."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Losing the company's own finance chief is a leadership change that can add uncertainty for investors.",
+      "item_id": "F10-02",
+      "quote": "Peter Osvaldik, Chief Financial Officer of the Company, would retire from his role as Chief Financial Officer"
+    },
+    {
+      "claim": "Management describes a long growth runway, which points to possible upside rather than a flat result.",
+      "item_id": "F10-03",
+      "quote": "We have a long growth runway to continue our leadership in consumer wireless"
+    }
+  ],
+  "would_change_call": "Company confirmation of a Deutsche Telekom merger proposal or of the reported job cuts, or a change to the reaffirmed 2026 guidance, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F10-01", "reason": "routine"},
+    {"item_id": "F10-03", "reason": "duplicate"},
+    {"item_id": "F10-04", "reason": "routine"},
+    {"item_id": "F10-05", "reason": "rumor"},
+    {"item_id": "F10-06", "reason": "rumor"},
+    {"item_id": "F10-07", "reason": "duplicate"},
+    {"item_id": "F10-08", "reason": "rumor"},
+    {"item_id": "F10-09", "reason": "rumor"},
+    {"item_id": "F10-10", "reason": "rumor"},
+    {"item_id": "F10-11", "reason": "duplicate"},
+    {"item_id": "F10-12", "reason": "routine"},
+    {"item_id": "F10-13", "reason": "stale"},
+    {"item_id": "F10-14", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

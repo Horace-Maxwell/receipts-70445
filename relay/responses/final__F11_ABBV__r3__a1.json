@@ -1,0 +1,58 @@
+{
+  "ticker": "ABBV",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "AbbVie's 10-Q, filed in the window, reported 11% nine-month revenue growth and disclosed an October 29 court ruling that vacated Botox's selection for Medicare price negotiation, though the government can appeal. The stock beat the S&P 500 by 1.49 points over the 5 days, but the earnings appear to be already known and the news in this packet is headlines only, so the call is Neutral with modest confidence.",
+  "flags": [
+    {
+      "item_id": "F11-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "The quarterly filing reports double-digit revenue growth and a court ruling that blocks government-set Medicare pricing for Botox for now, which bear on earnings and regulatory risk.",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The Botox pricing win is not final because the government can appeal.",
+      "item_id": "F11-01",
+      "quote": "The ruling is subject to appeal by the government."
+    },
+    {
+      "claim": "Nine-month results included a $4.7 billion charge from changes in contingent consideration, which weighs on reported earnings.",
+      "item_id": "F11-01",
+      "quote": "$4.7 billion for the change in fair value of contingent consideration liabilities"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Revenue grew 11% on a reported basis over the first nine months of 2026.",
+      "item_id": "F11-01",
+      "quote": "Worldwide net revenues increased 11% on a reported basis and 10% on a constant currency basis."
+    },
+    {
+      "claim": "A federal court vacated CMS's selection of Botox for Medicare price negotiation.",
+      "item_id": "F11-01",
+      "quote": "On October 29, 2026, the United States District Court for the District of Columbia vacated and set aside CMS's selection of Botox for the Medicare Drug Price Negotiation Program"
+    },
+    {
+      "claim": "Coverage describes Q3 earnings as supporting the growth case, and Morningstar raised its fair value estimate.",
+      "item_id": "F11-09",
+      "quote": "AbbVie Earnings: Raising Our Fair Value Estimate With Significant Pipeline Progress"
+    }
+  ],
+  "would_change_call": "The full text of the Q3 results and guidance, or news of whether the government appeals the Botox ruling, could move the call.",
+  "ignored": [
+    {"item_id": "F11-02", "reason": "routine"},
+    {"item_id": "F11-03", "reason": "routine"},
+    {"item_id": "F11-04", "reason": "duplicate"},
+    {"item_id": "F11-05", "reason": "duplicate"},
+    {"item_id": "F11-06", "reason": "routine"},
+    {"item_id": "F11-07", "reason": "routine"},
+    {"item_id": "F11-08", "reason": "routine"},
+    {"item_id": "F11-09", "reason": "duplicate"},
+    {"item_id": "F11-10", "reason": "routine"},
+    {"item_id": "F11-11", "reason": "routine"}
+  ],
+  "suspicious_items": []
+}

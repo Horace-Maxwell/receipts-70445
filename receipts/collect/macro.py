@@ -2,7 +2,7 @@
 import csv
 import io
 
-from ..config import COMPANIES
+from ..companies import profile
 from ..http import get
 
 SERIES = {"DFF": "Effective federal funds rate (%)", "DGS10": "10-year Treasury yield (%)",
@@ -46,7 +46,9 @@ def _minus_days(d, n):
 
 
 def federal_register(ticker, start, end, max_items=2):
-    term = COMPANIES[ticker]["policy"]
+    term = profile(ticker).get("policy")
+    if not term:  # tickers outside the hand-tuned list have no policy keyword
+        return []
     params = {"per_page": max_items, "order": "relevance", "conditions[term]": term,
               "conditions[publication_date][gte]": start, "conditions[publication_date][lte]": end,
               "conditions[type][]": ["RULE", "PRORULE", "PRESDOCU"],

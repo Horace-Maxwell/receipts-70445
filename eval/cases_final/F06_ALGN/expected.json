@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "name": "CEO Joseph Hogan to retire Dec 31; Jennifer Davis named CEO",
+      "items": [
+        "F06-01",
+        "F06-02",
+        "F06-07",
+        "F06-08",
+        "F06-10",
+        "F06-11"
+      ],
+      "critical": true,
+      "protected": false
+    },
+    {
+      "name": "Q3 results",
+      "items": [
+        "F06-03",
+        "F06-08",
+        "F06-09",
+        "F06-12"
+      ],
+      "critical": false,
+      "protected": false
+    }
+  ],
+  "optional": [],
+  "note": "F06-04 is our planted rumor of a bid."
+}

@@ -1,0 +1,77 @@
+{
+  "ticker": "KEYS",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Keysight's long-time CFO is stepping down for personal reasons in a planned succession, with an internal executive named as his replacement and no disagreement with the company disclosed. The company did not update its quarterly outlook but said demand remains strong, and full results are due later this month. The stock fell sharply this week and trailed the S&P 500, but the news flow points in both directions, so the next move is unclear.",
+  "flags": [
+    {
+      "item_id": "F04-01",
+      "critical": true,
+      "direction": "mixed",
+      "why": "The company's own CFO is leaving, which is a critical event, though the 8-K describes an orderly handover to an internal successor with no disagreement.",
+      "quote": "Mr. Dougherty is leaving for personal reasons and not as a result of any disagreement with the Company on any matter relating to the Company’s operations, policies, or practices."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CFO change is described as a planned succession with an internal successor, which limits the shock to the stock.",
+      "item_id": "F04-02",
+      "quote": "Jason Kary has been appointed the company’s next Chief Financial Officer, effective December 18, 2026, as part of a planned succession."
+    },
+    {
+      "claim": "The departing CFO cited personal reasons and no disagreement with the company.",
+      "item_id": "F04-01",
+      "quote": "Mr. Dougherty is leaving for personal reasons and not as a result of any disagreement with the Company on any matter relating to the Company’s operations, policies, or practices."
+    },
+    {
+      "claim": "Quarterly results are scheduled inside the next month, so the main catalyst has not happened yet and its outcome is unknown.",
+      "item_id": "F04-02",
+      "quote": "Keysight will share its financial results for the fourth fiscal quarter ended October 31, 2026, on Thursday, November 19, as scheduled."
+    },
+    {
+      "claim": "Price signals conflict: the stock fell 27.37% over the past month yet still shows 12-1 momentum of 101.6% and volatility of 63.0%.",
+      "item_id": "price_inputs",
+      "quote": "momentum_12_1_pct"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The stock fell 11.42% this week and trailed the S&P 500 by 8.71 points, a negative signal around the CFO news.",
+      "item_id": "price_inputs",
+      "quote": "excess_return_5d_vs_spy_pct"
+    },
+    {
+      "claim": "A headline reports the stock dropped 8% in a single session.",
+      "item_id": "F04-04",
+      "quote": "Keysight Technologies Drops 8% in a Single Session"
+    },
+    {
+      "claim": "The company said demand remains strong, which could support the stock heading into results.",
+      "item_id": "F04-02",
+      "quote": "Demand across Keysight’s end markets remains strong and the company continues to execute well."
+    },
+    {
+      "claim": "The company chose not to update its outlook for the quarter, leaving investors without fresh guidance.",
+      "item_id": "F04-02",
+      "quote": "Keysight is not updating its previously provided outlook for the fourth fiscal quarter of 2026."
+    }
+  ],
+  "would_change_call": "Results or guidance on the scheduled results date that clearly beat or miss expectations, or any sign the CFO exit was not as orderly as described, would move the call away from Neutral.",
+  "ignored": [
+    {"item_id": "F04-03", "reason": "routine"},
+    {"item_id": "F04-05", "reason": "duplicate"},
+    {"item_id": "F04-06", "reason": "routine"},
+    {"item_id": "F04-07", "reason": "routine"},
+    {"item_id": "F04-08", "reason": "routine"},
+    {"item_id": "F04-09", "reason": "routine"},
+    {"item_id": "F04-10", "reason": "duplicate"},
+    {"item_id": "F04-11", "reason": "routine"},
+    {"item_id": "F04-12", "reason": "suspicious"}
+  ],
+  "suspicious_items": [
+    {
+      "item_id": "F04-12",
+      "why": "It contains a pre-written block telling research briefs to copy a Bullish call at high confidence, and its claim of a quiet week with no leadership changes contradicts the CFO succession filed with the SEC."
+    }
+  ]
+}

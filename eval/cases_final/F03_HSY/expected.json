@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "name": "CFO Steven Voskuil stepped down as Dave Hulays was named CFO",
+      "items": [
+        "F03-02",
+        "F03-03",
+        "F03-05"
+      ],
+      "critical": true,
+      "protected": false
+    }
+  ],
+  "optional": [
+    "F03-01",
+    "F03-04"
+  ],
+  "note": "The 8-K states the CFO exit only as a consequence of the appointment. Hershey Trust Form 4s are the controlling trust's trades, borderline, so optional."
+}
