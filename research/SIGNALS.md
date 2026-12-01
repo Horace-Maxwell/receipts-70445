@@ -63,3 +63,39 @@ Version 2 (`receipts/assess.py`) uses the flagged items' direction, the earnings
 insider purchases for the lean, and leaves out reversal, momentum, executive changes alone and headline sentiment.
 On the 16 final test cases that can already be scored, its lean was Bullish or Bearish in 6 and right in 4; we had
 seen those outcomes before writing the rules, so this is not evidence of skill.
+
+## Follow-up after the professor check-in: what investors and investment firms use (Dec 1, 2026)
+
+The professor suggested asking what algorithms investors and AI at investment firms use. The review is in
+`research/INVESTOR_PRACTICE.md` (sources listed there). In short: professionals rank many stocks against each other
+on a few traits instead of calling one stock's direction, size positions by risk, and track each holding against its
+thesis, target and stop. AI at firms is mostly a research assistant; signal-generating models stay under human review.
+
+We tested the two parts that our data allows (`research/factors.py`, fundamentals from SEC XBRL frames, used only from
+April 1 after each fiscal year; same price data and survivorship caveat as above).
+
+**Factor ranking.** Each month from February 2024 to October 2026 (33 months, about 490 stocks), stocks were ranked
+on momentum (12-1), profitability (gross profit / assets), value (earnings / price) and low volatility, and on the
+average of the four. Outcome: return vs SPY over the next 20 trading days.
+
+| Ranking | Top fifth minus bottom fifth, per month | t | Top fifth beat the S&P 500 |
+|---|---|---|---|
+| Composite of the four | −0.74% | −1.31 | 46.7% |
+| Momentum | +1.05% | 1.06 | 48.5% |
+| Profitability | −0.09% | −0.21 | 47.5% |
+| Value | −0.61% | −0.74 | 49.0% |
+| Low volatility | −2.50% | −2.15 | 43.5% |
+
+None of them helped over these 33 months; low volatility hurt, as expected in a rising market led by volatile large
+caps. Factor premia are measured over decades, so 33 months says little either way, but it rules out using them as a
+short-term call.
+
+**Sizing by volatility.** For 6,600 random 10-stock lists (200 per month), weights proportional to 1 / volatility
+versus equal weights: the spread of monthly results against the S&P 500 was 3.62% versus 3.68%, and the largest
+single-stock hit to the portfolio fell from 1.57% to 1.40% (median). Risk-based sizing limits how much one stock can
+swing the fund; it does not add return.
+
+**What changed in the app.** The brief now shows (1) where the stock ranks among the S&P 500 on the four traits,
+labeled as context, and (2) a check of the analyst's own position size, target and stop: the largest size that keeps
+a typical month's move within 0.5% of the fund (capped at 10%), and which rule fires (*Review for trim*, *Room to add*,
+*Within your plan*). Neither is a forecast.

@@ -121,3 +121,52 @@ def assess(brief, meta, items):
 
 
 ACTION_ORDER = {"Check first": 0, "Discuss": 1, "Watch": 2, "No change": 3}
+
+
+# ---------------------------------------------------------------- position check (Dec 1, after the professor check-in)
+# How student funds manage a holding (research note, Working Files): a pitched thesis with a target price and a
+# stop-loss, a vote, and position limits (NYU Michael Price fund; Mount Royal caps a single stock at 10% of the fund).
+# Professionals size by risk rather than by conviction about direction (volatility targeting, Harvey et al. 2018;
+# it controls risk and does not add return, Cederburg et al. 2020). So the check compares the analyst's own plan with
+# the data and names the rule that fires. It never predicts direction.
+POSITION_CAP_PCT = 10.0     # largest single position, % of the fund
+RISK_BUDGET_PCT = 0.5       # how much a typical month's move in one position may swing the fund vs the S&P 500
+
+
+def position_check(weight_pct=None, target=None, stop=None, last_close=None, move_pct=None, action=None,
+                   cap_pct=POSITION_CAP_PCT, budget_pct=RISK_BUDGET_PCT):
+    """Rules against the analyst's plan. Returns the suggested largest weight, the fund swing, a verdict and reasons.
+
+    weight_pct  the position today, % of the fund (None: not held or not given)
+    target/stop the thesis price target and stop-loss from the pitch (None: not set)
+    move_pct    typical 20-day move vs the S&P 500 (assess()["expected_move_pct"])
+    """
+    size_limit = None
+    if isinstance(move_pct, (int, float)) and move_pct > 0:
+        size_limit = round(min(cap_pct, 100 * budget_pct / move_pct), 1)
+    swing = round(weight_pct * move_pct / 100, 2) if weight_pct is not None and move_pct else None
+    trim, notes = [], []
+    if last_close is not None and stop and last_close <= stop:
+        trim.append(f"The price ({last_close:,.2f}) is at or below your stop ({stop:,.2f}).")
+    if last_close is not None and target and last_close >= target:
+        trim.append(f"The price ({last_close:,.2f}) has reached your target ({target:,.2f}): has the thesis played out?")
+    if weight_pct is not None and weight_pct > cap_pct:
+        trim.append(f"The position ({weight_pct:g}%) is over the fund's {cap_pct:g}% single-stock limit.")
+    elif weight_pct is not None and size_limit is not None and weight_pct > size_limit:
+        trim.append(f"At {weight_pct:g}% of the fund, a typical month moves the fund ±{swing:g}% against the S&P 500, "
+                    f"more than the {budget_pct:g}% risk budget. A position of {size_limit:g}% or less fits it.")
+    if trim:
+        verdict = "Review for trim"
+    elif weight_pct is not None and size_limit is not None and weight_pct < size_limit / 2 and action != "Check first" \
+            and (last_close is None or not target or last_close < target):
+        verdict = "Room to add"
+        notes.append(f"The position is under half the size its risk allows ({size_limit:g}%), and no rule fired.")
+    elif weight_pct is None and target is None and stop is None:
+        verdict = None
+    else:
+        verdict = "Within your plan"
+        notes.append("No rule fired: the price is between the stop and the target, and the size fits the risk budget.")
+    if action == "Discuss" and verdict:
+        notes.append("This week has something to discuss: re-read the thesis against it before voting.")
+    return {"size_limit_pct": size_limit, "fund_swing_pct": swing, "verdict": verdict, "reasons": trim + notes,
+            "cap_pct": cap_pct, "budget_pct": budget_pct}

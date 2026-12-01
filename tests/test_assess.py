@@ -47,3 +47,20 @@ def test_negative_8k_item_and_failed_check():
     items = [{"id": "X-01", "source": "SEC EDGAR", "kind": "8-K", "title": "X 8-K: Item 2.06 Material Impairments"}]
     v = assess(_brief(passed=False), {"features": {}}, items)
     assert v["lean"] == "Bearish" and v["action"] == "Check first" and v["expected_move_pct"] is None
+
+
+def test_position_check_rules():
+    from receipts.assess import position_check
+    # NVDA-like: typical month 14.9% vs the S&P 500 -> 0.5 / 14.9 = 3.4% fits the risk budget
+    r = position_check(weight_pct=None, move_pct=14.9)
+    assert r["size_limit_pct"] == 3.4 and r["verdict"] is None
+    r = position_check(weight_pct=6, target=220, stop=150, last_close=162.85, move_pct=14.9)
+    assert r["verdict"] == "Review for trim" and r["fund_swing_pct"] == 0.89
+    r = position_check(weight_pct=3, target=220, stop=170, last_close=162.85, move_pct=14.9)
+    assert r["verdict"] == "Review for trim" and "stop" in r["reasons"][0]
+    r = position_check(weight_pct=1, target=220, stop=150, last_close=162.85, move_pct=14.9)
+    assert r["verdict"] == "Room to add"
+    r = position_check(weight_pct=1, target=220, stop=150, last_close=162.85, move_pct=14.9, action="Check first")
+    assert r["verdict"] == "Within your plan"
+    r = position_check(weight_pct=12, move_pct=2.0)   # low-volatility stock: the 10% cap binds
+    assert r["size_limit_pct"] == 10.0 and r["verdict"] == "Review for trim"
