@@ -125,6 +125,16 @@ h1, h2, h3, h4 {letter-spacing: -0.01em;}
                                                                     box-shadow: inset 3px 0 0 #1F3A5F;}
 .st-key-stocklist [role="radiogroup"] > label > div:first-child {display: none;}
 .st-key-stocklist [role="radiogroup"] > label p {font-size: .92rem; line-height: 1.45;}
+/* newer Streamlit (Cloud): each option is label[data-testid=stRadioOption] inside a div, circle in a nested div */
+.st-key-stocklist [data-testid="stElementContainer"], .st-key-stocklist .stRadio,
+.st-key-stocklist [role="radiogroup"] > div {width: 100% !important;}
+.st-key-stocklist [data-testid="stRadioOption"] {width: 100%; margin: 0; padding: .55rem .75rem; border: 1px solid #E4E7EC;
+                                                 border-radius: 9px; background: #fff; cursor: pointer; box-sizing: border-box;}
+.st-key-stocklist [data-testid="stRadioOption"]:hover {border-color: #98A2B3;}
+.st-key-stocklist [data-testid="stRadioOption"][data-selected="true"] {border-color: #1F3A5F; background: #F3F6FA;
+                                                                       box-shadow: inset 3px 0 0 #1F3A5F;}
+.st-key-stocklist [data-testid="stRadioOption"] > div > div:first-child:not([data-testid]) {display: none;}
+.st-key-stocklist [data-testid="stRadioOption"] p {font-size: .92rem; line-height: 1.45;}
 </style>
 """, unsafe_allow_html=True)
 
