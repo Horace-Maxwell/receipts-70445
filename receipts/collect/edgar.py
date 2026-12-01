@@ -62,18 +62,45 @@ def _filing_base(cik, acc):
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}"
 
 
-def _exhibit_99(cik, acc):
+def _exhibit_list(cik, acc):
+    """(type, file name) for every EX-99 exhibit, read from the filing's index page.
+
+    The index page states each document's type (EX-99.1, EX-99.2, ...). File names are chosen by the filer and
+    vary: NVIDIA's Q3 FY27 earnings release is q3fy27pr.htm, which an "ex" + "99" name rule missed (found by
+    North Star Capital's review, Nov 2026). The name rule is kept only as a fallback if the index page fails.
+    """
+    try:
+        page = get(_filing_base(cik, acc) + f"/{acc}-index.htm", sec=True)
+        out = []
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
+            cells = [re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip()
+                     for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            if len(cells) >= 4 and cells[3].upper().startswith("EX-99"):
+                name = cells[2].split()[0] if cells[2] else ""
+                if name.lower().endswith((".htm", ".html", ".txt")):
+                    out.append((cells[3].upper(), name))
+        return out
+    except Exception:
+        pass
     try:
         idx = get(_filing_base(cik, acc) + "/index.json", sec=True, as_json=True)
     except Exception:
-        return None, None
-    for f in idx["directory"]["item"]:
-        n = f["name"].lower()
-        if "99" in n and ("ex" in n) and not n.startswith("r"):
-            if n.endswith((".htm", ".html", ".txt")):
-                url = _filing_base(cik, acc) + "/" + f["name"]
-                return url, _clean(get(url, sec=True))
-    return None, None
+        return []
+    return [("EX-99", f["name"]) for f in idx["directory"]["item"]
+            if "99" in f["name"].lower() and "ex" in f["name"].lower() and not f["name"].lower().startswith("r")
+            and f["name"].lower().endswith((".htm", ".html", ".txt"))][:1]
+
+
+def _exhibits_99(cik, acc, keep=2):
+    """Up to `keep` EX-99 exhibits (press release first) as (type, url, text)."""
+    out = []
+    for typ, name in sorted(_exhibit_list(cik, acc))[:keep]:
+        url = _filing_base(cik, acc) + "/" + name
+        try:
+            out.append((typ, url, _clean(get(url, sec=True))))
+        except Exception:
+            continue
+    return out
 
 
 def _form4_summary(cik, acc, doc):
@@ -123,10 +150,12 @@ def filings(ticker, start, end):
             names = [f"Item {c} {ITEM_NAMES.get(c, '')}".strip() for c in codes]
             body = _cut_signature(_strip_cover(_clean(get(url, sec=True))))
             items.append({**base, "title": f"{title} 8-K: " + "; ".join(names), "text": body[:MAX_CHARS]})
-            ex_url, ex = _exhibit_99(cik, acc)
-            if ex and len(ex) > 400:
-                items.append({**base, "kind": "8-K exhibit 99.1", "url": ex_url,
-                              "title": f"{title} 8-K exhibit 99.1 (press release)", "text": ex[:MAX_CHARS]})
+            for typ, ex_url, ex in _exhibits_99(cik, acc):
+                if len(ex) > 400:
+                    num = typ.replace("EX-", "").lower() or "99"
+                    label = " (press release)" if num in ("99", "99.1") else ""
+                    items.append({**base, "kind": f"8-K exhibit {num}", "url": ex_url,
+                                  "title": f"{title} 8-K exhibit {num}{label}", "text": ex[:MAX_CHARS]})
         elif form == "4":
             s = _form4_summary(cik, acc, doc)
             if s:

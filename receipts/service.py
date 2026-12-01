@@ -193,7 +193,9 @@ def to_text(view):
     L = [f"{view['ticker']} ({view['company']}) · brief of {view['brief_date']} "
          f"(covers {view['window_start']} to {view['window_end']})",
          f"Call vs. S&P 500, next 20 trading days: {view['call']} at {view['confidence']}% confidence. "
-         f"Source check: {'passed' if view['check']['passed'] else 'FAILED'}.",
+         + ("Source check: every quote and number was found in its source (this does not show that every document was "
+          "collected or that numbers are used correctly)." if view['check']['passed'] else
+          "Source check FAILED: a quote or number was not found in its source."),
          "", view["summary"]]
     if view["flags"]:
         L += ["", "Material items:"]

@@ -135,3 +135,33 @@ def test_week_window():
     assert packet.week_window("2026-11-16") == ("2026-11-09", "2026-11-13")
     m = date(2026, 11, 23)
     assert packet.week_window(m.isoformat())[1] == (m - timedelta(days=3)).isoformat()
+
+
+INDEX_PAGE = """<table class="tableFile"><tr><th>Seq</th><th>Description</th><th>Document</th><th>Type</th><th>Size</th></tr>
+<tr><td>1</td><td>8-K</td><td><a href="x">nvda-20261117.htm</a> &nbsp;&nbsp;iXBRL</td><td>8-K</td><td>26811</td></tr>
+<tr><td>2</td><td>EX-99.1</td><td><a href="x">q3fy27pr.htm</a></td><td>EX-99.1</td><td>348063</td></tr>
+<tr><td>3</td><td>EX-99.2</td><td><a href="x">q3fy27cfocommentary.htm</a></td><td>EX-99.2</td><td>251464</td></tr>
+<tr><td>4</td><td>EX-99.3</td><td><a href="x">supplementalfinancialinfor.htm</a></td><td>EX-99.3</td><td>240566</td></tr>
+<tr><td>8</td><td>NVDA LOGO</td><td><a href="x">nvdalogoa19.jpg</a></td><td>GRAPHIC</td><td>13441</td></tr></table>"""
+
+
+def test_exhibits_found_by_type_not_file_name(monkeypatch):
+    """NVIDIA's earnings release (q3fy27pr.htm) has no 'ex' in its name; the old name rule skipped it."""
+    def fake_get(url, **k):
+        if url.endswith("-index.htm"):
+            return INDEX_PAGE
+        return "<p>" + url.rsplit("/", 1)[-1] + " " + "text " * 200 + "</p>"
+    monkeypatch.setattr(edgar, "get", fake_get)
+    assert edgar._exhibit_list(1045810, "0001045810-26-000088") == [
+        ("EX-99.1", "q3fy27pr.htm"), ("EX-99.2", "q3fy27cfocommentary.htm"), ("EX-99.3", "supplementalfinancialinfor.htm")]
+    got = edgar._exhibits_99(1045810, "0001045810-26-000088")
+    assert [(t, u.rsplit("/", 1)[-1]) for t, u, _ in got] == [("EX-99.1", "q3fy27pr.htm"), ("EX-99.2", "q3fy27cfocommentary.htm")]
+
+
+def test_exhibit_name_rule_is_only_a_fallback(monkeypatch):
+    def fake_get(url, **k):
+        if url.endswith("-index.htm"):
+            raise RuntimeError("index page down")
+        return {"directory": {"item": [{"name": "R1.htm"}, {"name": "ex99-1.htm"}, {"name": "logo.jpg"}]}}
+    monkeypatch.setattr(edgar, "get", fake_get)
+    assert edgar._exhibit_list(1, "0001-26-000001") == [("EX-99", "ex99-1.htm")]

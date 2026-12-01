@@ -142,7 +142,7 @@
       (d.company || "") + " · brief of " + d.brief_date + " · covers " + d.window_start + " to " + d.window_end));
     var right = el("div", "row");
     var chk = d.check || {};
-    add(right, el("span", "badge " + (chk.passed ? "ok" : "bad"), chk.passed ? "✓ Source check passed" : "✗ Source check failed"));
+    add(right, el("span", "badge " + (chk.passed ? "ok" : "bad"), chk.passed ? "✓ Quotes and numbers found in sources" : "✗ Quote or number not found"));
     add(head, left, right);
     app.appendChild(head);
 

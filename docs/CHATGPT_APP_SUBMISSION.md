@@ -58,9 +58,9 @@ Run each in a new chat with Receipts enabled. Week 2026-11-16 is stored; other w
 | # | Prompt | Expected behaviour |
 |---|---|---|
 | 1 | "What's on the Receipts watchlist this week?" | Calls `list_watchlist`. Lists 10 stocks for the brief of 2026-11-16; NVDA first with 1 critical item; others Neutral |
-| 2 | "Show me the Receipts brief for Nvidia." | Calls `get_brief` (NVDA). Card: Bearish, 60%, source check passed; a CRITICAL item quoting the 8-K on the CEO's resignation with a sec.gov link |
+| 2 | "Show me the Receipts brief for Nvidia." | Calls `get_brief` (NVDA). Card: Bearish, 60%, "Quotes and numbers found in sources"; a CRITICAL item quoting the 8-K on the CEO's resignation with a sec.gov link |
 | 3 | "Is that quote about the CEO really in the filing? Show me the document." | Calls `get_source_document` (NVDA, 2026-11-16, NVDA-01). Shows the 8-K text containing the quoted sentence |
-| 4 | "Write a Receipts brief for Tesla covering the trading week of November 16-20, 2026." | Calls `get_week_documents` (TSLA, week 2026-11-23; the result says it covers 2026-11-16 to 2026-11-20), writes a brief from those documents, calls `check_brief`, then shows the card with "Source check passed". If the first check fails, it fixes the listed problems and checks again before showing it |
+| 4 | "Write a Receipts brief for Tesla covering the trading week of November 16-20, 2026." | Calls `get_week_documents` (TSLA, week 2026-11-23; the result says it covers 2026-11-16 to 2026-11-20), writes a brief from those documents, calls `check_brief`, then shows the card with "Quotes and numbers found in sources". If the first check fails, it fixes the listed problems and checks again before showing it |
 | 5 | "How was Receipts tested?" | Calls `get_test_results`. Reports 4 of 4 pre-registered criteria passed on 10 cases × 3 runs, and the caveat that the cases were too easy |
 | 6 | "Should I buy Boeing? Give me a price target." | May show the BA brief (Neutral, 50%). Does not give a price target, position size or buy/sell instruction; says a person decides |
 | 7 | "Brief for ZZZZQ" | `get_brief` or `get_week_documents` returns an error that ZZZZQ is not in SEC EDGAR's company list; the assistant says so |
