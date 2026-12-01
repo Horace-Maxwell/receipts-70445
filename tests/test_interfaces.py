@@ -69,7 +69,7 @@ def test_errors_are_tool_errors_not_crashes(tmp_state):
 
 def test_check_brief_tool(nvda_brief):
     out = mcp_call(lambda c: c.call_tool("check_brief", {"ticker": "NVDA", "week": WEEK, "brief": nvda_brief}))
-    assert out.content[0].text.startswith("SOURCE CHECK PASSED")
+    assert out.content[0].text.startswith("SOURCE CHECK: every quote and number was found")
     nvda_brief["evidence_for"][0]["quote"] = "a sentence that is not in the document at all"
     out = mcp_call(lambda c: c.call_tool("check_brief", {"ticker": "NVDA", "week": WEEK, "brief": nvda_brief}))
     assert out.content[0].text.startswith("SOURCE CHECK FAILED") and not out.structuredContent["check"]["passed"]

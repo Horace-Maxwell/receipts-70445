@@ -1,0 +1,14 @@
+{
+  "ticker": "NVDA",
+  "window_start": "2026-11-16",
+  "window_end": "2026-11-20",
+  "features": {
+    "as_of": "2026-11-20",
+    "last_close": 125.53,
+    "return_5d_pct": -22.92,
+    "excess_return_5d_vs_spy_pct": -14.36,
+    "return_21d_pct": -40.85,
+    "momentum_12_1_pct": 14.05,
+    "volatility_20d_annualized_pct": 65.8
+  }
+}

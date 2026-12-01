@@ -1,0 +1,133 @@
+{
+  "ticker": "NVDA",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "NVIDIA reported a very strong quarter ($115.8 billion revenue, up 103% from a year ago) and guided higher, but the week was dominated by the departure of its CEO, now described as former CEO, and a California Attorney General subpoena over China-related conduct and whether investors were misled. The stock fell 22.92% over the 5 days and trailed the S&P 500 by 14.36 points, so strong fundamentals and a large governance and legal overhang pull in opposite directions. With 20-day volatility of 65.8%, the outcome relative to the S&P 500 over the next 20 trading days is highly uncertain.",
+  "flags": [
+    {
+      "item_id": "NVDA-02",
+      "critical": true,
+      "direction": "negative",
+      "why": "The earnings 8-K identifies the CFO as Interim CEO, confirming the company's own CEO has left, which is a critical leadership change.",
+      "quote": "Colette M. Kress, Interim Chief Executive Officer, Executive Vice President and Chief Financial Officer of the Company"
+    },
+    {
+      "item_id": "NVDA-03",
+      "critical": false,
+      "direction": "positive",
+      "why": "Quarterly results and next-quarter guidance showed strong growth, though guided gross margins are lower than the quarter just reported.",
+      "quote": "reported revenue for the third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago"
+    },
+    {
+      "item_id": "NVDA-13",
+      "critical": false,
+      "direction": "negative",
+      "why": "The California Attorney General issued an investigative subpoena to NVIDIA tied to the former CEO and AI chips, a major regulatory action.",
+      "quote": "California subpoenas Nvidia as questions about CEO affair, AI chips mount"
+    },
+    {
+      "item_id": "NVDA-15",
+      "critical": false,
+      "direction": "mixed",
+      "why": "A new Commerce Department export rule adds license requirements for advanced semiconductors to several countries while formally rescinding the AI Diffusion Rule.",
+      "quote": "a license will be required to export, reexport, or transfer (in-country) advanced semiconductors to Indonesia, Malaysia, Singapore, Thailand, or Brazil"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Underlying business results were very strong, which offsets some of the governance and legal pressure.",
+      "item_id": "NVDA-03",
+      "quote": "reported revenue for the third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago"
+    },
+    {
+      "claim": "Large shareholder returns continued, with $28.1 billion returned in the quarter.",
+      "item_id": "NVDA-03",
+      "quote": "NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends"
+    },
+    {
+      "claim": "Against those positives, the state investigation questions China exposure and investor disclosure, a counterweight with no clear resolution timeline.",
+      "item_id": "NVDA-06",
+      "quote": "California investigators are examining whether Nvidia technology reached China and whether the company misled investors."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Guidance of $130.0 billion for next quarter points to continued growth, a bullish tilt if the legal overhang fades.",
+      "item_id": "NVDA-03",
+      "quote": "Revenue is expected to be $130.0 billion, plus or minus 3%."
+    },
+    {
+      "claim": "The Attorney General publicly raised the possibility that the company misled investors, a bearish tilt if the probe deepens.",
+      "item_id": "NVDA-08",
+      "quote": "The conduct of Nvidia and its former CEO raises bright red flags, including about the ways in which the company may have misled investors"
+    },
+    {
+      "claim": "Gross margins are guided down to 71.0% to 72.0%, below the quarter just reported.",
+      "item_id": "NVDA-03",
+      "quote": "GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%."
+    },
+    {
+      "claim": "Supply commitments rose to $390 billion, raising the company's fixed obligations.",
+      "item_id": "NVDA-04",
+      "quote": "Our supply commitments increased from $279 billion last quarter to $390 billion, primarily related to the multi-year procurement of memory supply."
+    }
+  ],
+  "would_change_call": "Evidence that the California probe or related inquiries are widening, or a restatement or non-reliance notice, would shift the call to Bearish, while a permanent CEO appointment and no new legal findings would make a Bullish call more likely.",
+  "ignored": [
+    {
+      "item_id": "NVDA-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-04",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-06",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-09",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-12",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-14",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

@@ -187,9 +187,10 @@ def show_brief(brief, items, meta=None):
         note = "first try" if attempts <= 1 else "after 1 retry"
         st.markdown(f'<div class="rc-kicker">Source check</div>'
                     f'<div class="rc-card-row" style="margin:.1rem 0 .45rem 0"><span class="rc-badge {"rc-ok" if ok else "rc-bad"}" '
-                    f'style="font-size:.95rem;margin:0">{"✓ Passed" if ok else "✗ Failed"}</span>'
+                    f'style="font-size:.95rem;margin:0">{"✓ Quotes and numbers found" if ok else "✗ Quote or number not found"}</span>'
                     f'<span class="rc-muted">{note}</span></div>'
-                    f'<div class="rc-muted">Quotes verbatim in the cited document; numbers found in a source</div>',
+                    f'<div class="rc-muted">Each quote is word for word in its document and each number is in its quote. '
+                    f'This does not show that every document was collected or that numbers are used correctly.</div>',
                     unsafe_allow_html=True)
     with c4:
         if feats:

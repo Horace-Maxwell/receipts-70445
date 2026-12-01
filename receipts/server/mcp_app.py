@@ -161,7 +161,9 @@ def build_server(host="127.0.0.1", allowed_hosts=None, allowed_origins=None):
         the brief with each quote linked to its source. If it fails, fix the problems and call it once more."""
         def run():
             v = service.check_brief(ticker, week, brief)
-            head = ("SOURCE CHECK PASSED." if v["check"]["passed"] else
+            head = ("SOURCE CHECK: every quote and number was found in its source. Describe it that way to the user; it does "
+                    "not show that every document was collected or that the numbers are used correctly."
+                    if v["check"]["passed"] else
                     f"SOURCE CHECK FAILED with {len(v['check']['problems'])} problem(s); fix them and call "
                     "check_brief again before showing this brief as checked.")
             return _ok(v, head + "\n\n" + service.to_text(v))

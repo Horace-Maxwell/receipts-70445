@@ -56,3 +56,18 @@ Every change to the prompt, the source check or the scoring is logged here with 
 - companies.clean_name: strips " / MA"-style state tags and a trailing "&".
 - Result (results/final/REPORT.md): rule 2 fails (70 of 72 final briefs pass the source check), rules 1, 3 and 4
   pass. 70 of 72 calls were Neutral. Not fixed yet, on purpose: a fix tested on these same cases would not count.
+
+## 2026-11-30 (after North Star Capital's review)
+- edgar.py: 8-K exhibits are found by the document type on the filing's index page (EX-99.1, EX-99.2), not by
+  file name. The old rule kept a file only if its name had both "ex" and "99". NVIDIA names its releases
+  `q3fy27pr.htm` and `nvidiaannouncesceotransiti.htm`, so its Nov 17 earnings release and its Nov 11 CEO transition
+  release were both skipped; across the ten Nov 16 watchlist packets the old rule found 0 of 1 exhibits. Up to two
+  EX-99 exhibits per 8-K are kept (press release first). The name rule is now only a fallback if the index page fails.
+  Stored packets and the locked test cases are unchanged.
+- The source check label now says what it checks: "Quotes and numbers found in sources" (page and brief card),
+  with a note that it does not show every document was collected or that numbers are used correctly. The MCP tool
+  tells the model to describe it that way. verify.py itself is unchanged.
+- Rerun of NVIDIA's week of Nov 16-20 (`briefs/reruns/2026-11-23/NVDA.json`, one fresh model session that read only its own
+  request and wrote only its answer): 15 items instead of the 4 in the reviewer's live run; the brief cites the
+  earnings release and CFO commentary; the check found every quote and number on the first try; call Neutral at 50
+  (the reviewer's run without the release said Bearish at 60). No "insufficient evidence" outcome yet.
