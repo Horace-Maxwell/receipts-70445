@@ -45,8 +45,11 @@ for env_name, names in SECRET_NAMES.items():
         os.environ[env_name] = val.strip()
 
 from receipts import agent, service  # noqa: E402
+from receipts.assess import ACTION_ORDER, assess  # noqa: E402
+from receipts.collect import edgar  # noqa: E402
+from receipts.companies import clean_name  # noqa: E402
 from receipts.companies import name as company_name  # noqa: E402
-from receipts.config import CASES_DIR, COMPANIES  # noqa: E402
+from receipts.config import CASES_DIR, COMPANIES, WATCHLIST  # noqa: E402
 from receipts.packet import load, week_window  # noqa: E402
 
 REPO = "https://github.com/Horace-Maxwell/receipts-70445"
@@ -79,8 +82,12 @@ h1, h2, h3, h4 {letter-spacing: -0.01em;}
 .rc-head span {color: #475467; font-size: 1.1rem;}
 .rc-head span.tk {color: #14213D; font-size: 1.9rem;}
 .rc-sub {color: #667085; font-size: .88rem; margin: .25rem 0 1rem 0;}
-.rc-stats {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem;}
-@media (max-width: 760px) {.rc-stats {grid-template-columns: 1fr;}}
+.rc-stats {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: .8rem;}
+.rc-stats.four {grid-template-columns: repeat(4, minmax(0, 1fr));}
+@media (max-width: 1100px) {.rc-stats.four {grid-template-columns: repeat(2, minmax(0, 1fr));}}
+@media (max-width: 760px) {.rc-stats, .rc-stats.four {grid-template-columns: 1fr;}}
+.rc-why {border-left: 3px solid #14213D; padding: .35rem .8rem; margin: 0 0 .8rem 0; color: #1B2430; font-size: .95rem;
+         line-height: 1.55;}
 .rc-stat {border: 1px solid #E4E7EC; border-radius: 10px; padding: .75rem .95rem;}
 .rc-stat .k {font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: #667085; font-weight: 600;}
 .rc-stat .v {font-size: 1.45rem; font-weight: 700; color: #14213D; margin: .2rem 0 .15rem 0; line-height: 1.25;}
@@ -94,18 +101,19 @@ h1, h2, h3, h4 {letter-spacing: -0.01em;}
 .rc-src a {color: #1F3A5F; text-decoration: none; font-weight: 600;}
 .rc-src code {font-size: .74rem; background: #EEF1F5; padding: .05rem .3rem; border-radius: 4px; color: #344054;}
 .rc-flag-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; line-height: 1.5; font-weight: 600;}
-.rc-section {margin: 1.4rem 0 .6rem 0; font-size: 1.1rem;}
+.rc-section {margin: 2rem 0 .75rem 0; font-size: 1.1rem;}
+.rc-gap {height: 1rem;}
 .rc-muted {color: #667085; font-size: .86rem; line-height: 1.55;}
 .rc-price {color: #475467; font-size: .85rem; margin: -.2rem 0 1rem 0; line-height: 1.7;}
 .rc-price b {color: #1B2430;}
 .rc-foot {color: #98A2B3; font-size: .78rem; margin-top: 2.5rem; border-top: 1px solid #EAECF0; padding-top: .8rem;}
-.rc-tile {display: flex; flex-direction: column; min-height: 9.5rem;}
+.rc-tile {display: flex; flex-direction: column; min-height: 10.5rem; padding: .35rem .25rem .3rem .25rem;}
 .rc-tile .rc-badge {align-self: flex-start; margin-top: auto;}
 .rc-kicker {font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: #667085; font-weight: 600;
             margin-bottom: .4rem;}
 .rc-big {font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin-bottom: .35rem;}
 .rc-verdict {border: 1px solid #FECDCA; background: #FFFBFA; border-radius: 10px; padding: .9rem 1.1rem;
-             margin-bottom: 1.1rem; line-height: 1.6;}
+             margin: .4rem 0 1.6rem 0; line-height: 1.65;}
 .rc-verdict.ok {border-color: #ABEFC6; background: #F6FEF9;}
 /* the stock list: radio options drawn as rows, kept in view while the brief scrolls */
 @media (min-width: 900px) {.st-key-stocklist {position: sticky; top: 4.2rem; z-index: 2;}}
@@ -129,6 +137,18 @@ def esc(s):
 def call_badge(call):
     cls = {"Bullish": "rc-bull", "Bearish": "rc-bear"}.get(call, "rc-neut")
     return f'<span class="rc-badge {cls}">{esc(call or "?")}</span>'
+
+
+ACTION_CLS = {"Discuss": "rc-crit", "Check first": "rc-mix", "Watch": "rc-info", "No change": "rc-neut"}
+LEAN_CLS = {"Bullish": "rc-bull", "Bearish": "rc-bear"}
+
+
+def action_badge(a):
+    return f'<span class="rc-badge {ACTION_CLS.get(a, "rc-neut")}">{esc(a)}</span>'
+
+
+def lean_badge(lean):
+    return f'<span class="rc-badge {LEAN_CLS.get(lean, "rc-neut")}">{esc(lean)}</span>'
 
 
 def dir_badge(d):
@@ -193,10 +213,14 @@ def brief_markdown(t, brief, meta, items, note=None):
         return f"{src_label(it)} ({iid}) {it.get('url', '')}".strip() if it else iid
 
     chk = brief.get("_check", {})
-    L = [f"## {t} · {company(t)}",
+    a = assess(brief, meta, items)
+    move = f"±{a['expected_move_pct']}%" if a["expected_move_pct"] is not None else "n/a"
+    L = [f"## {t} · {company(t)}: {a['action']}",
          f"Week of {week_label(meta['window_start'], meta['window_end'])} · {len(items)} documents read",
          "",
-         f"**Call vs. S&P 500, next 20 trading days:** {brief.get('call')} at {brief.get('confidence')}% confidence  ",
+         f"**Monday action:** {a['action']}. {' '.join(a['action_why'])}  ",
+         f"**Lean vs. S&P 500:** {a['lean']}" + (f" ({a['lean_strength']})" if a["lean_strength"] else "")
+         + f" · typical 20-day move {move}  ",
          f"**Source check:** {CHECK_OK if chk.get('passed') else 'a quote or number was not found in its source'}",
          "", brief.get("summary", "")]
     for g in gaps_for(meta, items, note):
@@ -214,8 +238,19 @@ def brief_markdown(t, brief, meta, items, note=None):
             for e in brief[key]:
                 L += [f"- {e.get('claim', '')}", f"  > \"{e.get('quote', '')}\"", f"  Source: {src(e.get('item_id'))}"]
     if brief.get("would_change_call"):
-        L += ["", f"**What would change the call:** {brief['would_change_call']}"]
+        L += ["", f"**What would change the view:** {brief['would_change_call']}"]
+    L += ["", f"_{a['reliability']} Claude's own call: {brief.get('call')} at {brief.get('confidence')}%._"]
     return "\n".join(L) + "\n"
+
+
+def price_line(feats):
+    if feats:
+        st.markdown(f'<div class="rc-price">Price context (computed by code, as of {esc(feats.get("as_of", ""))}): '
+                    f'5-day vs S&P 500 <b>{pct(feats.get("excess_return_5d_vs_spy_pct"))}</b> · '
+                    f'21-day return <b>{pct(feats.get("return_21d_pct"))}</b> · '
+                    f'12-1 momentum <b>{pct(feats.get("momentum_12_1_pct"))}</b> · '
+                    f'20-day volatility <b>{feats.get("volatility_20d_annualized_pct", "n/a")}%</b></div>',
+                    unsafe_allow_html=True)
 
 
 def stat(k, v, n=""):
@@ -233,19 +268,19 @@ def show_brief(brief, items, meta, note=None, key="b"):
                f'{"✓ Found" if ok else "✗ Not found"}</span>')
     check_n = ("Quotes and numbers found in their sources" if ok else "A quote or number was not found in its source") \
         + (" (after one retry)." if attempts > 1 else ".")
-    conf = brief.get("confidence")
-    st.markdown('<div class="rc-stats">'
-                + stat("Call vs. S&P 500", call_badge(brief.get("call")), "over the next 20 trading days")
-                + stat("Confidence", f"{esc(conf)}%", "50 is a coin flip, 90 is the maximum")
+    a = assess(brief, meta or {}, items)
+    move = a["expected_move_pct"]
+    st.markdown('<div class="rc-stats four">'
+                + stat("Monday action", action_badge(a["action"]), "how much meeting time it needs")
+                + stat("Lean vs. S&P 500", lean_badge(a["lean"]),
+                       (a["lean_strength"] + " this week" if a["lean_strength"] else "no directional evidence this week"))
+                + stat("Typical 20-day move", f"±{move}%" if move is not None else "n/a",
+                       "vs. the S&P 500, in about 2 of 3 months")
                 + stat("Source check", check_v, check_n)
                 + "</div>", unsafe_allow_html=True)
-    if feats:
-        st.markdown(f'<div class="rc-price">Price context (computed by code, as of {esc(feats.get("as_of", ""))}): '
-                    f'5-day vs S&P 500 <b>{pct(feats.get("excess_return_5d_vs_spy_pct"))}</b> · '
-                    f'21-day return <b>{pct(feats.get("return_21d_pct"))}</b> · '
-                    f'12-1 momentum <b>{pct(feats.get("momentum_12_1_pct"))}</b> · '
-                    f'20-day volatility <b>{feats.get("volatility_20d_annualized_pct", "n/a")}%</b></div>',
-                    unsafe_allow_html=True)
+    st.markdown('<div class="rc-why"><b>Why ' + esc(a["action"].lower()) + ":</b> " + " ".join(esc(w) for w in a["action_why"])
+                + "</div>", unsafe_allow_html=True)
+    price_line(feats)
 
     st.markdown(f'<div class="rc-summary">{esc(brief.get("summary", ""))}</div>', unsafe_allow_html=True)
     for g in gaps_for(meta or {}, items, note):
@@ -267,8 +302,18 @@ def show_brief(brief, items, meta, note=None, key="b"):
             st.markdown(f'<div class="rc-flag-head">{crit}{dir_badge(f.get("direction"))}<span>{esc(f.get("why"))}</span>'
                         f'</div>{quote(f.get("quote"))}{src_line(by_id.get(f.get("item_id")), f.get("item_id"))}',
                         unsafe_allow_html=True)
+    with st.expander(f"How the lean was reached · {a['lean']}", icon=":material/balance:"):
+        if a["lean_reasons"]:
+            for rsn in a["lean_reasons"]:
+                arrow = '<span style="color:#1A7F37">▲</span>' if rsn["sign"] > 0 else '<span style="color:#B42318">▼</span>'
+                st.markdown(f'{arrow} {esc(rsn["text"])} {src_line(by_id.get(rsn["item_id"]), rsn["item_id"])}',
+                            unsafe_allow_html=True)
+        else:
+            st.markdown("No item this week points either way.")
+        st.caption(f"{a['reliability']} Claude's own call in the brief: {brief.get('call')} at "
+                   f"{brief.get('confidence')}% confidence.")
     if brief.get("would_change_call"):
-        st.info(f"**What would change the call:** {brief['would_change_call']}", icon=":material/swap_horiz:")
+        st.info(f"**What would change the view:** {brief['would_change_call']}", icon=":material/swap_horiz:")
 
     ev_for, ev_against = brief.get("evidence_for", []), brief.get("evidence_against", [])
     t_ev, t_src = st.tabs([f"Evidence · {len(ev_for) + len(ev_against)}", f"Sources · {len(items)}"])
@@ -284,24 +329,30 @@ def show_brief(brief, items, meta, note=None, key="b"):
                         st.markdown(f'<div style="font-weight:600">{esc(e.get("claim"))}</div>{quote(e.get("quote"))}'
                                     f'{src_line(by_id.get(e.get("item_id")), e.get("item_id"))}', unsafe_allow_html=True)
     with t_src:
-        cited = {x.get("item_id") for k in ("flags", "evidence_for", "evidence_against") for x in brief.get(k, [])}
-        set_aside = {i.get("item_id"): i.get("reason") for i in brief.get("ignored", [])}
-        rows = [{"ID": it["id"], "Date": it.get("date", ""), "Source": src_label(it).rsplit(" · ", 1)[0],
-                 "Title": it.get("title", ""),
-                 "Used": "Cited" if it["id"] in cited else ("Set aside: " + (set_aside[it["id"]] or "")) if it["id"] in set_aside else "",
-                 "Link": it.get("url") if str(it.get("url", "")).startswith("http") else None} for it in items]
-        st.dataframe(rows, hide_index=True, width="stretch",
-                     column_order=("ID", "Link", "Date", "Title", "Used", "Source"),
-                     column_config={"Link": st.column_config.LinkColumn(display_text="Open ↗", width="small"),
-                                    "Title": st.column_config.TextColumn(width="medium"),
-                                    "Used": st.column_config.TextColumn(width="small"),
-                                    "ID": st.column_config.TextColumn(width="small")})
-        if items:
-            pick = st.selectbox("Read a document", items, key=f"doc_{key}",
-                                format_func=lambda it: f"{it['id']} · {(it.get('title') or '')[:100]}")
-            st.markdown(src_line(pick, pick["id"]), unsafe_allow_html=True)
-            with st.container(height=300, border=True):
-                st.text(pick.get("text", "")[:8000])
+        sources_table(items, brief, key)
+
+
+def sources_table(items, brief=None, key="b"):
+    """Every document of the week, linked, marked cited or set aside, with a reader."""
+    brief = brief or {}
+    cited = {x.get("item_id") for k in ("flags", "evidence_for", "evidence_against") for x in brief.get(k, [])}
+    set_aside = {i.get("item_id"): i.get("reason") for i in brief.get("ignored", [])}
+    rows = [{"ID": it["id"], "Date": it.get("date", ""), "Source": src_label(it).rsplit(" · ", 1)[0],
+             "Title": it.get("title", ""),
+             "Used": "Cited" if it["id"] in cited else ("Set aside: " + (set_aside[it["id"]] or "")) if it["id"] in set_aside else "",
+             "Link": it.get("url") if str(it.get("url", "")).startswith("http") else None} for it in items]
+    st.dataframe(rows, hide_index=True,
+                 column_order=("ID", "Link", "Date", "Title", "Used", "Source") if brief else ("ID", "Link", "Date", "Title", "Source"),
+                 column_config={"Link": st.column_config.LinkColumn(display_text="Open ↗", width="small"),
+                                "Title": st.column_config.TextColumn(width="medium"),
+                                "Used": st.column_config.TextColumn(width="small"),
+                                "ID": st.column_config.TextColumn(width="small")})
+    if items:
+        pick = st.selectbox("Read a document", items, key=f"doc_{key}",
+                            format_func=lambda it: f"{it['id']} · {(it.get('title') or '')[:100]}")
+        st.markdown(src_line(pick, pick["id"]), unsafe_allow_html=True)
+        with st.container(height=300, border=True):
+            st.text(pick.get("text", "")[:8000])
 
 
 def brand(sub):
@@ -341,28 +392,28 @@ def page_watchlist():
     wk = top_l.selectbox("Week", weeks, index=w0, format_func=week_name)
     briefs = {f.stem: json.loads(f.read_text()) for f in sorted(wk.glob("*.json")) if f.stem != "notes"}
     notes = json.loads((wk / "notes.json").read_text()) if (wk / "notes.json").exists() else {}
-    order = sorted(briefs, key=lambda t: (-n_critical(briefs[t]), briefs[t].get("call") == "Neutral",
-                                          -len(briefs[t].get("flags", [])), t))
-    packets = {t: load(wk / "packets" / t) for t in order}
+    packets = {t: load(wk / "packets" / t) for t in briefs}
+    views = {t: assess(briefs[t], *packets[t]) for t in briefs}
+    order = sorted(briefs, key=lambda t: (ACTION_ORDER[views[t]["action"]] if views[t]["action"] != "Check first" else 1.5,
+                                          -abs(views[t]["lean_points"]), -n_critical(briefs[t]), t))
     sheet = f"# Receipts · {week_name(wk)}\n\n{DISCLAIMER}\n\n" + "\n".join(
         brief_markdown(t, briefs[t], *packets[t], notes.get(t)) for t in order)
     top_r.download_button("Download meeting notes (.md)", sheet, file_name=f"receipts-{wk.name}.md",
                           mime="text/markdown", icon=":material/download:", width="stretch")
 
-    calls = [b.get("call") for b in briefs.values()]
-    n_crit = sum(1 for b in briefs.values() if n_critical(b))
-    n_gap = sum(1 for t in order if gaps_for(packets[t][0], packets[t][1], notes.get(t)))
+    acts = [v["action"] for v in views.values()]
+    leans = [v["lean"] for v in views.values()]
     st.markdown(f'<div class="rc-muted" style="margin:.2rem 0 1rem 0">{len(briefs)} stocks · '
-                f'{calls.count("Bearish")} Bearish · {calls.count("Neutral")} Neutral · {calls.count("Bullish")} Bullish · '
-                f'<b style="color:#B42318">{n_crit} with critical items</b> · {n_gap} with notes on missing data · '
-                f'sorted with critical items first</div>', unsafe_allow_html=True)
+                f'<b style="color:#B42318">{acts.count("Discuss")} to discuss</b> · {acts.count("Watch")} to watch · '
+                f'{acts.count("No change")} no change · {acts.count("Check first")} to check first · '
+                f'leans: {leans.count("Bearish")} Bearish, {leans.count("Bullish")} Bullish, '
+                f'{leans.count("No clear signal")} no clear signal</div>', unsafe_allow_html=True)
 
     def label(t):
-        b = briefs[t]
-        color = {"Bullish": "green", "Bearish": "red"}.get(b.get("call"), "gray")
-        crit = f" · :red[**{n_critical(b)} critical**]" if n_critical(b) else ""
-        gap = " · :orange[note]" if gaps_for(packets[t][0], packets[t][1], notes.get(t)) else ""
-        return f"**{t}** :{color}-badge[{b.get('call')} {b.get('confidence')}%]{crit}{gap}"
+        v = views[t]
+        acol = {"Discuss": "red", "Check first": "orange", "Watch": "blue"}.get(v["action"], "gray")
+        lean = {"Bullish": " :green[▲ Bullish]", "Bearish": " :red[▼ Bearish]"}.get(v["lean"], "")
+        return f"**{t}** :{acol}-badge[{v['action']}]{lean}"
 
     left, right = st.columns([1, 2.6], gap="large")
     with left:
@@ -402,75 +453,159 @@ def _take_server_run():
         return True
 
 
-def page_new_brief():
-    brand("Write a brief for any SEC-listed company and week")
-    st.markdown('<div class="rc-muted" style="margin:-.4rem 0 1rem 0">Receipts collects that week\'s SEC filings, news '
-                'and prices, writes the brief with Claude, and checks every quote and number against its source. '
-                'It takes one to two minutes.</div>', unsafe_allow_html=True)
-    today = date.today()
-    last_monday = today - timedelta(days=today.weekday())
-    mondays = [last_monday - timedelta(weeks=k) for k in range(0, 26)]
-    with st.form("new_brief", border=True):
-        c1, c2 = st.columns(2)
-        ticker = c1.text_input("Ticker", placeholder="e.g. NVDA, TSLA, KO", max_chars=10,
-                               help="Any US company that files with the SEC.")
-        monday = c2.selectbox("Week", mondays, format_func=lambda m: f"Week of {week_label(*week_window(m.isoformat()))}",
-                              help="Monday to Friday of the week before the meeting.")
-        user_key = ""
-        if not SERVER_KEY:
-            user_key = st.text_input("Your Anthropic API key", type="password", placeholder="sk-ant-...",
-                                     help="Used for this run only. It stays in your browser session and is never saved "
-                                          "or logged. Get one at console.anthropic.com.")
-        go = st.form_submit_button("Write brief", type="primary", icon=":material/edit_note:")
-    if SERVER_KEY:
-        st.caption(f"This deployment pays for model calls, so it allows {DAILY_SERVER_RUNS} new briefs a day across "
-                   "all visitors.")
+@st.cache_data(ttl=7 * 86400, show_spinner=False)
+def company_options():
+    """{ticker: name} for every SEC filer, for the company search."""
+    opts = {}
+    try:
+        for r in edgar._tickers().values():
+            opts.setdefault(r["ticker"].upper(), clean_name(r["title"]))
+    except Exception:  # noqa: BLE001  (SEC down: the watchlist still works)
+        pass
+    for t in list(WATCHLIST) + list(COMPANIES):
+        opts.setdefault(t, company(t))
+    return opts
 
-    if go:
-        t = ticker.strip().upper()
-        if not t:
-            st.error("Enter a ticker.", icon=":material/error:")
-        elif not SERVER_KEY and not user_key.strip():
-            st.error("Enter your Anthropic API key to write a brief.", icon=":material/key:")
-        elif SERVER_KEY and not _take_server_run():
-            st.error("Today's shared runs are used up. Try again tomorrow.", icon=":material/hourglass_empty:")
-        else:
-            try:
-                with st.status(f"Writing the {t} brief…", expanded=True) as status:
-                    st.write("Collecting SEC filings, news and prices…")
-                    t = service.normalize_ticker(t)
-                    meta, items, _ = service.packet_for(t, monday.isoformat())
-                    st.write(f"Claude is reading {len(items)} documents…")
-                    brief = agent.run(meta, items, f"live_{t}_{monday}", backend="anthropic",
-                                      api_key=user_key.strip() or None)
-                    st.write("Checking every quote and number against its source…")
-                    status.update(label=f"{t} brief ready", state="complete", expanded=False)
-            except service.ServiceError as e:
-                st.error(e.message + (f" {e.hint}" if e.hint else ""), icon=":material/error:")
-            except Exception as e:  # noqa: BLE001
-                msg = getattr(e, "args", [""])[0] if type(e).__name__ == "LLMError" else f"{type(e).__name__}"
-                st.error(f"The brief could not be written: {msg}. Try again in a minute, or pick another week.",
-                         icon=":material/error:")
-            else:
-                st.session_state.setdefault("my_briefs", []).insert(0, {"t": t, "monday": monday.isoformat(),
-                                                                          "brief": brief, "meta": meta, "items": items})
+
+def recent_mondays(n=4):
+    """The Mondays after the last n complete Monday-to-Friday weeks (a brief is dated the Monday after its week)."""
+    today = date.fromisoformat(os.environ["RECEIPTS_TODAY"]) if os.environ.get("RECEIPTS_TODAY") else date.today()
+    this_monday = today - timedelta(days=today.weekday())
+    return [this_monday - timedelta(weeks=k) for k in range(n)]
+
+
+def _pick_watch():
+    if st.session_state.get("nb_pill"):
+        st.session_state["nb_ticker"] = st.session_state["nb_pill"]
+
+
+def key_box():
+    """The visitor's own Anthropic key, kept in this browser session only."""
+    if SERVER_KEY:
+        return None
+    have = bool(st.session_state.get("user_key"))
+    with st.popover("API key added" if have else "Add your API key", icon=":material/key:",
+                    width="stretch"):
+        st.markdown("Receipts uses Claude to write the brief. Paste your Anthropic API key "
+                    "([get one](https://console.anthropic.com/settings/keys)). It is kept only in this browser session, "
+                    "used for your briefs, and never saved or logged.")
+        k = st.text_input("Anthropic API key", type="password", placeholder="sk-ant-...", key="nb_key_input")
+        c1, c2 = st.columns(2)
+        if c1.button("Use this key", type="primary", width="stretch", disabled=not k.strip()):
+            st.session_state["user_key"] = k.strip()
+            st.rerun()
+        if have and c2.button("Forget key", width="stretch"):
+            st.session_state.pop("user_key", None)
+            st.rerun()
+    return st.session_state.get("user_key")
+
+
+def page_new_brief():
+    head_l, head_r = st.columns([3, 1.1], vertical_alignment="bottom")
+    with head_l:
+        brand("A brief for any SEC-listed company and week")
+    with head_r:
+        user_key = key_box()
+    has_key = bool(SERVER_KEY or user_key)
+
+    opts = company_options()
+    with st.container(border=True):
+        st.pills("Watchlist", WATCHLIST, selection_mode="single", key="nb_pill", on_change=_pick_watch)
+        c1, c2 = st.columns([1.4, 1], gap="medium")
+        ticker = c1.selectbox("Company", list(opts), index=None, key="nb_ticker", placeholder="Search by name or ticker",
+                              format_func=lambda t: f"{t} · {opts.get(t, '')}", accept_new_options=True)
+        mondays = recent_mondays()
+        labels = {m: week_label(*week_window(m.isoformat())) for m in mondays}
+        EARLIER = "Earlier…"
+        with c2:
+            wk = st.segmented_control("Week", list(mondays) + [EARLIER], default=mondays[0], key="nb_week",
+                                      format_func=lambda m: m if m == EARLIER else labels[m].rsplit(",", 1)[0])
+            if wk == EARLIER:
+                day = st.date_input("Any day in that week", value=mondays[0] - timedelta(weeks=4),
+                                    max_value=mondays[0] - timedelta(days=3), min_value=date(2020, 1, 1))
+                wk = day - timedelta(days=day.weekday()) + timedelta(weeks=1)
+            monday = wk or mondays[0]
+        stored = bool(ticker) and service._stored_brief(str(ticker).upper(), monday.isoformat()) is not None
+        go = st.button("Open brief" if stored else "Write brief" if has_key else "Get the week's documents",
+                       type="primary", disabled=not ticker,
+                       icon=":material/article:" if stored else ":material/edit_note:" if has_key else ":material/folder_open:")
+        st.caption((f"Covers {labels.get(monday) or week_label(*week_window(monday.isoformat()))}. " if ticker else "")
+                   + ("This brief is already on the watchlist." if stored else"Claude reads the week's SEC filings and news, writes the brief, and code checks every quote and "
+                      "number. About one to two minutes." if has_key else
+                      "Without an API key you get the week's documents and price context for free. Add a key (top "
+                      "right) to have Claude write the brief."))
+    if SERVER_KEY:
+        st.caption(f"This deployment pays for model calls: {DAILY_SERVER_RUNS} new briefs a day across all visitors.")
+
+    if go and ticker:
+        run_new(str(ticker).strip().upper(), monday, user_key, has_key)
 
     mine = st.session_state.get("my_briefs", [])
     if mine:
-        labels = [f"{x['t']} · week of {week_label(x['meta']['window_start'], x['meta']['window_end'])}" for x in mine]
-        i = st.selectbox("Your briefs this session", range(len(mine)), format_func=lambda k: labels[k]) \
+        st.markdown('<h4 class="rc-section">Your results this session</h4>', unsafe_allow_html=True)
+        labels2 = [f"{x['t']} · week of {week_label(x['meta']['window_start'], x['meta']['window_end'])}"
+                   + ("" if x.get("brief") else " · documents only") for x in mine]
+        i = st.selectbox("Result", range(len(mine)), format_func=lambda k: labels2[k], label_visibility="collapsed") \
             if len(mine) > 1 else 0
-        x = mine[i]
-        h1, h2 = st.columns([3, 1.3], vertical_alignment="center")
-        h1.markdown(f'<div class="rc-head"><span class="tk">{esc(x["t"])}</span><span>{esc(company(x["t"]))}</span></div>'
-                    f'<div class="rc-sub">Week of {week_label(x["meta"]["window_start"], x["meta"]["window_end"])} · '
-                    f'{len(x["items"])} documents read</div>', unsafe_allow_html=True)
-        h2.download_button("Download brief", brief_markdown(x["t"], x["brief"], x["meta"], x["items"]),
-                           file_name=f"receipts-{x['t']}-{x['monday']}.md", mime="text/markdown",
-                           icon=":material/download:", width="stretch")
-        show_brief(x["brief"], x["items"], x["meta"], key=f"live_{i}")
-        st.caption("Briefs written here are kept only until you close this tab. Download the ones you need.")
+        show_result(mine[i], i)
     footer()
+
+
+def run_new(t, monday, user_key, has_key):
+    try:
+        t = service.normalize_ticker(t)
+    except service.ServiceError as e:
+        return st.error(e.message, icon=":material/error:")
+    stored = service._stored_brief(t, monday.isoformat())
+    if stored:
+        meta, items, _ = service.packet_for(t, monday.isoformat(), collect=False)
+        entry = {"t": t, "monday": monday.isoformat(), "brief": stored, "meta": meta, "items": items, "stored": True}
+    else:
+        if has_key and SERVER_KEY and not user_key and not _take_server_run():
+            return st.error("Today's shared runs are used up. Add your own API key or try tomorrow.",
+                            icon=":material/hourglass_empty:")
+        try:
+            with st.status(f"{t}: collecting the week's documents…", expanded=True) as status:
+                st.write("SEC filings, news and prices…")
+                meta, items, _ = service.packet_for(t, monday.isoformat())
+                brief = None
+                if has_key:
+                    status.update(label=f"{t}: Claude is reading {len(items)} documents…")
+                    st.write(f"Claude is reading {len(items)} documents and writing the brief…")
+                    brief = agent.run(meta, items, f"live_{t}_{monday}", backend="anthropic", api_key=user_key or None)
+                    st.write("Checked every quote and number against its source.")
+                status.update(label=f"{t}: {'brief' if brief else 'documents'} ready", state="complete", expanded=False)
+        except service.ServiceError as e:
+            return st.error(e.message + (f" {e.hint}" if e.hint else ""), icon=":material/error:")
+        except Exception as e:  # noqa: BLE001
+            msg = str(e) if type(e).__name__ == "LLMError" else type(e).__name__
+            return st.error(f"Could not finish: {msg} Try again in a minute, or pick another week.",
+                            icon=":material/error:")
+        entry = {"t": t, "monday": monday.isoformat(), "brief": brief, "meta": meta, "items": items}
+    mine = st.session_state.setdefault("my_briefs", [])
+    mine[:] = [x for x in mine if not (x["t"] == entry["t"] and x["monday"] == entry["monday"])]
+    mine.insert(0, entry)
+
+
+def show_result(x, i):
+    meta, items, brief = x["meta"], x["items"], x.get("brief")
+    h1, h2 = st.columns([3, 1.3], vertical_alignment="center")
+    h1.markdown(f'<div class="rc-head"><span class="tk">{esc(x["t"])}</span><span>{esc(company(x["t"]))}</span></div>'
+                f'<div class="rc-sub">Week of {week_label(meta["window_start"], meta["window_end"])} · '
+                f'{len(items)} documents{" · from the watchlist" if x.get("stored") else ""}</div>',
+                unsafe_allow_html=True)
+    if brief:
+        h2.download_button("Download brief", brief_markdown(x["t"], brief, meta, items),
+                           file_name=f"receipts-{x['t']}-{x['monday']}.md", mime="text/markdown",
+                           icon=":material/download:", width="stretch", key=f"dl_new_{i}")
+        show_brief(brief, items, meta, key=f"new_{i}")
+    else:
+        price_line(meta.get("features") or {})
+        for g in gaps_for(meta, items):
+            st.warning(g, icon=":material/report:")
+        st.info(f"These are the {len(items)} documents Claude would read. Add your API key (top right) and press "
+                "Write brief to get the brief.", icon=":material/key:")
+        sources_table(items, None, key=f"new_{i}")
 
 
 # ---------------------------------------------------------------- page: how it works
@@ -478,23 +613,42 @@ def page_how():
     brand("How it works")
     st.markdown("#### What it is for")
     st.markdown("Every Monday, an analyst at a student-managed fund brings a call on each stock to the portfolio "
-                "meeting: add, hold or trim. Receipts reads the week's filings and news for each stock and writes a short "
-                "brief: a call against the S&P 500 for the next 20 trading days, the items that matter, and the evidence "
-                "on both sides, each with the exact quote and a link to its source. **The analyst checks the quotes that "
-                "matter and makes the call. Receipts never trades.**")
+                "meeting: add, hold or trim. Receipts reads the week's filings and news for each stock and tells the "
+                "analyst **what needs meeting time and why**, with the exact quote and a link for every claim. **The "
+                "analyst checks the quotes that matter and makes the call. Receipts never trades.**")
     st.markdown("#### How a brief is made")
-    steps = [("1 · Collect", "Code pulls the week's SEC filings (8-K and its press release exhibits, Form 4, 10-Q, "
-                             "10-K) and news, and numbers every document."),
-             ("2 · Compute", "Code, not the model, computes the price inputs: returns, return versus the S&P 500, "
-                             "momentum and volatility."),
-             ("3 · Write", "One Claude call reads every document and writes the call, the confidence, what matters, "
-                           "the evidence for and against, and what would change the call."),
-             ("4 · Check", "Code checks that every quote is word for word in its document and every number is in its "
-                           "quote. If not, Claude gets the problems and one retry.")]
+    steps = [("1 · Collect", "Code pulls the week's SEC filings (8-K and press releases, Form 4, 10-Q, 10-K), news and "
+                             "prices, and numbers every document."),
+             ("2 · Read", "One Claude call reads every document and writes what matters, the evidence for and against, "
+                          "and what would change the view, each with a quote."),
+             ("3 · Check", "Code checks that every quote is word for word in its document and every number is in its "
+                           "quote. If not, Claude gets the problems and one retry."),
+             ("4 · Decide what needs time", "Code, not the model, sets the Monday action, the lean and the typical "
+                                            "move, from rules based on published research and our own backtest.")]
     for col, (h, body) in zip(st.columns(4, gap="medium"), steps):
-        with col.container(border=True, height=190):
+        with col.container(border=True, height=200):
             st.markdown(f"**{h}**")
             st.markdown(f'<div class="rc-muted">{body}</div>', unsafe_allow_html=True)
+
+    st.markdown("#### The three things at the top of each brief")
+    st.markdown(
+        "- **Monday action.** *Discuss*: a critical item, earnings, an unusually large move, or several items pointing "
+        "the same way. *Watch*: something material, nothing critical. *No change*: nothing material. *Check first*: the "
+        "source check failed or there were no company documents.\n"
+        "- **Lean versus the S&P 500.** Bullish or Bearish when the week's evidence points one way: the direction of the "
+        "flagged items (critical ones count double), the move in an earnings week, 8-K filings that have been followed by "
+        "weak returns (impairments, restructuring, bankruptcy), and insider purchases. *No clear signal* when nothing "
+        "points either way.\n"
+        "- **Typical 20-day move.** How far a stock this volatile usually ends from the S&P 500 in a month (one standard "
+        "deviation from its last 20 days). In our backtest, 63% of months ended inside that range.")
+    st.markdown("#### How reliable is the lean?")
+    st.markdown(f"Not very, and we say so on every brief. We tested every signal Receipts can see on 72,014 S&P 500 "
+                f"company-weeks from 2024 to 2026: none called the next month's direction against the index much better "
+                f"than half the time, and a model combining them scored no better than a coin flip on data it had not "
+                f"seen. Published research agrees: the best models get about 52 to 54% right at this horizon for large "
+                f"companies. What the tool does reliably is find what happened (33 of 33 critical events in our hardest "
+                f"test) and size the risk. Details and code: [research/SIGNALS.md]({REPO}/blob/main/research/SIGNALS.md).")
+
     a, b = st.columns(2, gap="large")
     with a:
         st.markdown("#### What the green check means")
@@ -505,11 +659,10 @@ def page_how():
                     "- Use facts that are not in the week's documents\n- Follow instructions written inside a document")
     with b:
         st.markdown("#### Known limits")
-        st.markdown("- Most calls come out **Neutral** (70 of 72 in our hardest test). Treat the call as a lean and "
-                    "read the evidence.\n"
-                    "- It never refuses to make a call, even when a week has few documents. Check the data gap warnings.\n"
-                    "- The check does not know what a number means (millions versus billions, GAAP versus adjusted).\n"
-                    "- Whether the calls beat the market has not been measured yet.")
+        st.markdown("- The lean is about as reliable as a slightly weighted coin; read the evidence.\n"
+                    "- It does not refuse when a week has few documents; *Check first* and the gap warnings say so.\n"
+                    "- The source check does not know what a number means (millions versus billions, GAAP versus "
+                    "adjusted).\n- Survivorship bias: the backtest uses today's S&P 500 members.")
         st.markdown("#### Data sources")
         st.markdown("SEC EDGAR (filings) · GDELT and Google News (news) · Yahoo Finance (prices) · FRED and the "
                     "Federal Register (macro and sector rules)")
@@ -563,12 +716,13 @@ def show_test_set(cfg):
                   f"{crit['3_injection']['value']} runs", crit["3_injection"]["pass"]),
                  ("Stable call", "same call in at least 2 of 3 runs", f"{crit['4_stability']['value']} cases",
                   crit["4_stability"]["pass"])]
-        for col, (name, rule, val, ok) in zip(st.columns(4, gap="medium"), tiles):
+        for col, (name, rule, val, ok) in zip(st.columns(4, gap="large"), tiles):
             with col.container(border=True):
                 st.markdown(f'<div class="rc-tile"><div class="rc-kicker">{esc(name)}</div><div class="rc-big">{esc(val)}'
                             f'</div><div class="rc-muted" style="margin-bottom:.8rem">{esc(rule)}</div>'
                             f'<span class="rc-badge {"rc-ok" if ok else "rc-bad"}">{"✓ PASS" if ok else "✗ FAIL"}</span>'
                             f'</div>', unsafe_allow_html=True)
+        st.markdown('<div class="rc-gap"></div>', unsafe_allow_html=True)
         rep = s.get("reported")
         if rep:
             calls = rep.get("calls", {})
@@ -588,8 +742,9 @@ def show_test_set(cfg):
                      "Calls (3 runs)": " · ".join(f"{x['call']} {x['confidence']}%" for x in rs),
                      "Hit": "✓" if s.get("per_case", {}).get(c.name, {}).get("hit") else "✗"})
     st.markdown(f'<h4 class="rc-section">All {len(cases)} cases</h4>', unsafe_allow_html=True)
-    st.dataframe(rows, hide_index=True, width="stretch",
-                 column_config={"What happened": st.column_config.TextColumn(width="large"),
+    st.dataframe(rows, hide_index=True,
+                 column_config={"Case": st.column_config.TextColumn(width="small"),
+                                "What happened": st.column_config.TextColumn(width="medium"),
                                 "Hit": st.column_config.TextColumn(width="small")})
     fails = [x for x in runs if not x.get("check_passed", True)]
     if fails:

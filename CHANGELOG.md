@@ -85,3 +85,17 @@ Every change to the prompt, the source check or the scoring is logged here with 
   key, new briefs are capped at 20 a day across all visitors in server memory, so a page reload no longer resets the
   limit (North Star Capital's finding).
 - Prompt, source check and scoring unchanged.
+
+## 2026-12-01 (version 2: what to do on Monday)
+- Research before changing the call (`research/`): a model-free backtest on 72,014 S&P 500 company-weeks
+  (2024-2026) and a literature review. No signal Receipts can see called the next 20 trading days' direction against
+  the S&P 500 much better than half the time (out-of-sample AUC 0.497); volatility does predict the size of the move.
+  Details in research/SIGNALS.md.
+- New decision layer, plain code (`receipts/assess.py`): a Monday action (Discuss / Watch / No change / Check first),
+  a lean from the week's evidence with its reasons (Neutral only when nothing points either way), and the typical
+  20-day move. Shown at the top of every brief, in the watchlist, the downloads, the API and the MCP text.
+  On the Nov 9-13 watchlist: 1 Discuss, 4 Watch, 4 No change, 1 Check first; leans 2 Bearish, 8 no clear signal.
+  On the 24 final cases: 10 Bullish or Bearish leans (Claude's own calls: 2 of 72 non-Neutral).
+- New brief page: company search by name, watchlist shortcuts, week buttons, a stored brief opens without a key,
+  and without a key the week's documents and price context are collected for free.
+- Prompt and source check unchanged, so the final test results still describe the model step.
