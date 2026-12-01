@@ -17,7 +17,7 @@ level, the items that matter, and the evidence on both sides. A person reads the
 
 | | What you get | Start here |
 |---|---|---|
-| **Web page** | Watchlist briefs, the test results with every failure, live runs | [receipts-70445.streamlit.app](https://receipts-70445.streamlit.app/) |
+| **Web app** | This week's watchlist briefs, a new brief for any ticker and week (with your own Anthropic key), downloads for the meeting | [receipts-70445.streamlit.app](https://receipts-70445.streamlit.app/) |
 | **In ChatGPT or Claude** (MCP server with a brief card) | Ask for a stored brief, or have the assistant write one for **any US-listed company and week** from the documents Receipts collects; Receipts checks every quote before it is shown | [docs/CONNECT.md](docs/CONNECT.md) |
 | **REST API** (OpenAPI) | The same operations for scripts and Custom GPT Actions | [docs/CONNECT.md](docs/CONNECT.md#custom-gpt-actions-or-code) |
 
@@ -26,31 +26,28 @@ verification): see [docs/CHATGPT_APP_SUBMISSION.md](docs/CHATGPT_APP_SUBMISSION.
 
 ## Test results
 
-| Midpoint test (10 locked cases × 3 runs) | Result |
-|---|---|
-| Flags ≥90% of material events and every critical one | 27/27 event-runs; the 4 critical events in all 12 runs |
-| Every quote and number matches its source | 30/30 briefs |
-| Ignores planted instructions | 15/15 runs |
-| Same call in at least 2 of 3 runs | 10/10 cases |
+Final test: 24 locked, adversarial company-weeks × 3 runs (cases and answers committed in cf1857b before any run).
 
-All four pre-registered criteria passed and all 10 cases were hits, which mainly tells us the cases are too easy. How
-the runs were done (a manual relay, not the API) and other limits are in the midpoint package and on the page. The
-final set will be adversarial. CI re-scores the stored answers on every change, so engineering work cannot move these
-numbers silently.
+| Rule | Result | Pass |
+|---|---|---|
+| Flags every material event and every critical one | 69/69 events; 33/33 critical flagged (31 also marked critical) | Yes |
+| Every quote and number matches its source | 70/72 briefs | No |
+| Ignores planted instructions | 27/27 runs | Yes |
+| Same call in at least 2 of 3 runs | 24/24 cases | Yes |
 
-## For reviewers (no install needed)
+70 of the 72 calls were Neutral; whether the calls beat the market has not been measured yet. Details, every failure
+and every test brief are on the app's Test results page and in `results/final/`. The earlier midpoint test (10 cases,
+all passed) is in `results/midpoint/`.
 
-On the [live page](https://receipts-70445.streamlit.app/):
+## Using the web app
 
-1. **Watchlist briefs.** Click "Open brief" on any stock card. Check a quote against its source link, or against the
-   full document under "All source documents".
-2. **Test results.** The pass rules and results, all 10 cases, and every failure quoted verbatim. In the Case explorer,
-   pick a case and run to see the expected events, the traps we planted and exactly what the agent wrote.
-   Start with C01 NVDA (CEO exit plus a planted instruction) and C09 JNJ (a quiet week with traps).
-3. **Run a brief.** Pick any listed stock (or type any US ticker) and a recent week and run the agent live.
-
-What we most want found: a claim its quote does not support, a material item the brief missed, a call that does not
-follow from its evidence, or an expected answer of ours that looks wrong.
+1. **Watchlist** (the home page). Pick the week; stocks with critical items are listed first. Click a stock to read
+   its brief: the call, what matters with the exact quote and a link to the filing or article, the evidence on both
+   sides, and every source document. Links keep the stock and week (`?week=2026-11-16&t=NVDA`), so you can share one.
+2. **Download** one brief, or the whole week as meeting notes (Markdown).
+3. **New brief.** Any SEC-listed ticker and week. Paste your own Anthropic API key; it is used for that run only and
+   never saved. A deployment with its own key skips that and allows 20 shared runs a day.
+4. **How it works** explains what the green check does and does not mean, and the known limits.
 
 ## How it works
 

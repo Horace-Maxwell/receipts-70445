@@ -13,6 +13,7 @@ import time
 from datetime import date, timedelta
 
 from . import agent, llm, prompt, verify
+from .assess import assess
 from .collect.edgar import UnknownTicker
 from .companies import TICKER_RE
 from .companies import name as company_name
@@ -180,6 +181,7 @@ def brief_view(brief, meta, items, origin, author):
         "check": {"passed": bool(chk.get("passed")), "attempts": len(attempts),
                   "problems": (attempts[-1].get("problems") if attempts else []) or [],
                   "prompt_version": chk.get("prompt_version")},
+        "monday": {k: v for k, v in assess(brief, meta, items).items() if k != "lean_points"},
         "price_inputs": meta.get("features") or {},
         "packet": {"documents": len(items), "origin": origin, "warnings": meta.get("warnings") or [],
                    "note": _notes(monday).get(ticker) if origin == "stored" else None},
@@ -196,6 +198,9 @@ def to_text(view):
          + ("Source check: every quote and number was found in its source (this does not show that every document was "
           "collected or that numbers are used correctly)." if view['check']['passed'] else
           "Source check FAILED: a quote or number was not found in its source."),
+         f"Monday action: {view['monday']['action']}. {' '.join(view['monday']['action_why'])} "
+         f"Lean: {view['monday']['lean']}; typical 20-day move ±{view['monday']['expected_move_pct']}% "
+         f"({view['monday']['reliability']})",
          "", view["summary"]]
     if view["flags"]:
         L += ["", "Material items:"]

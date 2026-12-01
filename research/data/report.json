@@ -1,0 +1,94 @@
+{
+ "rows": 72014,
+ "tickers": 499,
+ "share_abs_fwd_over_5pct": 0.513,
+ "median_abs_fwd_pct": 5.16,
+ "earnings_drift_follow_week_move": {
+  "n": 5790,
+  "hit": 0.5161,
+  "mean_signed_fwd_pct": 0.216,
+  "sd_pct": 8.43,
+  "weeks": 144,
+  "t_by_week": -0.11
+ },
+ "earnings_drift_big_moves_over_5pct": {
+  "n": 2588,
+  "hit": 0.5162,
+  "mean_signed_fwd_pct": 0.286,
+  "sd_pct": 9.14,
+  "weeks": 140,
+  "t_by_week": 1.9
+ },
+ "earnings_drift_big_moves_over_10pct": {
+  "n": 946,
+  "hit": 0.5042,
+  "mean_signed_fwd_pct": 0.311,
+  "sd_pct": 11.06,
+  "weeks": 123,
+  "t_by_week": 0.84
+ },
+ "reversal_week_no_earnings": {
+  "n": 66214,
+  "hit": 0.4954,
+  "mean_signed_fwd_pct": -0.095,
+  "sd_pct": 9.81,
+  "weeks": 145,
+  "t_by_week": -0.71
+ },
+ "reversal_week_no_earnings_over_5pct": {
+  "n": 10888,
+  "hit": 0.4809,
+  "mean_signed_fwd_pct": -0.394,
+  "sd_pct": 13.1,
+  "weeks": 145,
+  "t_by_week": -1.02
+ },
+ "reversal_month_no_earnings_over_10pct": {
+  "n": 13788,
+  "hit": 0.4967,
+  "mean_signed_fwd_pct": -0.039,
+  "sd_pct": 12.3,
+  "weeks": 145,
+  "t_by_week": -1.71
+ },
+ "momentum_12_1": {
+  "n": 72013,
+  "hit": 0.4845,
+  "mean_signed_fwd_pct": 0.062,
+  "sd_pct": 9.71,
+  "weeks": 145,
+  "t_by_week": 0.62
+ },
+ "momentum_12_1_strong_over_30pct": {
+  "n": 23466,
+  "hit": 0.4794,
+  "mean_signed_fwd_pct": 0.326,
+  "sd_pct": 11.6,
+  "weeks": 145,
+  "t_by_week": 1.92
+ },
+ "exec_change_week_bearish": {
+  "n": 3371,
+  "hit": 0.5251,
+  "mean_signed_fwd_pct": -0.02,
+  "sd_pct": 9.35,
+  "weeks": 145,
+  "t_by_week": 0.15
+ },
+ "exec_change_no_earnings_bearish": {
+  "n": 2938,
+  "hit": 0.5194,
+  "mean_signed_fwd_pct": -0.09,
+  "sd_pct": 9.58,
+  "weeks": 145,
+  "t_by_week": -0.2
+ },
+ "baseline_all_bearish": {
+  "n": 72014,
+  "hit": 0.5257,
+  "mean_signed_fwd_pct": -0.113,
+  "sd_pct": 9.71,
+  "weeks": 145,
+  "t_by_week": -0.59
+ }
+}

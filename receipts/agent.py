@@ -4,13 +4,13 @@ import json
 from . import llm, prompt, verify
 
 
-def run(meta, items, request_id, backend=None):
+def run(meta, items, request_id, backend=None, api_key=None):
     """Return a brief dict. Raises llm.Pending if the relay has not answered yet."""
     attempts = []
     feedback = None
     for attempt in (1, 2):
         rid = f"{request_id}__a{attempt}"
-        raw = llm.complete(rid, prompt.SYSTEM, prompt.render(meta, items, feedback), backend)
+        raw = llm.complete(rid, prompt.SYSTEM, prompt.render(meta, items, feedback), backend, api_key=api_key)
         try:
             brief = llm.parse_json(raw)
             problems = verify.check(brief, items, meta.get("features", {}))

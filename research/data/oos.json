@@ -1,0 +1,20 @@
+{
+ "coef": {
+  "const": -0.132,
+  "earn_move": 0.016,
+  "quiet_move": -0.018,
+  "r21_ex": 0.041,
+  "mom_c": 0.019,
+  "vol20": 0.042,
+  "exec": -0.002,
+  "earn": -0.017
+ },
+ "test_rows": 34396,
+ "test_base_rate_outperform": 0.482,
+ "auc": 0.497,
+ "top_decile_hit": 0.514,
+ "top_minus_bottom_decile_pct": 2.5,
+ "top_minus_bottom_t": 1.93,
+ "corr_vol_implied_vs_abs_fwd": 0.264,
+ "share_within_1_sigma": 0.635
+}
