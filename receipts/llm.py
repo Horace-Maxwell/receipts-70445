@@ -29,23 +29,24 @@ def available():
     return bool(os.environ.get("RECEIPTS_ANTHROPIC_API_KEY") or ANTHROPIC_KEY)
 
 
-def complete(request_id, system, user, backend=None):
+def complete(request_id, system, user, backend=None, api_key=None):
+    """api_key: a caller's own key for this one call (the web page's bring-your-own-key runs); never stored."""
     backend = backend or LLM_BACKEND
     if backend == "anthropic":
-        return _anthropic(system, user)
+        return _anthropic(system, user, api_key)
     if backend == "relay":
         return _relay(request_id, system, user)
     raise ValueError(backend)
 
 
-def _anthropic(system, user):
+def _anthropic(system, user, api_key=None):
     """One call to Claude. Defaults: Claude Opus 5.5 at medium effort (adaptive thinking is always on for it).
 
     The server-side fallback re-runs the request on another model if Opus declines it (refusal), so a brief is not
     lost to a false-positive safety decline.
     """
     import anthropic
-    key = os.environ.get("RECEIPTS_ANTHROPIC_API_KEY") or ANTHROPIC_KEY  # read at call time, not import time
+    key = api_key or os.environ.get("RECEIPTS_ANTHROPIC_API_KEY") or ANTHROPIC_KEY  # read at call time, not import time
     if not key:
         raise LLMError("No model key configured: set RECEIPTS_ANTHROPIC_API_KEY.", "no_api_key")
     # The SDK retries 408/409/429/5xx and connection errors itself (max_retries); one brief rarely takes 2 minutes.

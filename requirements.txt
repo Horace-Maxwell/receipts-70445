@@ -1,5 +1,5 @@
 # Streamlit Cloud installs this file. The full project (server, tests) is described in pyproject.toml.
 requests>=2.31
 beautifulsoup4>=4.12
-streamlit>=1.45
+streamlit>=1.50
 anthropic>=2.12,<3
