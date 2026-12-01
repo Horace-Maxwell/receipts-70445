@@ -67,7 +67,7 @@ Every change to the prompt, the source check or the scoring is logged here with 
 - The source check label now says what it checks: "Quotes and numbers found in sources" (page and brief card),
   with a note that it does not show every document was collected or that numbers are used correctly. The MCP tool
   tells the model to describe it that way. verify.py itself is unchanged.
-- Rerun of NVIDIA's week of Nov 16-20 (`briefs/2026-11-23/NVDA.json`, one fresh model session that read only its own
+- Rerun of NVIDIA's week of Nov 16-20 (`briefs/reruns/2026-11-23/NVDA.json`, one fresh model session that read only its own
   request and wrote only its answer): 15 items instead of the 4 in the reviewer's live run; the brief cites the
   earnings release and CFO commentary; the check found every quote and number on the first try; call Neutral at 50
   (the reviewer's run without the release said Bearish at 60). No "insufficient evidence" outcome yet.
