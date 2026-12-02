@@ -64,3 +64,16 @@ def test_position_check_rules():
     assert r["verdict"] == "Within your plan"
     r = position_check(weight_pct=12, move_pct=2.0)   # low-volatility stock: the 10% cap binds
     assert r["size_limit_pct"] == 10.0 and r["verdict"] == "Review for trim"
+
+
+def test_news_reports_count_half_as_much_as_filings():
+    """Five headlines (four good, one bad) are some evidence, not strong: several outlets often cover one event."""
+    items = [{"id": f"B-0{i}", "source": "News (Reuters, via Google News)", "kind": "news", "title": "t"} for i in range(1, 6)]
+    flags = [{"item_id": f"B-0{i}", "direction": "positive", "critical": False, "why": "An order."} for i in range(1, 5)]
+    flags.append({"item_id": "B-05", "direction": "negative", "critical": False, "why": "Layoffs."})
+    v = assess(_brief(flags), {"features": {"excess_return_5d_vs_spy_pct": 2.4, "volatility_20d_annualized_pct": 30.0}},
+               items)
+    assert v["lean"] == "Bullish" and v["lean_strength"] == "some evidence" and v["lean_points"] == 1.5
+    assert v["action"] == "Watch" and "counts half" in v["lean_reasons"][0]["text"]
+    one = assess(_brief(flags[:1]), {"features": {}}, items)
+    assert one["lean"] == "No clear signal"  # one news story is not enough for a lean

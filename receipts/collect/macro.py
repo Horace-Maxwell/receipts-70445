@@ -10,7 +10,7 @@ SERIES = {"DFF": "Effective federal funds rate (%)", "DGS10": "10-year Treasury 
 
 
 def _series(sid):
-    text = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=10)
+    text = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=20)
     rows = [r for r in csv.reader(io.StringIO(text))][1:]
     return [(d, float(v)) for d, v in rows if v not in ("", ".")]
 

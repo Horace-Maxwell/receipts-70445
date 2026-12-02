@@ -134,3 +134,25 @@ def test_watchlist_any_week_offers_to_write_it(monkeypatch):
 def test_other_pages_render(name):
     at = page(name).run()
     assert not at.exception
+
+
+def test_routine_data_gaps_are_one_quiet_line():
+    script = (f"import os, runpy\nos.environ['RECEIPTS_NO_NAV'] = '1'\ng = runpy.run_path({APP!r})\n"
+              "meta = {'warnings': ['SEC EDGAR: no filings by this company in the window.',"
+              " 'FRED: macro snapshot unavailable (FRED did not answer); brief made without it.']}\n"
+              "g['show_gaps'](meta, [{'source': 'News (x)'}])\n"
+              "g['show_gaps']({}, [{'source': 'Yahoo Finance prices'}])\n")
+    at = AppTest.from_string(script, default_timeout=60).run()
+    assert not at.exception
+    assert "Data gaps this week: no SEC filings by the company; no macro snapshot" in md(at)
+    assert len(at.warning) == 1 and "nothing company-specific" in at.warning[0].value
+
+
+def test_week_zip_holds_briefs_and_packets(monkeypatch):
+    import io
+    import runpy
+    import zipfile
+    monkeypatch.setenv("RECEIPTS_NO_NAV", "1")
+    g = runpy.run_path(APP)
+    names = zipfile.ZipFile(io.BytesIO(g["week_zip"](BRIEFS_DIR / "2026-11-16"))).namelist()
+    assert "briefs/2026-11-16/NVDA.json" in names and "briefs/2026-11-16/packets/NVDA/items.jsonl" in names

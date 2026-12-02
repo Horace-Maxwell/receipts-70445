@@ -15,7 +15,8 @@ brief leads with what the tool can show (what happened, how much it matters, how
 says plainly how reliable the lean is.
 
 Evidence used for the lean, with the published basis:
-  - the direction of each material item the brief flagged (critical counts double)
+  - the direction of each material item the brief flagged (critical counts double; a news report counts half as much
+    as a company filing, since it is secondhand and several outlets often cover one event)
   - an earnings week (8-K Item 2.02): follow the week's move vs the S&P 500 if it is 3% or more (earnings-window drift;
     Hou, Xue & Zhang 2020; weaker since 2006, Martineau 2022; 51.6% in our backtest)
   - 8-K items with negative 30-day drift: 1.03 bankruptcy, 2.04 accelerated obligation, 2.05 exit costs,
@@ -47,15 +48,18 @@ def assess(brief, meta, items):
     check_ok = bool((brief.get("_check") or {}).get("passed"))
     company_docs = [it for it in items if it.get("source", "").startswith(("SEC EDGAR", "News"))]
 
+    by_id = {it.get("id"): it for it in items}
     reasons, points = [], 0
     for f in flags:
         d = (f.get("direction") or "").lower()
-        w = 2 if f.get("critical") else 1
+        news = by_id.get(f.get("item_id"), {}).get("source", "").startswith("News")
+        w = (2 if f.get("critical") else 1) / (2 if news else 1)
         sign = 1 if d.startswith("pos") else -1 if d.startswith("neg") else 0
         if sign:
             points += sign * w
-            reasons.append({"sign": sign, "text": ("Critical: " if f.get("critical") else "") + (f.get("why") or ""),
-                            "item_id": f.get("item_id")})
+            reasons.append({"sign": sign, "item_id": f.get("item_id"),
+                            "text": ("Critical: " if f.get("critical") else "") + (f.get("why") or "")
+                                    + (" (A news report: counts half as much as a filing.)" if news else "")})
 
     earnings = _items_in(items, r"Item 2\.02")
     wk = feats.get("excess_return_5d_vs_spy_pct")
@@ -80,7 +84,7 @@ def assess(brief, meta, items):
             break
 
     lean = "Bullish" if points >= 1 else "Bearish" if points <= -1 else "No clear signal"
-    strength = "" if lean == "No clear signal" else ("strong evidence" if abs(points) >= 3 else "some evidence")
+    strength = "" if lean == "No clear signal" else ("strong evidence" if abs(points) >= 2.5 else "some evidence")
 
     vol = feats.get("volatility_20d_annualized_pct")
     move = round(vol * math.sqrt(20 / 252), 1) if isinstance(vol, (int, float)) else None
@@ -115,6 +119,7 @@ def assess(brief, meta, items):
         action = "No change"
         why.append("Nothing material in this week's filings and news.")
 
+    points = round(points, 1)
     return {"action": action, "action_why": why, "lean": lean, "lean_strength": strength, "lean_points": points,
             "lean_reasons": sorted(reasons, key=lambda r: -abs(r["sign"])), "expected_move_pct": move,
             "reliability": RELIABILITY}
