@@ -1,10 +1,25 @@
 [theme]
 base = "light"
-primaryColor = "#1F3A5F"
+primaryColor = "#14171F"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F5F8"
-textColor = "#1B2430"
-font = "sans serif"
+secondaryBackgroundColor = "#F4F5F7"
+textColor = "#14171F"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap, serif"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap, monospace"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseFontSize = 15
+baseRadius = "small"
+buttonRadius = "small"
+borderColor = "#DADDE2"
+showWidgetBorder = true
+linkColor = "#1F3F8F"
+linkUnderline = false
+redTextColor = "#A3341C"
+greenTextColor = "#1E6B45"
+orangeTextColor = "#8A4B08"
+grayTextColor = "#4A505C"
+dataframeHeaderBackgroundColor = "#F4F5F7"
 
 [client]
 toolbarMode = "minimal"
