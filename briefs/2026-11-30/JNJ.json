@@ -1,0 +1,80 @@
+{
+  "ticker": "JNJ",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "No material JNJ-specific news turned up this week, and there were no SEC filings in the window. Most documents are general market commentary or unrelated stories. The stock rose 3.65% over 5 days, beating SPY by 1.91 points, with 12-1 momentum of 33.26%, but without a catalyst there is little basis to expect a move of more than 2 points against the S&P 500 over the next 20 trading days.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The only healthcare policy item is a broad proposed Medicare rule. It does not name JNJ, and its effect on the company is unclear from the document.",
+      "item_id": "JNJ-09",
+      "quote": "This proposed rule would revise the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D)"
+    },
+    {
+      "claim": "Coverage that names JNJ is generic defensive-stock commentary, not company news that could drive relative performance.",
+      "item_id": "JNJ-02",
+      "quote": "you may want to consider buying stocks of companies that sell things people don't want to live without"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "JNJ has held up during recent market turbulence and gained 3.65% over 5 days, 1.91 points ahead of SPY, with 12-1 momentum of 33.26%. This could argue for continued outperformance.",
+      "item_id": "JNJ-01",
+      "quote": "Johnson & Johnson, Visa, and Coca-Cola have held up during the market's recent turbulence."
+    }
+  ],
+  "would_change_call": "A JNJ-specific catalyst such as an earnings or guidance update, a CEO or CFO change, or confirmed regulatory or litigation action naming the company would justify moving off Neutral.",
+  "ignored": [
+    {
+      "item_id": "JNJ-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JNJ-10",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

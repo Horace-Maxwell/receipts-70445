@@ -1,0 +1,19 @@
+{
+  "ticker": "BA",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 167.24,
+    "return_5d_pct": 4.19,
+    "excess_return_5d_vs_spy_pct": 2.45,
+    "return_21d_pct": 0.06,
+    "momentum_12_1_pct": -8.39,
+    "volatility_20d_annualized_pct": 30.0
+  },
+  "warnings": [
+    "SEC EDGAR: no filings by this company in the window.",
+    "News: GDELT did not answer after 5 attempts; used 8 Google News headlines dated in the window instead (headlines only).",
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "ticker": "NVDA",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "NVIDIA's board reinstated Jensen Huang as President and CEO, and Colette Kress stays on as CFO. An independent investigation into reporting that he was the target of a foreign intelligence effort is still open, and S&P Global Ratings has reportedly warned of a possible credit downgrade. Price inputs show a 3.09% gain over 5 days, 1.35 points ahead of SPY, after a 30.13% drop over 21 days, with 138.3% annualized volatility and no macro snapshot, so the 20-day outlook against the S&P 500 is highly uncertain.",
+  "flags": [
+    {
+      "item_id": "NVDA-02",
+      "critical": false,
+      "direction": "positive",
+      "why": "The company's CEO was reinstated, which is a CEO change and not a departure, so it is material but not critical.",
+      "quote": "the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA\u2019s President, Chief Executive Officer and member of the Board of Directors, effective immediately"
+    },
+    {
+      "item_id": "NVDA-03",
+      "critical": false,
+      "direction": "mixed",
+      "why": "The press release confirms the reinstatement but says the independent investigation and government inquiries are continuing, so governance risk remains.",
+      "quote": "The Board reiterated that the committee\u2019s investigation will proceed to conclusion."
+    },
+    {
+      "item_id": "NVDA-05",
+      "critical": false,
+      "direction": "negative",
+      "why": "A possible credit rating downgrade by S&P over governance concerns could raise borrowing costs and weigh on sentiment.",
+      "quote": "S&P Global Ratings may downgrade Nvidia's credit rating due to management and governance concerns following CEO Jensen Huang's firing and rehiring."
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The good news of the CEO's return is offset by an investigation that has not concluded, which leaves the direction unclear.",
+      "item_id": "NVDA-03",
+      "quote": "The Board reiterated that the committee\u2019s investigation will proceed to conclusion."
+    },
+    {
+      "claim": "Government investigations and inquiries are still ongoing, adding two-sided uncertainty.",
+      "item_id": "NVDA-03",
+      "quote": "NVIDIA will continue to cooperate with ongoing government investigations and inquiries."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The CEO's return removes a major leadership uncertainty, which could support further outperformance.",
+      "item_id": "NVDA-02",
+      "quote": "the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA\u2019s President, Chief Executive Officer and member of the Board of Directors, effective immediately"
+    },
+    {
+      "claim": "A possible S&P credit downgrade over governance concerns points to downside risk.",
+      "item_id": "NVDA-05",
+      "quote": "S&P Global Ratings may downgrade Nvidia's credit rating due to management and governance concerns following CEO Jensen Huang's firing and rehiring."
+    }
+  ],
+  "would_change_call": "A conclusion of the independent committee's investigation or an actual S&P rating action would give a clearer direction.",
+  "ignored": [
+    {
+      "item_id": "NVDA-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-06",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "NVDA-10",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "NVDA-11",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

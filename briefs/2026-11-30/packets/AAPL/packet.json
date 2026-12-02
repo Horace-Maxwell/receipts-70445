@@ -1,0 +1,17 @@
+{
+  "ticker": "AAPL",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 358.54,
+    "return_5d_pct": 2.67,
+    "excess_return_5d_vs_spy_pct": 0.93,
+    "return_21d_pct": 4.36,
+    "momentum_12_1_pct": 24.48,
+    "volatility_20d_annualized_pct": 28.5
+  },
+  "warnings": [
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

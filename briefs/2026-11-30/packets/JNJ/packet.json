@@ -1,0 +1,18 @@
+{
+  "ticker": "JNJ",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 275.51,
+    "return_5d_pct": 3.65,
+    "excess_return_5d_vs_spy_pct": 1.91,
+    "return_21d_pct": 2.16,
+    "momentum_12_1_pct": 33.26,
+    "volatility_20d_annualized_pct": 26.3
+  },
+  "warnings": [
+    "SEC EDGAR: no filings by this company in the window.",
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

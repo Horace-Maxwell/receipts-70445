@@ -1,0 +1,17 @@
+{
+  "ticker": "MSFT",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 492.85,
+    "return_5d_pct": -1.09,
+    "excess_return_5d_vs_spy_pct": -2.83,
+    "return_21d_pct": -7.01,
+    "momentum_12_1_pct": 12.03,
+    "volatility_20d_annualized_pct": 39.0
+  },
+  "warnings": [
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

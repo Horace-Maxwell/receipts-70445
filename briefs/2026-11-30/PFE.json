@@ -1,0 +1,96 @@
+{
+  "ticker": "PFE",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "None of last week's documents is a Pfizer-specific material event, and there were no SEC filings by the company in the window. Coverage was industry-wide: other companies' deals and trials, Medicare drug-pricing items that name other firms' drugs, and COVID vaccine safety stories that do not name Pfizer. The stock rose 3.56% for the week, beating the S&P 500 by 1.82 points, but is down 1.74% over 21 days, so the price data give no clear signal either way.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "Merger news in the packet concerns other companies, Sanofi buying Insmed, not Pfizer.",
+      "item_id": "PFE-01",
+      "quote": "The French firm will shell out $41 billion for Insmed to offset Dupixent patent losses"
+    },
+    {
+      "claim": "The Medicare rule published in the window is a broad proposal covering Medicare Advantage and Part D, not an action aimed at Pfizer.",
+      "item_id": "PFE-09",
+      "quote": "This proposed rule would revise the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D)"
+    },
+    {
+      "claim": "The Medicare price-cut news names other companies' drugs, not Pfizer's.",
+      "item_id": "PFE-03",
+      "quote": "including Gilead\u2019s HIV treatment Biktarvy and Eli Lilly\u2019s diabetes drug Trulicity"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Medicare's negotiated prices cut spending on the selected drugs by 45%, a sign of continuing industry-wide pricing pressure that could weigh on large drugmakers.",
+      "item_id": "PFE-03",
+      "quote": "will cut costs by 45% compared with recent annual spending on those medicines"
+    },
+    {
+      "claim": "Several items raise COVID vaccine safety questions, which could affect sentiment toward vaccine makers, although none of them names Pfizer.",
+      "item_id": "PFE-04",
+      "quote": "3 Young Women May Have Died From COVID - 19 Vaccines, FDA Investigation Finds"
+    }
+  ],
+  "would_change_call": "A Pfizer-specific earnings or guidance update, an executive change, or a regulatory action that names Pfizer's products would change the call.",
+  "ignored": [
+    {
+      "item_id": "PFE-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "PFE-10",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "evidence_for[1].claim: numbers ['2028'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

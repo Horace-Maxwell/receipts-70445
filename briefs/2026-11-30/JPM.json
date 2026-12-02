@@ -1,0 +1,125 @@
+{
+  "ticker": "JPM",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "Last week's packet holds no material company-specific news for JPM: the SEC filings are routine structured-note offerings, and the news covers ETFs, other institutions or general market topics. The stock rose 0.86% over the 5 days but trailed the S&P 500 by 0.88 points, and it is down 4.82% over 21 days. With little information and no macro snapshot, the call defaults to Neutral at low confidence.",
+  "flags": [],
+  "evidence_for": [
+    {
+      "claim": "The company's SEC filings in the window were routine structured-product offerings, not material events.",
+      "item_id": "JPM-09",
+      "quote": "428 more routine 424B2 filings between 2026-11-23 and 2026-11-27, not listed one by one."
+    },
+    {
+      "claim": "JPM-branded news in the window concerned an ETF product, not the company's earnings, management or capital structure.",
+      "item_id": "JPM-13",
+      "quote": "JPMorgan Income ETF Paid 5. 7 % Over the Past Year"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Bank outage fears were in the news, which could weigh on bank stocks broadly, although the item does not name JPM.",
+      "item_id": "JPM-18",
+      "quote": "Bessent Downplays Bank Outage Fears: Think Of It As A  Vaccine"
+    },
+    {
+      "claim": "A breach at the Treasury bureau that collects banks' suspicious activity reports is a sector-level cybersecurity concern, although the item does not name JPM.",
+      "item_id": "JPM-12",
+      "quote": "FinCEN took some systems offline after an intruder gained access to part of the Treasury bureau that collects banks\u2019 suspicious activity reports."
+    }
+  ],
+  "would_change_call": "A verified JPM-specific event, such as a cybersecurity incident at the bank, guidance change, CEO or CFO departure, or major regulatory action, would move the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "JPM-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-10",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-15",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-16",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-17",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-18",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-19",
+      "reason": "routine"
+    },
+    {
+      "item_id": "JPM-20",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

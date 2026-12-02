@@ -37,7 +37,8 @@ def test_describe_week():
 
 
 def test_watchlist_sorted_critical_first():
-    w = service.get_watchlist()
+    assert service.get_watchlist()["brief_date"] == service.stored_weeks()[0]  # default: the latest week on file
+    w = service.get_watchlist(WEEK)
     assert w["brief_date"] == WEEK and len(w["stocks"]) == 10
     assert w["stocks"][0]["ticker"] == "NVDA" and w["stocks"][0]["critical_items"] == 1
 
