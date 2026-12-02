@@ -99,3 +99,23 @@ Every change to the prompt, the source check or the scoring is logged here with 
 - New brief page: company search by name, watchlist shortcuts, week buttons, a stored brief opens without a key,
   and without a key the week's documents and price context are collected for free.
 - Prompt and source check unchanged, so the final test results still describe the model step.
+
+## 2026-12-01 (after the first live week, Nov 23-27)
+- The first full week written on the live site (all 10 watchlist stocks, about nine minutes) showed five problems; fixed:
+  - Lean too strong on headlines alone (Boeing: four order headlines, two possibly the same order, made "Bullish,
+    strong evidence"). A flagged news report now counts half as much as a company filing; one news story is not
+    enough for a lean; "strong evidence" needs 2.5 points. Nov 9-13 week: NVDA stays Discuss / Bearish / strong;
+    MSFT's lean from one news story becomes No clear signal.
+  - Headline: a critical item leads; otherwise the summary's first sentence, unless it is about the inputs or the price
+    rather than the company; otherwise the top item. The summary below no longer repeats it.
+  - Display wording: "packet" reads "this week's documents" and "SPY" reads "the S&P 500" (words only; numbers and
+    quotes untouched).
+  - Routine source gaps (no SEC filings, headlines-only news, no FRED snapshot) are one quiet line instead of up to
+    three warning boxes. "No company documents at all" is still a warning.
+  - The evidence section is labelled as evidence for and against Claude's own call, with the call shown, since the
+    lean above it comes from code.
+- FRED timeout 10 s -> 20 s (it timed out from Streamlit Cloud on every brief). GDELT keeps failing from shared cloud
+  IPs (one request per 5 s per IP); the Google News fallback stays.
+- "Keep this week": a week written on the site can be downloaded as a zip and committed, since the app's disk is wiped
+  on restart.
+- Prompt and source check unchanged.

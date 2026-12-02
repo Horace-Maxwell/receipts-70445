@@ -3,9 +3,12 @@
 Four pages: the weekly watchlist (the default), a new brief for any ticker and week, how it works, and test results.
 """
 import html
+import io
 import json
 import os
+import re
 import threading
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -114,6 +117,7 @@ st.markdown("""
 .rc-bar {height: 6px; background: #E3E5E8; border-radius: 3px;} .rc-bar > div {height: 6px; background: #14171F; border-radius: 3px;}
 .rc-note {font-size: .82rem; color: #4A505C; line-height: 1.5; margin: .55rem 0 0 0;}
 .rc-muted {color: #4A505C; font-size: .88rem; line-height: 1.55;}
+.rc-gaps {color: #4A505C; font-size: .88rem; line-height: 1.5; border-left: 3px solid #8A4B08; padding: .1rem 0 .1rem .7rem; margin: .2rem 0 1rem 0;}
 .rc-why {margin: 0 0 .6rem 0; line-height: 1.55;}
 .rc-price {color: #4A505C; font-size: .85rem; margin: .2rem 0 .8rem 0; line-height: 1.7;}
 .rc-price b {color: #14171F; font-family: 'IBM Plex Mono', monospace; font-weight: 500;}
@@ -223,6 +227,23 @@ def n_critical(b):
     return sum(bool(x.get("critical")) for x in b.get("flags", []))
 
 
+GAP_SHORT = (("SEC EDGAR: no filings", "no SEC filings by the company"),
+             ("News: GDELT did not answer", "news is headlines only (the full-text news source did not answer)"),
+             ("FRED:", "no macro snapshot (FRED did not answer)"))
+
+
+def show_gaps(meta, items, note=None):
+    """Serious gaps as warnings; routine source gaps as one quiet line."""
+    serious, minor = [], []
+    for g in gaps_for(meta, items, note):
+        short = next((v for k, v in GAP_SHORT if g.startswith(k)), None)
+        (minor if short else serious).append(short or g)
+    for g in serious:
+        st.warning(g, icon=":material/report:")
+    if minor:
+        st.markdown(f'<p class="rc-gaps">Data gaps this week: {esc("; ".join(minor))}.</p>', unsafe_allow_html=True)
+
+
 def gaps_for(meta, items, note=None):
     """Plain warnings about what the packet is missing, shown above the brief."""
     out = list(meta.get("warnings") or [])
@@ -251,7 +272,7 @@ def brief_markdown(t, brief, meta, items, note=None):
          f"**Lean vs. S&P 500:** {a['lean']}" + (f" ({a['lean_strength']})" if a["lean_strength"] else "")
          + f" · typical 20-day move {move}  ",
          f"**Source check:** {CHECK_OK if chk.get('passed') else 'a quote or number was not found in its source'}",
-         "", brief.get("summary", "")]
+         "", plain(brief.get("summary", ""))]
     for g in gaps_for(meta, items, note):
         L += ["", f"> Note: {g}"]
     flags = sorted(brief.get("flags", []), key=lambda f: not f.get("critical"))
@@ -337,12 +358,30 @@ def action_note(a, brief, items):
     return "nothing material"
 
 
+def plain(text):
+    """Swap the pipeline's words for the analyst's: "packet" means this week's documents, "SPY" is the S&P 500."""
+    text = re.sub(r"\bthe packet\b", "this week's documents", text or "")
+    text = re.sub(r"\bThe packet\b", "This week's documents", text)
+    text = re.sub(r"\bpacket\b", "documents", text)
+    return re.sub(r"\b(the )?SPY\b", "the S&P 500", text)
+
+
+_META_WORDS = re.compile(r"packet|price input|\bSPY\b|\bthe call\b|confidence|\d+(\.\d+)?%")
+
+
 def headline(brief):
+    """(headline, rest of the summary). A critical item leads; otherwise the summary's first sentence, unless it is
+    about the inputs or the price rather than the company; otherwise the top item; otherwise nothing material."""
     flags = sorted(brief.get("flags", []), key=lambda f: not f.get("critical"))
+    summary = (brief.get("summary") or "").strip()
+    if flags and flags[0].get("critical") and flags[0].get("why"):
+        return flags[0]["why"], summary
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", summary, maxsplit=1)
+    if parts[0] and not _META_WORDS.search(parts[0]) and len(parts[0]) <= 220:
+        return parts[0], (parts[1] if len(parts) > 1 else "")
     if flags and flags[0].get("why"):
-        return flags[0]["why"]
-    s = (brief.get("summary") or "").strip()
-    return s.split(". ")[0].rstrip(".") + "." if s else "Nothing material this week."
+        return flags[0]["why"], summary
+    return "Nothing material in this week's filings and news.", summary
 
 
 def direction_word(f):
@@ -399,7 +438,8 @@ def show_brief(brief, items, meta, note=None, key="b", ticker=None, monday=None)
     wk_cls = "rc-up" if (wk or 0) > 0 else "rc-down" if (wk or 0) < 0 else ""
     act_cls = "rc-warn" if a["action"] == "Check first" else ""
 
-    st.markdown(f'<div class="rc-headline">{esc(headline(brief))}</div>', unsafe_allow_html=True)
+    head, rest = headline(brief)
+    st.markdown(f'<div class="rc-headline">{esc(plain(head))}</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="rc-facts">'
         f'<div><div class="k">Monday</div><div class="v {act_cls}">{esc(a["action"])}</div>'
@@ -413,9 +453,9 @@ def show_brief(brief, items, meta, note=None, key="b", ticker=None, monday=None)
         f'</div><div class="n">vs S&amp;P 500, 2 months in 3</div></div>'
         '</div>', unsafe_allow_html=True)
 
-    st.markdown(f'<p class="rc-summary">{esc(brief.get("summary", ""))}</p>', unsafe_allow_html=True)
-    for g in gaps_for(meta or {}, items, note):
-        st.warning(g, icon=":material/report:")
+    if rest:
+        st.markdown(f'<p class="rc-summary">{esc(plain(rest))}</p>', unsafe_allow_html=True)
+    show_gaps(meta or {}, items, note)
     if not ok:
         for p in (chk.get("attempts") or [{}])[-1].get("problems", []):
             st.error(p, icon=":material/error:")
@@ -447,6 +487,10 @@ def show_brief(brief, items, meta, note=None, key="b", ticker=None, monday=None)
             st.markdown('<ol class="rc-list">' + "".join(
                 item_li("▲" if r["sign"] > 0 else "▼", esc(r["text"]), None, by_id.get(r["item_id"]), r["item_id"])
                 for r in a["lean_reasons"]) + '</ol>', unsafe_allow_html=True)
+            if a["lean"] == "No clear signal":
+                st.markdown(f'<p class="rc-muted">Not enough to lean either way: a lean needs 1 point and this week adds '
+                            f'up to {a["lean_points"]:+g} (a filing counts 1, a news report ½, a critical item double).'
+                            '</p>', unsafe_allow_html=True)
         else:
             st.markdown("No item this week points either way, so the lean is *No clear signal*.")
         price_line(feats)
@@ -455,9 +499,10 @@ def show_brief(brief, items, meta, note=None, key="b", ticker=None, monday=None)
                    + (CHECK_OK.lower() if ok else "a quote or number was not found in its source")
                    + (" after one retry." if len(chk.get("attempts", [])) > 1 else "."))
     ev_for, ev_against = brief.get("evidence_for", []), brief.get("evidence_against", [])
-    with st.expander(f"Evidence for and against the call · {len(ev_for) + len(ev_against)}"):
+    with st.expander(f"Evidence for and against Claude's own call ({brief.get('call')} at {brief.get('confidence')}%) · "
+                     f"{len(ev_for) + len(ev_against)}"):
         c1, c2 = st.columns(2, gap="large")
-        for col, ev, title in ((c1, ev_for, "For"), (c2, ev_against, "Against")):
+        for col, ev, title in ((c1, ev_for, f"Supports {brief.get('call')}"), (c2, ev_against, "Cuts against it")):
             with col:
                 st.markdown(f'<div class="rc-h" style="margin-top:.2rem">{title}</div>', unsafe_allow_html=True)
                 if not ev:
@@ -628,7 +673,23 @@ def page_watchlist():
                            file_name=f"receipts-{t}-{wk.name}.md", mime="text/markdown",
                            width="stretch", key=f"dl_{wk.name}_{t}")
         show_brief(briefs[t], items, meta, notes.get(t), key=f"{wk.name}_{t}", ticker=t, monday=wk.name)
+    with st.expander("Keep this week"):
+        st.markdown('<p class="rc-muted">Weeks written on this site are kept until the app restarts. To keep one for '
+                    'good, download its files and commit them to the repository (unzip at the repository root).</p>',
+                    unsafe_allow_html=True)
+        st.download_button("Download this week's files (.zip)", week_zip(wk), file_name=f"receipts-week-{wk.name}.zip",
+                           mime="application/zip", key=f"zip_{wk.name}")
     footer()
+
+
+def week_zip(wk):
+    """Every file of a stored week (briefs, notes, packets) as a zip, paths relative to the repository root."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(wk.rglob("*")):
+            if f.is_file():
+                z.write(f, f.relative_to(ROOT).as_posix())
+    return buf.getvalue()
 
 
 def write_week(monday):
@@ -646,7 +707,7 @@ def write_week(monday):
     with main:
         st.markdown(f"Receipts can write this week's briefs for all {n} stocks: {', '.join(WATCHLIST)}. "
                     "Claude reads each stock's filings and news, and code checks every quote and number. "
-                    f"It takes about three to six minutes (about $0.10 a stock). Keep this tab open while it runs.")
+                    f"It takes about ten minutes (about $0.10 a stock). Keep this tab open while it runs.")
         go = st.button(f"Write this week's {n} briefs" if has_key else "Add an API key to write briefs",
                        type="primary", disabled=not has_key, key=f"write_{monday}")
     if not go:
@@ -819,8 +880,7 @@ def show_result(x, i):
         show_brief(brief, items, meta, key=f"new_{i}", ticker=x["t"], monday=x["monday"])
     else:
         price_line(meta.get("features") or {})
-        for g in gaps_for(meta, items):
-            st.warning(g, icon=":material/report:")
+        show_gaps(meta, items)
         st.info(f"These are the {len(items)} documents Claude would read. Add an API key and press Write brief "
                 "to get the brief.", icon=":material/key:")
         sources_table(items, None, key=f"new_{i}")
