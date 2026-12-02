@@ -54,6 +54,11 @@ receipts weekly --monday 2026-11-23        # same as: python3 -m receipts.weekly
 
 A ticker that fails (a source down, a model error) is printed as FAILED and skipped; re-run with `--tickers XOM`.
 
+Without a key on your machine, use the web app instead: pick a day in the week on the Watchlist page and press
+*Write this week's 10 briefs* (it uses the deployment's key, or one you paste). Then open *Keep this week*, download
+the zip, unzip it at the repository root, and commit `briefs/<monday>/`. The Nov 23-27 week (`briefs/2026-11-30/`)
+was made this way.
+
 - With `anthropic`: one pass. Briefs land in `briefs/2026-11-23/<TICKER>.json`.
 - With `relay`: the first run collects the packets and writes one prompt per stock to `relay/requests/`.
   Each prompt is answered in a fresh model session and saved as `relay/responses/<same name>.json`.

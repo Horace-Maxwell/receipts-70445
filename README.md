@@ -41,13 +41,19 @@ all passed) is in `results/midpoint/`.
 
 ## Using the web app
 
-1. **Watchlist** (the home page). Pick the week; stocks with critical items are listed first. Click a stock to read
-   its brief: the call, what matters with the exact quote and a link to the filing or article, the evidence on both
-   sides, and every source document. Links keep the stock and week (`?week=2026-11-16&t=NVDA`), so you can share one.
-2. **Download** one brief, or the whole week as meeting notes (Markdown).
-3. **New brief.** Any SEC-listed ticker and week. Paste your own Anthropic API key; it is used for that run only and
+1. **Watchlist** (the home page). Pick any day since 2016 and the page opens that Monday-to-Friday week; chips jump
+   to the weeks on file (Nov 9-13 and Nov 23-27, 2026). Stocks that need the meeting's time are listed first. Click a
+   stock to read its brief: the headline, the Monday action, the lean and the typical month's move, what happened with
+   the exact quote and a link to the filing or article, a check against your own plan, and every source document.
+   Links keep the stock and week (`?week=2026-11-16&t=NVDA`), so you can share one.
+2. **Write a week.** For a week with nothing on file, the page writes all ten watchlist briefs (about ten minutes)
+   with your Anthropic key, or the deployment's key if it has one (ten of its 20 shared runs a day).
+3. **Download** one brief, the whole week as meeting notes (Markdown), or, under *Keep this week*, the week's files as
+   a zip. Weeks written on the site live on the server's disk until the app restarts; unzip the files at the
+   repository root and commit them to keep a week.
+4. **New brief.** Any SEC-listed ticker and week. Paste your own Anthropic API key; it is used for that run only and
    never saved. A deployment with its own key skips that and allows 20 shared runs a day.
-4. **How it works** explains what the green check does and does not mean, and the known limits.
+5. **Method** explains what the green check does and does not mean, and the known limits.
 
 ## How it works
 

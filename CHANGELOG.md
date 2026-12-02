@@ -105,7 +105,8 @@ Every change to the prompt, the source check or the scoring is logged here with 
   - Lean too strong on headlines alone (Boeing: four order headlines, two possibly the same order, made "Bullish,
     strong evidence"). A flagged news report now counts half as much as a company filing; one news story is not
     enough for a lean; "strong evidence" needs 2.5 points. Nov 9-13 week: NVDA stays Discuss / Bearish / strong;
-    MSFT's lean from one news story becomes No clear signal.
+    MSFT's lean from one news story becomes No clear signal. On the 24 final cases (run 1): 8 leans instead of 10;
+    the two dropped (Adobe, Align) had both matched the next month (`python -m research.final_case_leans`).
   - Headline: a critical item leads; otherwise the summary's first sentence, unless it is about the inputs or the price
     rather than the company; otherwise the top item. The summary below no longer repeats it.
   - Display wording: "packet" reads "this week's reading" (singular, so the verbs still agree) and "SPY" reads "the S&P 500" (words only; numbers and
