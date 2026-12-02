@@ -159,3 +159,12 @@ def test_week_zip_holds_briefs_and_packets(monkeypatch):
     g = runpy.run_path(APP)
     names = zipfile.ZipFile(io.BytesIO(g["week_zip"](BRIEFS_DIR / "2026-11-16"))).namelist()
     assert "briefs/2026-11-16/NVDA.json" in names and "briefs/2026-11-16/packets/NVDA/items.jsonl" in names
+
+
+def test_plain_words_keep_the_grammar(monkeypatch):
+    import runpy
+    monkeypatch.setenv("RECEIPTS_NO_NAV", "1")
+    plain = runpy.run_path(APP)["plain"]
+    assert plain("the packet is headlines only") == "this week's reading is headlines only"
+    assert plain("This week's packet is thin.") == "This week's reading is thin."
+    assert plain("1.35 points ahead of SPY, vs the SPY") == "1.35 points ahead of the S&P 500, vs the S&P 500"
