@@ -44,7 +44,7 @@ for env_name, names in SECRET_NAMES.items():
     if val:
         os.environ[env_name] = val.strip()
 
-from receipts import agent, service  # noqa: E402
+from receipts import agent, service, weekly  # noqa: E402
 from receipts.assess import ACTION_ORDER, assess, position_check  # noqa: E402
 from receipts.collect import edgar  # noqa: E402
 from receipts.companies import clean_name  # noqa: E402
@@ -516,18 +516,63 @@ def week_name(p):
         return p.name
 
 
-def page_watchlist():
-    weeks = week_dirs()
-    brand("Weekly briefs for the fund's watchlist. Every claim links to its source.")
-    if not weeks:
-        st.info("No briefs yet. Run `receipts weekly` to make this week's briefs.")
-        return footer()
+def _today():
+    return date.fromisoformat(os.environ["RECEIPTS_TODAY"]) if os.environ.get("RECEIPTS_TODAY") else date.today()
 
+
+def last_full_week_day():
+    """The latest Friday on or before today: the end of the latest week a brief can cover."""
+    t = _today()
+    return t - timedelta(days=(t.weekday() - 4) % 7)
+
+
+def monday_for(day):
+    """Any day -> the brief date: the Monday after that day's Monday-to-Friday week."""
+    return day - timedelta(days=day.weekday()) + timedelta(weeks=1)
+
+
+def short_week(monday):
+    return week_label(*week_window(monday)).rsplit(",", 1)[0]
+
+
+def week_picker(key, default_monday, label="Week"):
+    """Pick any week: a date in it, plus one-click chips for the weeks already on file. Returns the brief Monday (str)."""
+    stored = service.stored_weeks()
+    day_key, chip_key = f"{key}_day", f"{key}_chip"
+    hi, lo = last_full_week_day(), service.EARLIEST_WEEK
+    if day_key not in st.session_state:
+        st.session_state[day_key] = min(max(date.fromisoformat(week_window(default_monday)[0]), lo), hi)
+
+    def from_chip():
+        if st.session_state.get(chip_key):
+            st.session_state[day_key] = date.fromisoformat(week_window(st.session_state[chip_key])[0])
+
+    day = st.date_input(f"{label}: pick any day in it", key=day_key, min_value=lo, max_value=hi, format="MM/DD/YYYY")
+    monday = monday_for(day or hi).isoformat()
+    if stored:
+        st.session_state[chip_key] = monday if monday in stored else None
+        st.pills("Weeks on file", stored[:8], key=chip_key, format_func=short_week, on_change=from_chip)
+    return monday
+
+
+def page_watchlist():
+    brand("Weekly briefs for the fund's watchlist. Every claim links to its source.")
     qp = st.query_params
-    names = [w.name for w in weeks]
-    w0 = names.index(qp["week"]) if qp.get("week") in names else 0
-    top_l, top_r = st.columns([3, 2], vertical_alignment="bottom")
-    wk = top_l.selectbox("Week", weeks, index=w0, format_func=week_name)
+    stored = service.stored_weeks()
+    default = qp.get("week") if qp.get("week") else (stored[0] if stored else monday_for(last_full_week_day()).isoformat())
+    try:
+        date.fromisoformat(default)
+    except ValueError:
+        default = stored[0] if stored else monday_for(last_full_week_day()).isoformat()
+    top_l, top_r = st.columns([3, 2], vertical_alignment="top")
+    with top_l:
+        monday = week_picker("wl", default)
+    wk = ROOT / "briefs" / monday
+    if monday not in stored:
+        st.query_params.update({"week": monday})
+        st.query_params.pop("t", None)
+        write_week(monday)
+        return footer()
     briefs = {f.stem: json.loads(f.read_text()) for f in sorted(wk.glob("*.json")) if f.stem != "notes"}
     notes = json.loads((wk / "notes.json").read_text()) if (wk / "notes.json").exists() else {}
     packets = {t: load(wk / "packets" / t) for t in briefs}
@@ -536,8 +581,10 @@ def page_watchlist():
                                           -abs(views[t]["lean_points"]), -n_critical(briefs[t]), t))
     sheet = f"# Receipts · {week_name(wk)}\n\n{DISCLAIMER}\n\n" + "\n".join(
         brief_markdown(t, briefs[t], *packets[t], notes.get(t)) for t in order)
-    top_r.download_button("Download meeting notes", sheet, file_name=f"receipts-{wk.name}.md",
-                          mime="text/markdown", type="primary", width="stretch")
+    with top_r:
+        st.markdown('<div style="height:1.85rem"></div>', unsafe_allow_html=True)
+        st.download_button("Download meeting notes", sheet, file_name=f"receipts-{wk.name}.md",
+                           mime="text/markdown", type="primary", width="stretch")
 
     acts = [v["action"] for v in views.values()]
 
@@ -584,22 +631,63 @@ def page_watchlist():
     footer()
 
 
+def write_week(monday):
+    """A week with no watchlist briefs on file: write all of them with the visitor's (or the site's) key."""
+    n = len(WATCHLIST)
+    st.markdown(f'<div class="rc-agenda">No watchlist briefs on file for the week of '
+                f'<b>{esc(week_label(*week_window(monday)))}</b> yet.</div>', unsafe_allow_html=True)
+    main, aside = st.columns([3, 2], gap="large")
+    with aside:
+        user_key = key_box()
+        if SERVER_KEY:
+            st.markdown(f'<p class="rc-muted">This site pays for up to {DAILY_SERVER_RUNS} new briefs a day across all '
+                        'visitors.</p>', unsafe_allow_html=True)
+    has_key = bool(SERVER_KEY or user_key)
+    with main:
+        st.markdown(f"Receipts can write this week's briefs for all {n} stocks: {', '.join(WATCHLIST)}. "
+                    "Claude reads each stock's filings and news, and code checks every quote and number. "
+                    f"It takes about three to six minutes (about $0.10 a stock). Keep this tab open while it runs.")
+        go = st.button(f"Write this week's {n} briefs" if has_key else "Add an API key to write briefs",
+                       type="primary", disabled=not has_key, key=f"write_{monday}")
+    if not go:
+        return
+    if SERVER_KEY and not user_key and not _take_server_run(n):
+        return st.error("Today's shared runs are used up. Add your own API key or try tomorrow.",
+                        icon=":material/hourglass_empty:")
+    done = []
+    with st.status(f"Writing {n} briefs for the week of {short_week(monday)}…", expanded=True) as status:
+        bar = st.progress(0.0)
+
+        def on_done(t, err):
+            done.append(t)
+            bar.progress(len(done) / n, text=f"{len(done)} of {n} done")
+            st.write(f"{t}: " + ("brief written and checked" if not err else f"failed ({err})"))
+        res = weekly.run_week(monday, WATCHLIST, backend="anthropic", api_key=user_key or None, workers=3,
+                              on_done=on_done)
+        ok = len(res["written"])
+        status.update(label=f"{ok} of {n} briefs written", state="complete" if ok == n else "error", expanded=ok < n)
+    if ok:
+        st.query_params.update({"week": monday})
+        st.rerun()
+    st.error("No brief could be written. Check the API key and try again.", icon=":material/error:")
+
+
 # ---------------------------------------------------------------- page: new brief
 @st.cache_resource
 def _server_runs():
     return {"day": None, "n": 0, "lock": threading.Lock()}
 
 
-def _take_server_run():
+def _take_server_run(n=1):
     """A daily cap on runs that use the deployment's own key, shared by every visitor (a page reload cannot reset it)."""
     c = _server_runs()
     with c["lock"]:
         today = date.today().isoformat()
         if c["day"] != today:
             c["day"], c["n"] = today, 0
-        if c["n"] >= DAILY_SERVER_RUNS:
+        if c["n"] + n > DAILY_SERVER_RUNS:
             return False
-        c["n"] += 1
+        c["n"] += n
         return True
 
 
@@ -615,13 +703,6 @@ def company_options():
     for t in list(WATCHLIST) + list(COMPANIES):
         opts.setdefault(t, company(t))
     return opts
-
-
-def recent_mondays(n=4):
-    """The Mondays after the last n complete Monday-to-Friday weeks (a brief is dated the Monday after its week)."""
-    today = date.fromisoformat(os.environ["RECEIPTS_TODAY"]) if os.environ.get("RECEIPTS_TODAY") else date.today()
-    this_monday = today - timedelta(days=today.weekday())
-    return [this_monday - timedelta(weeks=k) for k in range(n)]
 
 
 def _pick_watch():
@@ -665,20 +746,11 @@ def page_new_brief():
                     'file open at once.</p>', unsafe_allow_html=True)
         ticker = st.selectbox("Company", list(opts), index=None, key="nb_ticker", placeholder="Search by name or ticker",
                               format_func=lambda t: f"{t} · {opts.get(t, '')}", accept_new_options=True)
-        mondays = recent_mondays()
-        labels = {m: week_label(*week_window(m.isoformat())) for m in mondays}
-        EARLIER = "Earlier"
-        wk = st.segmented_control("Week", list(mondays) + [EARLIER], default=mondays[0], key="nb_week",
-                                  format_func=lambda m: m if m == EARLIER else labels[m].rsplit(",", 1)[0])
-        if wk == EARLIER:
-            day = st.date_input("Any day in that week", value=mondays[0] - timedelta(weeks=4),
-                                max_value=mondays[0] - timedelta(days=3), min_value=date(2020, 1, 1))
-            wk = day - timedelta(days=day.weekday()) + timedelta(weeks=1)
-        monday = wk or mondays[0]
+        monday = date.fromisoformat(week_picker("nb", monday_for(last_full_week_day()).isoformat()))
         stored = bool(ticker) and service._stored_brief(str(ticker).upper(), monday.isoformat()) is not None
         go = st.button("Open brief" if stored else "Write brief" if has_key else "Get the week's documents",
                        type="primary", disabled=not ticker)
-        st.markdown('<p class="rc-muted">' + (f"Covers {esc(labels.get(monday) or week_label(*week_window(monday.isoformat())))}. "
+        st.markdown('<p class="rc-muted">' + (f"Covers {esc(week_label(*week_window(monday.isoformat())))}. "
                     if ticker else "") + ("Already on file, no key needed." if stored else
                     "Claude reads the week's filings and news and code checks every quote and number." if has_key else
                     "Add an API key to have Claude write the brief.") + "</p>", unsafe_allow_html=True)
