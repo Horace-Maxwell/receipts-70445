@@ -359,10 +359,11 @@ def action_note(a, brief, items):
 
 
 def plain(text):
-    """Swap the pipeline's words for the analyst's: "packet" means this week's documents, "SPY" is the S&P 500."""
-    text = re.sub(r"\bthe packet\b", "this week's documents", text or "")
-    text = re.sub(r"\bThe packet\b", "This week's documents", text)
-    text = re.sub(r"\bpacket\b", "documents", text)
+    """Swap the pipeline's words for the analyst's: "packet" is this week's reading, "SPY" is the S&P 500.
+    "Reading" is singular like "packet", so the model's verbs still agree ("the packet is" -> "this week's reading is")."""
+    text = re.sub(r"\bthe packet\b", "this week's reading", text or "")
+    text = re.sub(r"\bThe packet\b", "This week's reading", text)
+    text = re.sub(r"\bpacket\b", "reading", text)
     return re.sub(r"\b(the )?SPY\b", "the S&P 500", text)
 
 
