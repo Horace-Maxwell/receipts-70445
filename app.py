@@ -915,9 +915,10 @@ def page_how():
         "the same way. *Watch*: something material, nothing critical. *No change*: nothing material. *Check first*: the "
         "source check failed or there were no company documents.\n"
         "- **Lean versus the S&P 500.** Bullish or Bearish when the week's evidence points one way: the direction of the "
-        "flagged items (critical ones count double), the move in an earnings week, 8-K filings that have been followed by "
-        "weak returns (impairments, restructuring, bankruptcy), and insider purchases. *No clear signal* when nothing "
-        "points either way.\n"
+        "flagged items (critical ones count double; a news report counts half as much as a company filing, since several "
+        "outlets often cover one event), the move in an earnings week, 8-K filings that have been followed by "
+        "weak returns (impairments, restructuring, bankruptcy), and insider purchases. *No clear signal* when the "
+        "evidence adds up to less than one filing's worth either way.\n"
         "- **Typical 20-day move.** How far a stock this volatile usually ends from the S&P 500 in a month (one standard "
         "deviation from its last 20 days). In our backtest, 63% of months ended inside that range.")
     st.markdown("#### How reliable is the lean?")

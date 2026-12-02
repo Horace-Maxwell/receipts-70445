@@ -64,6 +64,12 @@ insider purchases for the lean, and leaves out reversal, momentum, executive cha
 On the 16 final test cases that can already be scored, its lean was Bullish or Bearish in 6 and right in 4; we had
 seen those outcomes before writing the rules, so this is not evidence of skill.
 
+Dec 1 update: after the first live week, a flagged news report counts half as much as a company filing (Boeing's lean
+was "strong" from four order headlines). On the final cases (run 1) the lean is now Bullish or Bearish in 8 of 24;
+4 can be scored and 2 were right. The two leans that dropped out (Adobe, Align) both had matched the next month, so
+on these few cases the change did not help; it was made for the headline problem, not for the hit rate.
+`python -m research.final_case_leans` prints the table.
+
 ## Follow-up after the professor check-in: what investors and investment firms use (Dec 1, 2026)
 
 The professor suggested asking what algorithms investors and AI at investment firms use. The review is in
