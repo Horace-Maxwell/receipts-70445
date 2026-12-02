@@ -1,0 +1,91 @@
+{
+  "ticker": "MSFT",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The main news this week was a major global Microsoft service outage, after which the company declared a \"Code Red\" and is overhauling its systems and crisis response. The other items were generic commentary on Microsoft's cash flow and AI spending, plus a routine shareholder filing. The stock trailed the S&P 500 by 2.83 points over the week and fell 7.01% over 21 days, but nothing in the packet gives a clear signal for the next 20 trading days.",
+  "flags": [
+    {
+      "item_id": "MSFT-04",
+      "critical": false,
+      "direction": "negative",
+      "why": "A major global service outage that exposed weaknesses in Microsoft's systems and response process could hurt customer confidence in its cloud and productivity services.",
+      "quote": "after a major outage exposed weaknesses in its systems and response process"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The company says it is overhauling its systems and crisis response, which may limit lasting damage from the outage.",
+      "item_id": "MSFT-07",
+      "quote": "The company is overhauling its systems and crisis response to prevent future incidents."
+    },
+    {
+      "claim": "Commentary notes Microsoft funds its AI build-out from cash flow, unlike some peers, which offsets the outage concern.",
+      "item_id": "MSFT-02",
+      "quote": "Microsoft is paying for its build-out and still has money left over."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "The outage exposed weaknesses in Microsoft's systems and response process, a possible negative for the stock.",
+      "item_id": "MSFT-04",
+      "quote": "after a major outage exposed weaknesses in its systems and response process"
+    },
+    {
+      "claim": "Coverage describes the stock as down 13% in a tech sell-off, consistent with weak recent price action (21-day return of -7.01%).",
+      "item_id": "MSFT-02",
+      "quote": "Tech Stock Sell - Off: Down 13 %, Is Microsoft a Buy Now?"
+    }
+  ],
+  "would_change_call": "Confirmed reports of customer losses, contract penalties or regulatory action tied to the outage would point Bearish, while evidence that the outage had no lasting business impact alongside a rebound in relative performance would point Bullish.",
+  "ignored": [
+    {
+      "item_id": "MSFT-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "MSFT-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "MSFT-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "MSFT-05",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "MSFT-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "MSFT-07",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "MSFT-08",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "MSFT-09",
+      "reason": "duplicate"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "flags[0].why: numbers ['365'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "ticker": "XOM",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "This week's packet is thin and mostly headlines. The company said Guyana output will top 1 million bpd within weeks, while a $340 million legal loss was reported that may invite further suits; neither came with full text. The stock rose 0.79% over 5 days but trailed the S&P 500 by 0.95 points and is down 11.44% over 21 days, so the information here points to no clear edge either way.",
+  "flags": [
+    {
+      "item_id": "XOM-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "A company-stated production milestone in Guyana could support near-term output and cash-flow expectations.",
+      "quote": "ExxonMobil says Guyana output to top 1 million bpd within weeks"
+    },
+    {
+      "item_id": "XOM-10",
+      "critical": false,
+      "direction": "negative",
+      "why": "A reported adverse legal judgment, framed as opening the door to more claims, is a litigation risk, though only the headline is available.",
+      "quote": "'Exxon Got Walloped': $340 Million Legal Blow Paves The Way For More"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Insider activity was tax withholding tied to awards, not open-market selling, so it gives no directional signal.",
+      "item_id": "XOM-02",
+      "quote": "shares withheld for tax of 42,302 shares at $158.16"
+    },
+    {
+      "claim": "The regulatory item is an industry-wide update to measurement and safety standards, not company-specific action.",
+      "item_id": "XOM-13",
+      "quote": "is incorporating by reference a collection of production measurement industry standards and safety industry standards into its regulations"
+    },
+    {
+      "claim": "Positive and negative material items roughly offset: a production milestone against a reported legal loss.",
+      "item_id": "XOM-10",
+      "quote": "'Exxon Got Walloped': $340 Million Legal Blow Paves The Way For More"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Guyana output reaching a new high could lift production expectations, which would argue for a Bullish lean.",
+      "item_id": "XOM-08",
+      "quote": "ExxonMobil says Guyana output to top 1 million bpd within weeks"
+    },
+    {
+      "claim": "If the legal loss signals a wave of similar cases, liability concerns could weigh on the stock, which would argue for a Bearish lean.",
+      "item_id": "XOM-10",
+      "quote": "$340 Million Legal Blow Paves The Way For More"
+    }
+  ],
+  "would_change_call": "Full text showing that the litigation exposure extends well beyond the $340 million ruling, or company detail that the Guyana ramp exceeds prior guidance, would move the call off Neutral.",
+  "ignored": [
+    {
+      "item_id": "XOM-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-05",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "XOM-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "XOM-13",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

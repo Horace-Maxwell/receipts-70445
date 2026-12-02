@@ -1,0 +1,112 @@
+{
+  "ticker": "BA",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "Last week's headlines were mostly positive for Boeing: several large commercial jet orders from Chinese and Philippine airlines and a $2.82 billion KC-46 tanker order. They were offset by a report that Boeing won't rule out more layoffs. The stock already beat the S&P 500 by 2.45 points over the 5 days, and the packet is headlines only with no SEC filings or macro data, so the call stays Neutral at modest confidence.",
+  "flags": [
+    {
+      "item_id": "BA-01",
+      "critical": false,
+      "direction": "positive",
+      "why": "A 50-jet order described as Boeing's biggest China deal in years adds meaningful commercial backlog.",
+      "quote": "China Southern orders 50 jets in Boeing's biggest China deal in nearly a decade"
+    },
+    {
+      "item_id": "BA-04",
+      "critical": false,
+      "direction": "positive",
+      "why": "A 50-jet, $7.4 billion order from a Chinese airline adds to commercial backlog, though it may overlap with the China Southern order reported a day later.",
+      "quote": "China\u2019s Xiamen Airlines to buy 50 Boeing jets in $7.4 billion deal"
+    },
+    {
+      "item_id": "BA-07",
+      "critical": false,
+      "direction": "positive",
+      "why": "A $2.82 billion defense order for 15 more KC-46 tankers supports the defense segment.",
+      "quote": "Boeing wins $2.82 billion order for 15 more KC-46 tankers"
+    },
+    {
+      "item_id": "BA-08",
+      "critical": false,
+      "direction": "positive",
+      "why": "A finalized widebody order for up to 20 787s adds to commercial backlog.",
+      "quote": "Philippine Airlines finalizes order for up to 20 Boeing 787 Dreamliners"
+    },
+    {
+      "item_id": "BA-03",
+      "critical": false,
+      "direction": "negative",
+      "why": "Possible further layoffs after the December cuts point to continued restructuring, though the headline gives no scale.",
+      "quote": "Boeing won't rule out more layoffs after December cuts"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "Boeing has not ruled out further layoffs, which cuts against a clean positive read of the week's orders.",
+      "item_id": "BA-03",
+      "quote": "Boeing won't rule out more layoffs after December cuts"
+    },
+    {
+      "claim": "The two China orders were reported a day apart and may describe overlapping demand, so the new backlog could be smaller than the headlines suggest.",
+      "item_id": "BA-04",
+      "quote": "China\u2019s Xiamen Airlines to buy 50 Boeing jets in $7.4 billion deal"
+    },
+    {
+      "claim": "The Philippine order is for up to 20 jets, so part of it may be options rather than firm orders.",
+      "item_id": "BA-08",
+      "quote": "Philippine Airlines finalizes order for up to 20 Boeing 787 Dreamliners"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "A 50-jet China order described as the biggest in nearly a decade is a strong positive demand signal.",
+      "item_id": "BA-01",
+      "quote": "China Southern orders 50 jets in Boeing's biggest China deal in nearly a decade"
+    },
+    {
+      "claim": "A $2.82 billion KC-46 tanker order adds defense revenue visibility.",
+      "item_id": "BA-07",
+      "quote": "Boeing wins $2.82 billion order for 15 more KC-46 tankers"
+    }
+  ],
+  "would_change_call": "Confirmation that the China orders are separate and firm, or more large orders without new layoff details, would push the call toward Bullish, while a large announced layoff or restructuring charge would push it toward Bearish.",
+  "ignored": [
+    {
+      "item_id": "BA-06",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "BA-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "BA-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "BA-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "BA-10",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": [
+          "flags[0].why: numbers ['04'] not in the cited quote or price inputs"
+        ]
+      },
+      {
+        "attempt": 2,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

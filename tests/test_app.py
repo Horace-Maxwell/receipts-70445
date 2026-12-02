@@ -25,7 +25,9 @@ def md(at):
 
 def test_watchlist_opens_on_critical_stock(monkeypatch):
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
-    at = AppTest.from_file(APP, default_timeout=60).run()
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["week"] = "2026-11-16"
+    at.run()
     assert not at.exception
     assert at.radio[0].value == "NVDA"           # critical items sort first
     assert "Bearish" in md(at) and "Nvidia" in md(at)
@@ -35,6 +37,7 @@ def test_watchlist_opens_on_critical_stock(monkeypatch):
 
 def test_link_opens_a_stock_and_the_list_switches(monkeypatch):
     at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["week"] = "2026-11-16"
     at.query_params["t"] = "WMT"
     at.run()
     assert not at.exception and at.radio[0].value == "WMT"
@@ -56,8 +59,8 @@ def test_meeting_notes_cover_every_stock(monkeypatch):
 
 @pytest.fixture
 def new_page(monkeypatch):
-    """The New brief page on a fixed date (Dec 1, 2026: the latest full week is Nov 23-27)."""
-    monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-01")
+    """The New brief page on a fixed date (Dec 8, 2026: the default week, Nov 30-Dec 4, is not on file)."""
+    monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-08")
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
     from receipts import service
     real = service.packet_for

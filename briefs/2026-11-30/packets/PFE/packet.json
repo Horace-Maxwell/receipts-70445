@@ -1,0 +1,18 @@
+{
+  "ticker": "PFE",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 28.52,
+    "return_5d_pct": 3.56,
+    "excess_return_5d_vs_spy_pct": 1.82,
+    "return_21d_pct": -1.74,
+    "momentum_12_1_pct": 20.41,
+    "volatility_20d_annualized_pct": 26.1
+  },
+  "warnings": [
+    "SEC EDGAR: no filings by this company in the window.",
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

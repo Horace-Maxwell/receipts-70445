@@ -1,0 +1,117 @@
+{
+  "ticker": "AMZN",
+  "call": "Neutral",
+  "confidence": 50,
+  "summary": "The only material item this week is Amazon's acquisition of key assets of AI startup Decart, at a reported $7.5B. Coverage frames the deal as a way to strengthen Amazon's Trainium AI chips, but the price is only reported and the packet does not show how investors reacted. The rest of the packet is routine insider filings, Black Friday deal coverage and sector commentary, and the macro snapshot was unavailable, so there is little basis for a strong view either way.",
+  "flags": [
+    {
+      "item_id": "AMZN-10",
+      "critical": false,
+      "direction": "mixed",
+      "why": "An acquisition of AI startup assets is an M&A event that could matter for Amazon's AI chip strategy, but the price is only 'reported' and the packet shows no market reaction.",
+      "quote": "Amazon acquires key assets of AI startup Decart for reported $7.5B - SiliconANGLE"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The CEO's Form 4 shows small open-market sales, such as 3,197 shares at $255.98, right after an option exercise, which looks routine rather than like a directional signal.",
+      "item_id": "AMZN-01",
+      "quote": "open-market sale of 3,197 shares at $255.98"
+    },
+    {
+      "claim": "The headline gives the $7.5B deal price as 'reported' rather than confirmed, which limits how much weight the acquisition can carry.",
+      "item_id": "AMZN-10",
+      "quote": "Amazon acquires key assets of AI startup Decart for reported $7.5B - SiliconANGLE"
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Coverage describes the $7.5 billion Decart deal as a way to improve Trainium chip performance and reduce reliance on Nvidia, which could be read positively.",
+      "item_id": "AMZN-11",
+      "quote": "Amazon's $7.5 billion Decart deal aims to boost the performance of its Trainium AI chips and reduce dependence on Nvidia hardware."
+    },
+    {
+      "claim": "Sector commentary notes a continued slide in AI infrastructure stocks, a possible headwind given that the stock trailed the S&P 500 by 3.0 points over the last 5 days.",
+      "item_id": "AMZN-14",
+      "quote": "AI infrastructure stocks continue their slide, but Anthropic closes higher"
+    }
+  ],
+  "would_change_call": "Company confirmation of the Decart deal terms with financial impact, or a clear continuation of the AI infrastructure selloff into AMZN, would justify moving off Neutral.",
+  "ignored": [
+    {
+      "item_id": "AMZN-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-05",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-08",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-11",
+      "reason": "duplicate"
+    },
+    {
+      "item_id": "AMZN-12",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-13",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-14",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-15",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-16",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AMZN-17",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

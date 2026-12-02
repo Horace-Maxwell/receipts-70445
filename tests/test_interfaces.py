@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from mcp.shared.memory import create_connected_server_and_client_session as connect
 
+from receipts import service
 from receipts.server.api import app, limiter
 from receipts.server.mcp_app import MCP_APP_MIME, WIDGET_URI, build_server
 
@@ -89,7 +90,8 @@ def client():
 
 def test_rest_endpoints(client):
     assert client.get("/healthz").json()["ok"]
-    assert client.get("/api/v1/watchlist").json()["brief_date"] == WEEK
+    assert client.get("/api/v1/watchlist").json()["brief_date"] == service.stored_weeks()[0]  # latest week on file
+    assert client.get(f"/api/v1/watchlist?week={WEEK}").json()["brief_date"] == WEEK
     b = client.get(f"/api/v1/briefs/nvda?week={WEEK}").json()
     assert b["ticker"] == "NVDA" and b["flags"]
     r = client.get("/api/v1/briefs/%3Cx%3E")

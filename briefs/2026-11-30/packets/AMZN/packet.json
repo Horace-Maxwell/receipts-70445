@@ -1,0 +1,17 @@
+{
+  "ticker": "AMZN",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 254.12,
+    "return_5d_pct": -1.26,
+    "excess_return_5d_vs_spy_pct": -3.0,
+    "return_21d_pct": -0.19,
+    "momentum_12_1_pct": 10.85,
+    "volatility_20d_annualized_pct": 46.5
+  },
+  "warnings": [
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}

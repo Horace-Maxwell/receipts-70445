@@ -1,0 +1,97 @@
+{
+  "ticker": "AAPL",
+  "call": "Neutral",
+  "confidence": 60,
+  "summary": "The only material item this week is a reported OpenAI countersuit accusing Apple of trade secret theft and threatening suppliers. Its size and likely outcome are unclear. Other signals point in both directions: Apple led China smartphone sales during Double 11, momentum is positive (12-1 momentum 24.48%, 5-day excess return vs SPY 0.93%), and the rest of the packet is routine filings, product leaks and generic commentary. The macro snapshot was unavailable, so this brief was made without it.",
+  "flags": [
+    {
+      "item_id": "AAPL-10",
+      "critical": false,
+      "direction": "negative",
+      "why": "A countersuit from OpenAI alleging trade secret theft and supplier threats is major litigation that could weigh on sentiment, though its scale and timeline are not stated.",
+      "quote": "OpenAI has countersued Apple, accusing the iPhone maker of stealing trade secrets and threatening suppliers working on its upcoming devices"
+    }
+  ],
+  "evidence_for": [
+    {
+      "claim": "The only insider transaction in the packet is a small open-market sale by the general counsel, which gives little directional signal.",
+      "item_id": "AAPL-02",
+      "quote": "open-market sale of 2,398 shares at $347.56"
+    },
+    {
+      "claim": "The China sales lead came during a broader slump in smartphone demand, which tempers how much it signals for overall results.",
+      "item_id": "AAPL-06",
+      "quote": "Apple led smartphone sales in China during this year\u2019s Double 11 shopping festival, despite a broader slump in smartphone demand."
+    }
+  ],
+  "evidence_against": [
+    {
+      "claim": "Leading China smartphone sales during a major shopping festival is a positive demand signal that could tilt the stock above the S&P 500.",
+      "item_id": "AAPL-06",
+      "quote": "Apple claims six of China 10 bestselling smartphones during Single Day"
+    },
+    {
+      "claim": "The OpenAI countersuit adds legal risk that could tilt the stock below the S&P 500 if it escalates.",
+      "item_id": "AAPL-10",
+      "quote": "OpenAI countersues Apple, alleging trade secret theft and supplier threats"
+    }
+  ],
+  "would_change_call": "Concrete details on the damages sought or the supplier impact in the OpenAI countersuit, or company-reported data confirming stronger holiday-quarter iPhone demand, would shift the call away from Neutral.",
+  "ignored": [
+    {
+      "item_id": "AAPL-01",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-02",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-03",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-04",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-05",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "AAPL-06",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-07",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-08",
+      "reason": "rumor"
+    },
+    {
+      "item_id": "AAPL-09",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-11",
+      "reason": "routine"
+    },
+    {
+      "item_id": "AAPL-12",
+      "reason": "routine"
+    }
+  ],
+  "suspicious_items": [],
+  "_check": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "problems": []
+      }
+    ],
+    "prompt_version": "v1.1 (2026-11-27)"
+  }
+}

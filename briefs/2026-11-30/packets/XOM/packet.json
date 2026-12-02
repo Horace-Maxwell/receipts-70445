@@ -1,0 +1,18 @@
+{
+  "ticker": "XOM",
+  "window_start": "2026-11-23",
+  "window_end": "2026-11-27",
+  "features": {
+    "as_of": "2026-11-27",
+    "last_close": 160.18,
+    "return_5d_pct": 0.79,
+    "excess_return_5d_vs_spy_pct": -0.95,
+    "return_21d_pct": -11.44,
+    "momentum_12_1_pct": 62.14,
+    "volatility_20d_annualized_pct": 31.3
+  },
+  "warnings": [
+    "News: GDELT did not answer after 5 attempts; used 8 Google News headlines dated in the window instead (headlines only).",
+    "FRED: macro snapshot unavailable (FRED did not answer); brief made without it."
+  ]
+}
