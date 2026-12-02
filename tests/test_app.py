@@ -56,7 +56,7 @@ def test_meeting_notes_cover_every_stock(monkeypatch):
 
 @pytest.fixture
 def new_page(monkeypatch):
-    """The New brief page on a fixed date (Dec 1, 2026: the week buttons are Nov 23-27 back to Nov 2-6)."""
+    """The New brief page on a fixed date (Dec 1, 2026: the latest full week is Nov 23-27)."""
     monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-01")
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
     from receipts import service
@@ -69,7 +69,7 @@ def test_new_brief_opens_a_stored_brief_without_a_key(new_page):
     from datetime import date
     at = new_page.run()
     at.selectbox(key="nb_ticker").set_value("NVDA")
-    at.segmented_control(key="nb_week").set_value(date(2026, 11, 16)).run()
+    at.date_input(key="nb_day").set_value(date(2026, 11, 11)).run()  # any day of Nov 9-13 -> brief date Nov 16
     assert at.button[-1].label == "Open brief"
     at.button[-1].click().run()
     assert not at.exception and "Bearish" in md(at) and "from the watchlist" in md(at)
@@ -102,6 +102,32 @@ def test_new_brief_with_own_key(new_page, monkeypatch):
     assert not at.exception
     assert seen == {"rid": seen["rid"], "n": 10, "key": "sk-test-key", "env": None}
     assert seen["rid"].startswith("live_NVDA_") and "Bearish" in md(at)
+
+
+def test_watchlist_any_week_offers_to_write_it(monkeypatch):
+    """A week with nothing on file: the page offers to write all its briefs, with the visitor's key."""
+    from datetime import date
+    monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-01")
+    monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
+    seen = {}
+
+    def fake_run_week(monday, tickers, backend=None, api_key=None, workers=1, on_done=None):
+        seen.update(monday=monday, n=len(tickers), key=api_key)
+        for t in tickers:
+            on_done(t, None if t != "XOM" else "RuntimeError: SEC down")
+        return {"written": [], "pending": [], "failed": {}}
+    monkeypatch.setattr("receipts.weekly.run_week", fake_run_week)
+    at = page("page_watchlist").run()
+    assert not at.exception and at.radio  # the latest week on file opens first
+    at.date_input(key="wl_day").set_value(date(2025, 3, 5)).run()  # a Wednesday long before any stored brief
+    assert not at.exception and "Mar 3" in md(at) and not at.radio
+    write = [b for b in at.button if b.key == "write_2025-03-10"][0]
+    assert write.disabled  # no key yet
+    at.session_state["user_key"] = "sk-test-key"
+    at.run()
+    [b for b in at.button if b.key == "write_2025-03-10"][0].click().run()
+    assert seen == {"monday": "2025-03-10", "n": 10, "key": "sk-test-key"}
+    assert at.query_params["week"] == "2025-03-10"
 
 
 @pytest.mark.parametrize("name", ["page_how", "page_tests"])

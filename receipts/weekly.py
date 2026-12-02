@@ -8,6 +8,7 @@ import argparse
 import json
 import logging
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from . import agent, llm
 from .config import BRIEFS_DIR, WATCHLIST
@@ -16,28 +17,45 @@ from .packet import build, load
 log = logging.getLogger("receipts.weekly")
 
 
-def run_week(monday, tickers=WATCHLIST, backend=None):
-    """Returns {"written": [...], "pending": [...], "failed": {ticker: error}}."""
+def _one(monday, t, backend, api_key):
+    """Build (or reuse) one ticker's packet and write its brief. Returns the ticker."""
     wk = BRIEFS_DIR / monday
+    pdir = wk / "packets" / t
+    if not (pdir / "items.jsonl").exists():
+        meta, items = build(pdir, t, monday)
+        log.info("%s: %d items%s", t, len(items), f" ({len(meta.get('warnings', []))} warnings)"
+                 if meta.get("warnings") else "")
+    meta, items = load(pdir)
+    brief = agent.run(meta, items, f"weekly__{monday}__{t}", backend, api_key=api_key)
+    (wk / f"{t}.json").write_text(json.dumps(brief, indent=2))
+    return t
+
+
+def run_week(monday, tickers=WATCHLIST, backend=None, api_key=None, workers=1, on_done=None):
+    """Returns {"written": [...], "pending": [...], "failed": {ticker: error}}.
+
+    workers > 1 runs tickers in parallel (requests to each host are still spaced by receipts.http).
+    on_done(ticker, error_or_None) is called from the calling thread as each ticker finishes.
+    """
     out = {"written": [], "pending": [], "failed": {}}
-    for t in tickers:
-        pdir = wk / "packets" / t
+
+    def record(t, fut):
         try:
-            if not (pdir / "items.jsonl").exists():
-                meta, items = build(pdir, t, monday)
-                log.info("%s: %d items%s", t, len(items), f" ({len(meta.get('warnings', []))} warnings)"
-                         if meta.get("warnings") else "")
-            meta, items = load(pdir)
-            brief = agent.run(meta, items, f"weekly__{monday}__{t}", backend)
+            out["written"].append(fut.result())
+            err = None
         except llm.Pending as p:
             out["pending"].append(str(p))
-            continue
+            err = "waiting for the relay"
         except Exception as e:  # noqa: BLE001 - one bad ticker must not stop the week
             log.error("%s failed: %s: %s", t, type(e).__name__, e)
-            out["failed"][t] = f"{type(e).__name__}: {e}"
-            continue
-        (wk / f"{t}.json").write_text(json.dumps(brief, indent=2))
-        out["written"].append(t)
+            err = out["failed"][t] = f"{type(e).__name__}: {e}"
+        if on_done:
+            on_done(t, err)
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        futs = {pool.submit(_one, monday, t, backend, api_key): t for t in tickers}
+        for fut in as_completed(futs):
+            record(futs[fut], fut)
     return out
 
 
