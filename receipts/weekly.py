@@ -17,8 +17,11 @@ from .packet import build, load
 log = logging.getLogger("receipts.weekly")
 
 
-def _one(monday, t, backend, api_key):
-    """Build (or reuse) one ticker's packet and write its brief. Returns the ticker."""
+def write_one(monday, t, backend=None, api_key=None):
+    """Build (or reuse) one ticker's packet and write its brief into briefs/<monday>/. Returns the ticker.
+
+    Any SEC-listed ticker works; the week's folder then holds it beside the watchlist stocks.
+    """
     wk = BRIEFS_DIR / monday
     pdir = wk / "packets" / t
     if not (pdir / "items.jsonl").exists():
@@ -53,7 +56,7 @@ def run_week(monday, tickers=WATCHLIST, backend=None, api_key=None, workers=1, o
             on_done(t, err)
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        futs = {pool.submit(_one, monday, t, backend, api_key): t for t in tickers}
+        futs = {pool.submit(write_one, monday, t, backend, api_key): t for t in tickers}
         for fut in as_completed(futs):
             record(futs[fut], fut)
     return out

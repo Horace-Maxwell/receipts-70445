@@ -1,6 +1,5 @@
-"""The web app's pages render without errors, and a new brief uses the visitor's own key for that run only."""
+"""The web app's pages render, the watchlist can be edited, and missing briefs are written with the visitor's key."""
 import json
-import os
 
 import pytest
 
@@ -23,13 +22,17 @@ def md(at):
     return " ".join(m.value for m in at.markdown)
 
 
+def stocks(at):
+    return [r for r in at.radio if r.key.startswith("pick_")][0]
+
+
 def test_watchlist_opens_on_critical_stock(monkeypatch):
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
     at = AppTest.from_file(APP, default_timeout=60)
     at.query_params["week"] = "2026-11-16"
     at.run()
     assert not at.exception
-    assert at.radio[0].value == "NVDA"           # critical items sort first
+    assert stocks(at).value == "NVDA"           # critical items sort first
     assert "Bearish" in md(at) and "Nvidia" in md(at)
     assert at.query_params["t"] == "NVDA"
     assert "Peer Feedback" not in md(at) and "Canvas" not in md(at)
@@ -40,9 +43,9 @@ def test_link_opens_a_stock_and_the_list_switches(monkeypatch):
     at.query_params["week"] = "2026-11-16"
     at.query_params["t"] = "WMT"
     at.run()
-    assert not at.exception and at.radio[0].value == "WMT"
+    assert not at.exception and stocks(at).value == "WMT"
     assert "Walmart" in md(at)
-    at.radio[0].set_value("AAPL").run()
+    stocks(at).set_value("AAPL").run()
     assert not at.exception and "Apple" in md(at) and at.query_params["t"] == "AAPL"
 
 
@@ -57,58 +60,41 @@ def test_meeting_notes_cover_every_stock(monkeypatch):
     assert text.startswith("## NVDA · Nvidia") and "CRITICAL" in text and "sec.gov" in text
 
 
-@pytest.fixture
-def new_page(monkeypatch):
-    """The New brief page on a fixed date (Dec 8, 2026: the default week, Nov 30-Dec 4, is not on file)."""
-    monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-08")
+def test_added_stock_shows_as_not_written_and_writes_with_own_key(monkeypatch):
+    """Any SEC ticker can join the list; a missing brief is written for that one stock with the visitor's key."""
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
-    from receipts import service
-    real = service.packet_for
-    monkeypatch.setattr(service, "packet_for", lambda t, m, **k: real(t, "2026-11-16", collect=False))
-    return page("page_new_brief")
-
-
-def test_new_brief_opens_a_stored_brief_without_a_key(new_page):
-    from datetime import date
-    at = new_page.run()
-    at.selectbox(key="nb_ticker").set_value("NVDA")
-    at.date_input(key="nb_day").set_value(date(2026, 11, 11)).run()  # any day of Nov 9-13 -> brief date Nov 16
-    assert at.button[-1].label == "Open brief"
-    at.button[-1].click().run()
-    assert not at.exception and "Bearish" in md(at) and "from the watchlist" in md(at)
-
-
-def test_new_brief_without_a_key_gives_the_documents(new_page, monkeypatch):
-    monkeypatch.setattr("receipts.agent.run", lambda *a, **k: pytest.fail("no key, so no model call"))
-    at = new_page.run()
-    at.selectbox(key="nb_ticker").set_value("NVDA").run()
-    assert at.button[-1].label == "Get the week's documents"
-    at.button[-1].click().run()
-    assert not at.exception
-    assert any("documents Claude would read" in i.value for i in at.info)
-
-
-def test_new_brief_with_own_key(new_page, monkeypatch):
-    brief = json.loads((BRIEFS_DIR / "2026-11-16" / "NVDA.json").read_text())
     seen = {}
-
-    def fake_run(meta, items, rid, backend=None, api_key=None):
-        seen.update(rid=rid, n=len(items), key=api_key, env=os.environ.get("RECEIPTS_ANTHROPIC_API_KEY"))
-        return brief
-    monkeypatch.setattr("receipts.agent.run", fake_run)
-    at = new_page
+    monkeypatch.setattr("receipts.weekly.write_one",
+                        lambda monday, t, backend=None, api_key=None: seen.update(monday=monday, t=t, key=api_key))
+    at = page("page_watchlist")
+    at.query_params["week"] = "2026-11-16"
+    at.query_params["list"] = "NVDA,TSLA"
+    at.query_params["t"] = "TSLA"
+    at.run()
+    assert not at.exception
+    assert len(stocks(at).options) == 2 and stocks(at).value == "TSLA"
+    assert "No brief for" in md(at)
+    assert [b for b in at.button if b.key == "one_2026-11-16_TSLA"][0].disabled  # no key yet
     at.session_state["user_key"] = "sk-test-key"
     at.run()
-    at.selectbox(key="nb_ticker").set_value("NVDA").run()
-    assert at.button[-1].label == "Write brief"
-    at.button[-1].click().run()
-    assert not at.exception
-    assert seen == {"rid": seen["rid"], "n": 10, "key": "sk-test-key", "env": None}
-    assert seen["rid"].startswith("live_NVDA_") and "Bearish" in md(at)
+    [b for b in at.button if b.key == "one_2026-11-16_TSLA"][0].click().run()
+    assert seen == {"monday": "2026-11-16", "t": "TSLA", "key": "sk-test-key"}
+
+
+def test_edit_list_removes_and_resets():
+    at = page("page_watchlist")
+    at.query_params["week"] = "2026-11-16"
+    at.query_params["list"] = "NVDA,WMT"
+    at.run()
+    assert not at.exception and at.session_state["my_list"] == ["NVDA", "WMT"]
+    at.multiselect(key="edit_NVDA-WMT").unselect("WMT").run()
+    assert at.session_state["my_list"] == ["NVDA"] and at.query_params["list"] == "NVDA"
+    at.button(key="reset_list").click().run()
+    assert len(at.session_state["my_list"]) == 10 and "list" not in at.query_params
 
 
 def test_watchlist_any_week_offers_to_write_it(monkeypatch):
-    """A week with nothing on file: the page offers to write all its briefs, with the visitor's key."""
+    """A week with nothing on file: every stock shows as not written, and one button writes them all."""
     from datetime import date
     monkeypatch.setenv("RECEIPTS_TODAY", "2026-12-01")
     monkeypatch.delenv("RECEIPTS_ANTHROPIC_API_KEY", raising=False)
@@ -121,11 +107,11 @@ def test_watchlist_any_week_offers_to_write_it(monkeypatch):
         return {"written": [], "pending": [], "failed": {}}
     monkeypatch.setattr("receipts.weekly.run_week", fake_run_week)
     at = page("page_watchlist").run()
-    assert not at.exception and at.radio  # the latest week on file opens first
-    at.date_input(key="wl_day").set_value(date(2025, 3, 5)).run()  # a Wednesday long before any stored brief
-    assert not at.exception and "Mar 3" in md(at) and not at.radio
-    write = [b for b in at.button if b.key == "write_2025-03-10"][0]
-    assert write.disabled  # no key yet
+    assert not at.exception
+    at.date_input(key="wk_day").set_value(date(2025, 3, 5)).run()  # a Wednesday long before any stored brief
+    assert not at.exception and at.session_state["week"] == "2025-03-10"
+    assert "No brief for" in md(at) and "Mar 3" in md(at)
+    assert [b for b in at.button if b.key == "write_2025-03-10"][0].disabled  # no key yet
     at.session_state["user_key"] = "sk-test-key"
     at.run()
     [b for b in at.button if b.key == "write_2025-03-10"][0].click().run()
