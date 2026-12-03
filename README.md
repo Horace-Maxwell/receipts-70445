@@ -41,18 +41,22 @@ all passed) is in `results/midpoint/`.
 
 ## Using the web app
 
-1. **Watchlist** (the home page). Pick any day since 2016 and the page opens that Monday-to-Friday week; chips jump
-   to the weeks on file (Nov 9-13 and Nov 23-27, 2026). Stocks that need the meeting's time are listed first. Click a
-   stock to read its brief: the headline, the Monday action, the lean and the typical month's move, what happened with
+The home page, **Briefs**, has three panes.
+
+1. **Weeks** (left). Each week on file is a folder, with how many of your stocks have a brief in it. *Other week…*
+   opens any Monday-to-Friday week since 2016. Under *Files*: the week's meeting notes (Markdown) and the week's
+   folder as a zip. Weeks written on the site live on the server's disk until the app restarts; unzip the files at
+   the repository root and commit them to keep a week.
+2. **Your watchlist** (middle). It starts as the fund's ten. Add any SEC-listed stock from the search box; remove
+   stocks or put back the ten under *Edit list*. The list is kept in the link (`?list=NVDA,TSLA`), so you can
+   bookmark or share it. Stocks that need the meeting's time come first; stocks with no brief for the week show
+   *Not written*, and one button writes all the missing ones (about a minute and $0.10 a stock) with your Anthropic
+   key, or the deployment's key if it has one (20 shared runs a day).
+3. **The brief** (right): the headline, the Monday action, the lean and the typical month's move, what happened with
    the exact quote and a link to the filing or article, a check against your own plan, and every source document.
-   Links keep the stock and week (`?week=2026-11-16&t=NVDA`), so you can share one.
-2. **Write a week.** For a week with nothing on file, the page writes all ten watchlist briefs (about ten minutes)
-   with your Anthropic key, or the deployment's key if it has one (ten of its 20 shared runs a day).
-3. **Download** one brief, the whole week as meeting notes (Markdown), or, under *Keep this week*, the week's files as
-   a zip. Weeks written on the site live on the server's disk until the app restarts; unzip the files at the
-   repository root and commit them to keep a week.
-4. **New brief.** Any SEC-listed ticker and week. Paste your own Anthropic API key; it is used for that run only and
-   never saved. A deployment with its own key skips that and allows 20 shared runs a day.
+   For a stock with no brief, write just that one, or look at the week's documents first. Links keep the week and
+   stock (`?week=2026-11-16&t=NVDA`).
+4. Your API key is kept in the browser session only, used for your runs, and never saved.
 5. **Method** explains what the green check does and does not mean, and the known limits.
 
 ## How it works

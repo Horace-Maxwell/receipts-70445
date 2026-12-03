@@ -1,6 +1,7 @@
 """Receipts web app.  Run locally with:  streamlit run app.py
 
-Four pages: the weekly watchlist (the default), a new brief for any ticker and week, how it works, and test results.
+Three pages: Briefs (three panes: the weeks as folders, the visitor's own watchlist, and the brief; any stock can be
+added and any missing brief written), Method, and Test results.
 """
 import html
 import io
@@ -47,12 +48,12 @@ for env_name, names in SECRET_NAMES.items():
     if val:
         os.environ[env_name] = val.strip()
 
-from receipts import agent, service, weekly  # noqa: E402
+from receipts import service, weekly  # noqa: E402
 from receipts.assess import ACTION_ORDER, assess, position_check  # noqa: E402
 from receipts.collect import edgar  # noqa: E402
 from receipts.companies import clean_name  # noqa: E402
 from receipts.companies import name as company_name  # noqa: E402
-from receipts.config import CASES_DIR, COMPANIES, WATCHLIST  # noqa: E402
+from receipts.config import BRIEFS_DIR, CASES_DIR, COMPANIES, WATCHLIST  # noqa: E402
 from receipts.packet import load, week_window  # noqa: E402
 
 REPO = "https://github.com/Horace-Maxwell/receipts-70445"
@@ -62,12 +63,13 @@ CHECK_OK = "Quotes and numbers found in sources"
 CHECK_NOTE = ("Each quote is word for word in its document and each number is in its quote. This does not show that "
               "every document was collected or that numbers are used correctly.")
 DISCLAIMER = "Research tool. Not investment advice. The analyst makes the call."
+PAGES = {}  # filled by the navigation at the bottom of this file
 
 st.set_page_config(page_title="Receipts", page_icon=":material/receipt_long:", layout="wide")
 
 st.markdown("""
 <style>
-.block-container {padding: 2.4rem 2rem 3rem 2rem; max-width: 1320px;}
+.block-container {padding: 2.4rem 2rem 3rem 2rem; max-width: 1480px;}
 @media (max-width: 640px) {.block-container {padding: 2rem 1rem 2.5rem 1rem;}}
 .rc-mono {font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums;}
 .rc-brand {display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; margin: 0 0 1.1rem 0;}
@@ -115,7 +117,7 @@ st.markdown("""
 .rc-ranks td.p {text-align: right; padding-right: 0; width: 24%; white-space: nowrap; color: #4A505C;}
 .rc-ranks td.p b {font-family: 'IBM Plex Mono', monospace; color: #14171F; font-weight: 500;}
 .rc-bar {height: 6px; background: #E3E5E8; border-radius: 3px;} .rc-bar > div {height: 6px; background: #14171F; border-radius: 3px;}
-.rc-note {font-size: .82rem; color: #4A505C; line-height: 1.5; margin: .55rem 0 0 0;}
+[data-testid="stMarkdownContainer"] p.rc-note, .rc-note {font-size: .82rem; color: #4A505C; line-height: 1.5; margin: .55rem 0 0 0;}
 .rc-muted {color: #4A505C; font-size: .88rem; line-height: 1.55;}
 .rc-gaps {color: #4A505C; font-size: .88rem; line-height: 1.5; border-left: 3px solid #8A4B08; padding: .1rem 0 .1rem .7rem; margin: .2rem 0 1rem 0;}
 .rc-why {margin: 0 0 .6rem 0; line-height: 1.55;}
@@ -158,6 +160,36 @@ st.markdown("""
 .st-key-stocklist label p > strong:first-child {font-family: 'IBM Plex Mono', monospace; width: 3.3rem; flex: none;}
 .st-key-stocklist label p > span:last-child {margin-left: auto; font-family: 'IBM Plex Mono', monospace;
                                             font-variant-numeric: tabular-nums;}
+/* three panes: folders, list, brief */
+.rc-k {font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: #4A505C; font-weight: 600;
+       margin: 0 0 .35rem .1rem;}
+.rc-pane-title {font-family: 'Source Serif 4', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: #14171F;}
+.st-key-pane_folders, .st-key-pane_files {background: #FAFBFC; padding: 1rem .75rem; border-radius: 8px;}
+.st-key-pane_folders {border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: .2rem;}
+.st-key-pane_files {border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -1rem;}
+.st-key-pane_files {gap: .25rem;}
+.st-key-pane_files .stDownloadButton button {padding-left: .25rem; justify-content: flex-start;}
+.st-key-pane_list {border-right: 1px solid #DADDE2; padding-right: 1rem;}
+@media (max-width: 640px) {.st-key-pane_list {border-right: 0; padding-right: 0;}}
+.st-key-weeklist [role="radiogroup"] {gap: 2px; width: 100%;}
+.st-key-weeklist [data-testid="stElementContainer"], .st-key-weeklist .stRadio,
+.st-key-weeklist [role="radiogroup"] > div {width: 100% !important;}
+.st-key-weeklist [role="radiogroup"] > label, .st-key-weeklist [data-testid="stRadioOption"] {
+    width: 100%; margin: 0; padding: .55rem .55rem; border-radius: 6px; cursor: pointer; box-sizing: border-box;}
+.st-key-weeklist [role="radiogroup"] > label:hover, .st-key-weeklist [data-testid="stRadioOption"]:hover {background: #F0F2F5;}
+.st-key-weeklist [role="radiogroup"] > label:has(input:checked),
+.st-key-weeklist [data-testid="stRadioOption"][data-selected="true"] {background: #EEF1F6;}
+.st-key-weeklist [role="radiogroup"] > label:has(input:checked) p {font-weight: 600;}
+.st-key-weeklist [role="radiogroup"] > label > div:first-child {display: none;}
+.st-key-weeklist [data-testid="stRadioOption"] > div > div:first-child:not([data-testid]) {display: none;}
+.st-key-weeklist label > div, .st-key-weeklist [data-testid="stMarkdownContainer"] {width: 100%;}
+.st-key-weeklist label p {display: flex; align-items: baseline; gap: .5rem; width: 100%; font-size: .88rem; white-space: nowrap;}
+.st-key-weeklist label p::before {content: ""; flex: none; width: 15px; height: 12px; align-self: center;
+    background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='none' stroke='%234A505C' stroke-width='2'%3E%3Cpath d='M2 4a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");}
+.st-key-weeklist label p > span:last-child {margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: .78rem;}
+/* empty state for a stock with no brief yet */
+.rc-empty {border: 1px dashed #C9CDD4; border-radius: 6px; padding: 1.1rem 1.2rem; margin: 1.1rem 0 1rem 0; background: #FAFBFC;}
+.rc-empty p {margin: 0 0 .35rem 0; font-size: 1.05rem;} .rc-empty p.rc-muted {font-size: .9rem; margin: 0;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -549,19 +581,6 @@ def footer():
 
 
 # ---------------------------------------------------------------- page: watchlist
-def week_dirs():
-    bdir = ROOT / "briefs"
-    return [bdir / w for w in service.stored_weeks()]
-
-
-def week_name(p):
-    try:
-        m = json.loads(next((p / "packets").glob("*/packet.json")).read_text())
-        return f"Week of {week_label(m['window_start'], m['window_end'])}"
-    except Exception:
-        return p.name
-
-
 def _today():
     return date.fromisoformat(os.environ["RECEIPTS_TODAY"]) if os.environ.get("RECEIPTS_TODAY") else date.today()
 
@@ -581,106 +600,326 @@ def short_week(monday):
     return week_label(*week_window(monday)).rsplit(",", 1)[0]
 
 
-def week_picker(key, default_monday, label="Week"):
-    """Pick any week: a date in it, plus one-click chips for the weeks already on file. Returns the brief Monday (str)."""
+# ---------------------------------------------------------------- the visitor's watchlist
+MAX_LIST = 30
+
+
+def _clean_list(tickers):
+    out = []
+    for t in tickers:
+        try:
+            t = service.normalize_ticker(t)
+        except service.ServiceError:
+            continue
+        if t not in out:
+            out.append(t)
+    return out[:MAX_LIST]
+
+
+def my_list():
+    """The visitor's watchlist. Starts as the fund's ten; any change is kept in the link (?list=...)."""
+    if "my_list" not in st.session_state:
+        raw = st.query_params.get("list")
+        st.session_state["my_list"] = _clean_list(raw.split(",")) if raw is not None else list(WATCHLIST)
+    return st.session_state["my_list"]
+
+
+def save_list(lst):
+    st.session_state["my_list"] = list(lst)
+    if list(lst) == list(WATCHLIST):
+        st.query_params.pop("list", None)
+    else:
+        st.query_params["list"] = ",".join(lst)
+
+
+def _add_stock():
+    pick = st.session_state.get("add_pick")
+    st.session_state["add_pick"] = None
+    if not pick:
+        return
+    try:
+        t = service.normalize_ticker(str(pick))
+    except service.ServiceError as e:
+        st.session_state["add_msg"] = e.message
+        return
+    lst = my_list()
+    if t not in lst:
+        if len(lst) >= MAX_LIST:
+            st.session_state["add_msg"] = f"A list holds up to {MAX_LIST} stocks. Remove one first."
+            return
+        save_list(lst + [t])
+    st.query_params["t"] = t
+
+
+def _edit_list(key):
+    save_list(st.session_state.get(key) or [])
+
+
+def _add_one(t):
+    lst = my_list()
+    if t not in lst and len(lst) < MAX_LIST:
+        save_list(lst + [t])
+
+
+def stock_header(t, sub):
+    st.markdown(f'<div class="rc-head"><span class="tk">{esc(t)}</span><span class="nm">{esc(company(t))}</span></div>'
+                f'<div class="rc-sub">{sub}</div>', unsafe_allow_html=True)
+
+
+def week_packet(t, monday):
+    """(meta, items) stored with a brief, or None."""
+    try:
+        meta, items, _ = service.packet_for(t, monday, collect=False)
+        return meta, items
+    except service.ServiceError:
+        return None
+
+
+# ---------------------------------------------------------------- page: briefs (home), three panes
+def week_count(monday, lst):
+    return sum((BRIEFS_DIR / monday / f"{t}.json").exists() for t in lst)
+
+
+def folders_pane(default_monday, lst):
+    """Pane 1: the weeks as folders (with how many of the list's briefs each holds) and another week from a calendar."""
+    ss = st.session_state
     stored = service.stored_weeks()
-    day_key, chip_key = f"{key}_day", f"{key}_chip"
     hi, lo = last_full_week_day(), service.EARLIEST_WEEK
-    if day_key not in st.session_state:
-        st.session_state[day_key] = min(max(date.fromisoformat(week_window(default_monday)[0]), lo), hi)
+    if "week" not in ss:
+        ss["week"] = default_monday
+    cur = ss["week"]
+    opts = sorted(set(stored[:8]) | {cur}, reverse=True)
 
-    def from_chip():
-        if st.session_state.get(chip_key):
-            st.session_state[day_key] = date.fromisoformat(week_window(st.session_state[chip_key])[0])
+    def from_day():
+        if ss.get("wk_day"):
+            ss["week"] = monday_for(ss["wk_day"]).isoformat()
+            ss["wk_n"] = ss.get("wk_n", 0) + 1  # redraw the folder list on the new week
 
-    day = st.date_input(f"{label}: pick any day in it", key=day_key, min_value=lo, max_value=hi, format="MM/DD/YYYY")
-    monday = monday_for(day or hi).isoformat()
-    if stored:
-        st.session_state[chip_key] = monday if monday in stored else None
-        st.pills("Weeks on file", stored[:8], key=chip_key, format_func=short_week, on_change=from_chip)
-    return monday
+    n = len(lst)
+    st.markdown('<div class="rc-k">Weeks</div>', unsafe_allow_html=True)
+    with st.container(key="weeklist"):
+        pick = st.radio("Week", opts, index=opts.index(cur), label_visibility="collapsed",
+                        key=f"wkf_{'-'.join(opts)}_{ss.get('wk_n', 0)}",
+                        format_func=lambda m: f"{short_week(m)} :gray[{week_count(m, lst)}/{n}]")
+    ss["week"] = pick
+    with st.popover("Other week…", icon=":material/calendar_month:", width="stretch"):
+        st.date_input("Pick any day in the week", key="wk_day", min_value=lo, max_value=hi, format="MM/DD/YYYY",
+                      value=min(max(date.fromisoformat(week_window(pick)[0]), lo), hi), on_change=from_day)
+        st.caption(f"Any week since {lo:%b %Y}. A brief covers Monday to Friday and is read the next Monday.")
+    return pick
 
 
 def page_watchlist():
-    brand("Weekly briefs for the fund's watchlist. Every claim links to its source.")
     qp = st.query_params
+    lst = my_list()
     stored = service.stored_weeks()
-    default = qp.get("week") if qp.get("week") else (stored[0] if stored else monday_for(last_full_week_day()).isoformat())
+    latest = stored[0] if stored else monday_for(last_full_week_day()).isoformat()
+    default = qp.get("week") or latest
     try:
-        date.fromisoformat(default)
+        default = monday_for(date.fromisoformat(default) - timedelta(days=7)).isoformat()  # any date -> its Monday
     except ValueError:
-        default = stored[0] if stored else monday_for(last_full_week_day()).isoformat()
-    top_l, top_r = st.columns([3, 2], vertical_alignment="top")
-    with top_l:
-        monday = week_picker("wl", default)
-    wk = ROOT / "briefs" / monday
-    if monday not in stored:
-        st.query_params.update({"week": monday})
-        st.query_params.pop("t", None)
-        write_week(monday)
-        return footer()
-    briefs = {f.stem: json.loads(f.read_text()) for f in sorted(wk.glob("*.json")) if f.stem != "notes"}
-    notes = json.loads((wk / "notes.json").read_text()) if (wk / "notes.json").exists() else {}
-    packets = {t: load(wk / "packets" / t) for t in briefs}
+        default = latest
+    brand("Weekly briefs for your watchlist. Every claim links to its source.")
+
+    p1, p2, p3 = st.columns([0.95, 1.4, 3.65], gap="medium")
+    with p1, st.container(key="pane_folders"):
+        monday = folders_pane(default, lst)
+    wk = BRIEFS_DIR / monday
+    notes = service._notes(monday)
+
+    briefs, packets = {}, {}
+    for t in lst:
+        b = service._stored_brief(t, monday)
+        p = week_packet(t, monday) if b else None
+        if b and p:
+            briefs[t], packets[t] = b, p
     views = {t: assess(briefs[t], *packets[t]) for t in briefs}
-    order = sorted(briefs, key=lambda t: (ACTION_ORDER[views[t]["action"]] if views[t]["action"] != "Check first" else 1.5,
-                                          -abs(views[t]["lean_points"]), -n_critical(briefs[t]), t))
-    sheet = f"# Receipts · {week_name(wk)}\n\n{DISCLAIMER}\n\n" + "\n".join(
-        brief_markdown(t, briefs[t], *packets[t], notes.get(t)) for t in order)
-    with top_r:
-        st.markdown('<div style="height:1.85rem"></div>', unsafe_allow_html=True)
-        st.download_button("Download meeting notes", sheet, file_name=f"receipts-{wk.name}.md",
-                           mime="text/markdown", type="primary", width="stretch")
+    written = sorted(briefs, key=lambda t: (ACTION_ORDER[views[t]["action"]] if views[t]["action"] != "Check first"
+                                            else 1.5, -abs(views[t]["lean_points"]), -n_critical(briefs[t]), t))
+    missing = [t for t in lst if t not in briefs]
+    order = written + missing
+    sheet = f"# Receipts · Week of {week_label(*week_window(monday))}\n\n{DISCLAIMER}\n\n" + "\n".join(
+        brief_markdown(t, briefs[t], *packets[t], notes.get(t)) for t in written)
 
-    acts = [v["action"] for v in views.values()]
+    with p1, st.container(key="pane_files"):
+        st.markdown('<div class="rc-k" style="margin-top:1.4rem">Files</div>', unsafe_allow_html=True)
+        st.download_button("Meeting notes", sheet, file_name=f"receipts-{monday}.md", mime="text/markdown",
+                           disabled=not written, icon=":material/description:", type="tertiary",
+                           key=f"notes_{monday}")
+        st.download_button("This week (.zip)", week_zip(wk) if wk.exists() else b"", disabled=not wk.exists(),
+                           file_name=f"receipts-week-{monday}.zip", mime="application/zip", type="tertiary",
+                           icon=":material/folder_zip:", key=f"zip_{monday}")
+        st.markdown('<p class="rc-note">Weeks written on this site stay until the app restarts. To keep one, download '
+                    'its zip and commit it (unzip at the repository root).</p>', unsafe_allow_html=True)
 
-    def n_of(a, one, many):
-        k = acts.count(a)
-        return f"{k} {one if k == 1 else many}"
-    mon = date.fromisoformat(wk.name)
-    st.markdown(f'<div class="rc-agenda">For the meeting on Monday, {mon:%B} {mon.day}: '
-                f'<b>{n_of("Discuss", "stock to discuss", "stocks to discuss")}</b>, {acts.count("Watch")} to watch, '
-                f'{acts.count("No change")} unchanged'
-                + (f', {n_of("Check first", "to check before the meeting", "to check before the meeting")}'
-                   if acts.count("Check first") else "") + '.</div>', unsafe_allow_html=True)
-
-    def label(t):
-        v = views[t]
-        act = {"Discuss": ":red[**Discuss**]", "Check first": ":orange[**Check first**]",
-               "No change": ":gray[No change]"}.get(v["action"], v["action"])
-        x = (packets[t][0].get("features") or {}).get("excess_return_5d_vs_spy_pct")
-        mv = ":gray[n/a]" if x is None else f":{'red' if x < 0 else 'green'}[{x:+.1f}%]".replace("-", "−")
-        return f"**{t}** {act} {mv}"
-
-    left, right = st.columns([1.1, 2.6], gap="large")
-    with left:
-        t0 = qp.get("t") if qp.get("t") in order else order[0]
-        with st.container(key="stocklist"):
-            st.markdown('<div class="rc-listhead"><span>Stock</span><span>Monday</span><span>Week</span></div>',
-                        unsafe_allow_html=True)
-            t = st.radio("Stock", order, index=order.index(t0), format_func=label, label_visibility="collapsed",
-                         key=f"pick_{wk.name}")
-    st.query_params.update({"week": wk.name, "t": t})
-    meta, items = packets[t]
-    with right:
-        chk_ok = (briefs[t].get("_check") or {}).get("passed")
-        h1, h2 = st.columns([3, 1.2], vertical_alignment="center")
-        h1.markdown(f'<div class="rc-head"><span class="tk">{esc(t)}</span><span class="nm">{esc(company(t))}</span></div>'
-                    f'<div class="rc-sub">{week_name(wk)} · {len(items)} documents read · '
-                    + ("quotes and numbers found in sources" if chk_ok else
-                       '<span class="rc-warn">a quote or number was not found in its source</span>')
-                    + '</div>', unsafe_allow_html=True)
-        h2.download_button("Download brief", brief_markdown(t, briefs[t], meta, items, notes.get(t)),
-                           file_name=f"receipts-{t}-{wk.name}.md", mime="text/markdown",
-                           width="stretch", key=f"dl_{wk.name}_{t}")
-        show_brief(briefs[t], items, meta, notes.get(t), key=f"{wk.name}_{t}", ticker=t, monday=wk.name)
-    with st.expander("Keep this week"):
-        st.markdown('<p class="rc-muted">Weeks written on this site are kept until the app restarts. To keep one for '
-                    'good, download its files and commit them to the repository (unzip at the repository root).</p>',
+    user_key = st.session_state.get("user_key")
+    has_key = bool(SERVER_KEY or user_key)
+    go_many = False
+    with p2, st.container(key="pane_list"):
+        acts = [views[t]["action"] for t in written]
+        mon = date.fromisoformat(monday)
+        parts = []
+        if written:
+            parts += [f'<b>{acts.count("Discuss")} to discuss</b>', f'{acts.count("Watch")} to watch',
+                      f'{acts.count("No change")} unchanged']
+            if acts.count("Check first"):
+                parts.append(f'{acts.count("Check first")} to check')
+        if missing:
+            parts.append(f'<span class="rc-warn">{len(missing)} not written</span>')
+        st.markdown(f'<div class="rc-pane-title">Your watchlist</div><div class="rc-agenda" style="margin:.2rem 0 .8rem 0">'
+                    f'Meeting {mon:%a}, {mon:%b} {mon.day} · ' + (", ".join(parts) or "no stocks yet") + '</div>',
                     unsafe_allow_html=True)
-        st.download_button("Download this week's files (.zip)", week_zip(wk), file_name=f"receipts-week-{wk.name}.zip",
-                           mime="application/zip", key=f"zip_{wk.name}")
+        opts = company_options()
+        st.selectbox("Add a stock", list(opts), index=None, key="add_pick", on_change=_add_stock,
+                     placeholder="Add a stock: name or ticker", label_visibility="collapsed",
+                     format_func=lambda t: f"{t} · {opts[t]}" if opts.get(t) else t, accept_new_options=True)
+        if st.session_state.get("add_msg"):
+            st.error(st.session_state.pop("add_msg"), icon=":material/error:")
+        want = qp.get("t")
+        off_list = want if (want and want not in order and service._stored_brief(want, monday)) else None
+        t0 = want if want in order else (None if off_list else (order[0] if order else None))
+        t = None
+        if order:
+            def label(x):
+                if x not in briefs:
+                    return f"**{x}** :gray[_Not written_] :gray[–]"
+                v = views[x]
+                act = {"Discuss": ":red[**Discuss**]", "Check first": ":orange[**Check first**]",
+                       "No change": ":gray[No change]"}.get(v["action"], v["action"])
+                r = (packets[x][0].get("features") or {}).get("excess_return_5d_vs_spy_pct")
+                mv = ":gray[n/a]" if r is None else f":{'red' if r < 0 else 'green'}[{r:+.1f}%]".replace("-", "−")
+                return f"**{x}** {act} {mv}"
+            with st.container(key="stocklist"):
+                st.markdown('<div class="rc-listhead"><span>Stock</span><span>Monday</span><span>Week</span></div>',
+                            unsafe_allow_html=True)
+                t = st.radio("Stock", order, index=order.index(t0) if t0 else None, format_func=label,
+                             label_visibility="collapsed", key=f"pick_{monday}_{'-'.join(order)}")
+        else:
+            st.markdown('<p class="rc-muted" style="margin-top:1rem">Your list is empty. Add a stock above, or put '
+                        'back the fund\'s ten.</p>', unsafe_allow_html=True)
+        if missing:
+            n = len(missing)
+            go_many = st.button(f"Write the {n} missing brief{'s' if n > 1 else ''}" if has_key
+                                else "Add an API key to write briefs", type="secondary" if written else "primary",
+                                disabled=not has_key, key=f"write_{monday}", width="stretch",
+                                icon=":material/edit_note:" if has_key else ":material/key:")
+            st.markdown('<p class="rc-note">About a minute and $0.10 a stock. Keep this tab open while it runs.</p>',
+                        unsafe_allow_html=True)
+            key_box()
+            if SERVER_KEY:
+                st.markdown(f'<p class="rc-note">This site pays for up to {DAILY_SERVER_RUNS} new briefs a day across '
+                            'all visitors.</p>', unsafe_allow_html=True)
+        e1, e2 = st.columns([1, 1.4])
+        with e1.popover("Edit list", type="tertiary", icon=":material/edit:"):
+            ek = f"edit_{'-'.join(lst)}"
+            st.multiselect("Stocks on your list", lst, default=lst, key=ek, on_change=_edit_list, args=(ek,),
+                           help="Remove a stock with its ×. Add stocks with the search box above the list.")
+            st.caption(f"Your list is kept in this page's link, so you can bookmark or share it. Up to {MAX_LIST} "
+                       "stocks.")
+        e2.button("Put back the fund's ten", type="tertiary", on_click=save_list, args=(list(WATCHLIST),),
+                  disabled=lst == list(WATCHLIST), key="reset_list")
+
+    t = t or off_list or t0
+    if t:
+        st.query_params.update({"week": monday, "t": t})
+    else:
+        st.query_params.update({"week": monday})
+        qp.pop("t", None)
+    with p3:
+        if go_many:
+            write_many(monday, missing, user_key)
+        elif t and (t in briefs or t == off_list):
+            b = briefs.get(t) or service._stored_brief(t, monday)
+            meta, items = packets.get(t) or week_packet(t, monday)
+            chk_ok = (b.get("_check") or {}).get("passed")
+            h1, h2 = st.columns([3, 1.2], vertical_alignment="center")
+            with h1:
+                stock_header(t, f"Week of {esc(week_label(*week_window(monday)))} · {len(items)} documents read · "
+                             + ("quotes and numbers found in sources" if chk_ok else
+                                '<span class="rc-warn">a quote or number was not found in its source</span>'))
+            h2.download_button("Download brief", brief_markdown(t, b, meta, items, notes.get(t)),
+                               file_name=f"receipts-{t}-{monday}.md", mime="text/markdown", width="stretch",
+                               key=f"dl_{monday}_{t}", icon=":material/download:")
+            if t == off_list:
+                st.button(f"Add {t} to your list", on_click=_add_one, args=(t,), icon=":material/add:",
+                          key=f"addoff_{t}")
+            show_brief(b, items, meta, notes.get(t), key=f"{monday}_{t}", ticker=t, monday=monday)
+        elif t:
+            missing_view(t, monday, user_key, has_key)
     footer()
+
+
+def missing_view(t, monday, user_key, has_key):
+    """A stock on the list with no brief for this week: write it, or look at the week's documents first."""
+    stock_header(t, f"Week of {esc(week_label(*week_window(monday)))} · no brief yet")
+    st.markdown(f'<div class="rc-empty"><p>No brief for {esc(company(t))} for this week yet.</p>'
+                '<p class="rc-muted">Claude reads the week\'s SEC filings and news and writes the brief, then code '
+                'checks every quote and number against its source. One to two minutes, about $0.10.</p></div>',
+                unsafe_allow_html=True)
+    b1, b2, _ = st.columns([1.2, 1.5, 2])
+    write = b1.button("Write brief", type="primary", disabled=not has_key, key=f"one_{monday}_{t}", width="stretch",
+                      icon=":material/edit_note:")
+    docs_key = f"docs_{monday}_{t}"
+    if b2.button("See the documents first", key=f"docsbtn_{monday}_{t}", width="stretch"):
+        st.session_state[docs_key] = True
+    if not has_key:
+        st.markdown('<p class="rc-note">To write briefs, add an Anthropic API key under your list.</p>',
+                    unsafe_allow_html=True)
+    if write:
+        if SERVER_KEY and not user_key and not _take_server_run():
+            return st.error("Today's shared runs are used up. Add your own API key or try tomorrow.",
+                            icon=":material/hourglass_empty:")
+        try:
+            with st.status(f"{t}: collecting the week's documents and writing the brief…", expanded=True) as s:
+                st.write("SEC filings, news and prices, then Claude reads them and code checks the brief.")
+                weekly.write_one(monday, t, backend="anthropic", api_key=user_key or None)
+                s.update(label=f"{t}: brief written and checked", state="complete", expanded=False)
+        except Exception as e:  # noqa: BLE001
+            return st.error(run_error(t, e), icon=":material/error:")
+        st.query_params["t"] = t
+        st.rerun()
+    if st.session_state.get(docs_key):
+        try:
+            with st.spinner("Collecting SEC filings, news and prices…"):
+                meta, items, _ = service.packet_for(t, monday)
+        except service.ServiceError as e:
+            return st.error(e.message + (f" {e.hint}" if e.hint else ""), icon=":material/error:")
+        st.markdown('<div class="rc-h">This week\'s documents</div>', unsafe_allow_html=True)
+        price_line(meta.get("features") or {})
+        show_gaps(meta, items)
+        sources_table(items, None, key=f"miss_{monday}_{t}")
+
+
+def run_error(t, e):
+    name = type(e).__name__
+    if name == "UnknownTicker":
+        return f"{t} is not in SEC EDGAR's company list. Receipts covers US-listed companies that file with the SEC."
+    msg = str(e) if name == "LLMError" else name
+    return f"Could not write the brief for {t}: {msg}. Try again in a minute."
+
+
+def write_many(monday, tickers, user_key):
+    """Write every missing brief on the list for one week, three at a time."""
+    n = len(tickers)
+    if SERVER_KEY and not user_key and not _take_server_run(n):
+        return st.error(f"Today's shared runs cannot cover {n} more briefs. Add your own API key or try tomorrow.",
+                        icon=":material/hourglass_empty:")
+    done = []
+    with st.status(f"Writing {n} briefs for the week of {short_week(monday)}…", expanded=True) as status:
+        bar = st.progress(0.0)
+
+        def on_done(t, err):
+            done.append(t)
+            bar.progress(len(done) / n, text=f"{len(done)} of {n} done")
+            st.write(f"{t}: " + ("brief written and checked" if not err else f"failed ({err})"))
+        res = weekly.run_week(monday, tickers, backend="anthropic", api_key=user_key or None, workers=3,
+                              on_done=on_done)
+        ok = len(res["written"])
+        status.update(label=f"{ok} of {n} briefs written", state="complete" if ok == n else "error", expanded=ok < n)
+    if ok:
+        st.query_params.update({"week": monday})
+        st.rerun()
+    st.error("No brief could be written. Check the API key and try again.", icon=":material/error:")
 
 
 def week_zip(wk):
@@ -693,48 +932,7 @@ def week_zip(wk):
     return buf.getvalue()
 
 
-def write_week(monday):
-    """A week with no watchlist briefs on file: write all of them with the visitor's (or the site's) key."""
-    n = len(WATCHLIST)
-    st.markdown(f'<div class="rc-agenda">No watchlist briefs on file for the week of '
-                f'<b>{esc(week_label(*week_window(monday)))}</b> yet.</div>', unsafe_allow_html=True)
-    main, aside = st.columns([3, 2], gap="large")
-    with aside:
-        user_key = key_box()
-        if SERVER_KEY:
-            st.markdown(f'<p class="rc-muted">This site pays for up to {DAILY_SERVER_RUNS} new briefs a day across all '
-                        'visitors.</p>', unsafe_allow_html=True)
-    has_key = bool(SERVER_KEY or user_key)
-    with main:
-        st.markdown(f"Receipts can write this week's briefs for all {n} stocks: {', '.join(WATCHLIST)}. "
-                    "Claude reads each stock's filings and news, and code checks every quote and number. "
-                    f"It takes about ten minutes (about $0.10 a stock). Keep this tab open while it runs.")
-        go = st.button(f"Write this week's {n} briefs" if has_key else "Add an API key to write briefs",
-                       type="primary", disabled=not has_key, key=f"write_{monday}")
-    if not go:
-        return
-    if SERVER_KEY and not user_key and not _take_server_run(n):
-        return st.error("Today's shared runs are used up. Add your own API key or try tomorrow.",
-                        icon=":material/hourglass_empty:")
-    done = []
-    with st.status(f"Writing {n} briefs for the week of {short_week(monday)}…", expanded=True) as status:
-        bar = st.progress(0.0)
-
-        def on_done(t, err):
-            done.append(t)
-            bar.progress(len(done) / n, text=f"{len(done)} of {n} done")
-            st.write(f"{t}: " + ("brief written and checked" if not err else f"failed ({err})"))
-        res = weekly.run_week(monday, WATCHLIST, backend="anthropic", api_key=user_key or None, workers=3,
-                              on_done=on_done)
-        ok = len(res["written"])
-        status.update(label=f"{ok} of {n} briefs written", state="complete" if ok == n else "error", expanded=ok < n)
-    if ok:
-        st.query_params.update({"week": monday})
-        st.rerun()
-    st.error("No brief could be written. Check the API key and try again.", icon=":material/error:")
-
-
-# ---------------------------------------------------------------- page: new brief
+# ---------------------------------------------------------------- writing briefs: the shared cap and the key
 @st.cache_resource
 def _server_runs():
     return {"day": None, "n": 0, "lock": threading.Lock()}
@@ -767,11 +965,6 @@ def company_options():
     return opts
 
 
-def _pick_watch():
-    if st.session_state.get("nb_pill"):
-        st.session_state["nb_ticker"] = st.session_state["nb_pill"]
-
-
 def key_box():
     """The visitor's own Anthropic key, kept in this browser session only."""
     if SERVER_KEY:
@@ -780,111 +973,9 @@ def key_box():
                       help="Kept in this browser session only, used for your briefs, never saved or logged.")
     if k.strip():
         st.session_state["user_key"] = k.strip()
+    st.markdown('<p class="rc-note"><a href="https://console.anthropic.com/settings/keys" target="_blank">Get a key</a>'
+                '</p>', unsafe_allow_html=True)
     return st.session_state.get("user_key")
-
-
-def page_new_brief():
-    brand("Brief any stock")
-    main, aside = st.columns([3, 2], gap="large")
-    with aside:
-        st.markdown('<div class="rc-aside"><h4>What a brief reads</h4></div>', unsafe_allow_html=True)
-        st.markdown("- SEC filings: 8-K and press release, Form 4, 10-Q, 10-K\n- News from GDELT and Google News\n"
-                    "- Daily prices and the S&P 500")
-        st.markdown('<div class="rc-aside"><h4>For a week not on file</h4></div>', unsafe_allow_html=True)
-        user_key = key_box()
-        if SERVER_KEY:
-            st.markdown(f'<p class="rc-muted">This site pays for up to {DAILY_SERVER_RUNS} new briefs a day across all '
-                        f'visitors. A new brief takes one to two minutes.</p>', unsafe_allow_html=True)
-        else:
-            st.markdown('<p class="rc-muted">Without a key you get the week\'s documents and prices. With a key, Claude '
-                        'writes the brief and code checks every quote (about $0.10 and one to two minutes). '
-                        '<a href="https://console.anthropic.com/settings/keys" target="_blank">Get a key</a>.</p>',
-                        unsafe_allow_html=True)
-    has_key = bool(SERVER_KEY or user_key)
-
-    opts = company_options()
-    with main:
-        st.markdown('<p class="rc-muted" style="margin:-.4rem 0 1.2rem 0">Pick a company and a week. Weeks already on '
-                    'file open at once.</p>', unsafe_allow_html=True)
-        ticker = st.selectbox("Company", list(opts), index=None, key="nb_ticker", placeholder="Search by name or ticker",
-                              format_func=lambda t: f"{t} · {opts.get(t, '')}", accept_new_options=True)
-        monday = date.fromisoformat(week_picker("nb", monday_for(last_full_week_day()).isoformat()))
-        stored = bool(ticker) and service._stored_brief(str(ticker).upper(), monday.isoformat()) is not None
-        go = st.button("Open brief" if stored else "Write brief" if has_key else "Get the week's documents",
-                       type="primary", disabled=not ticker)
-        st.markdown('<p class="rc-muted">' + (f"Covers {esc(week_label(*week_window(monday.isoformat())))}. "
-                    if ticker else "") + ("Already on file, no key needed." if stored else
-                    "Claude reads the week's filings and news and code checks every quote and number." if has_key else
-                    "Add an API key to have Claude write the brief.") + "</p>", unsafe_allow_html=True)
-
-    if go and ticker:
-        run_new(str(ticker).strip().upper(), monday, user_key, has_key)
-
-    mine = st.session_state.get("my_briefs", [])
-    if mine:
-        st.markdown('<div class="rc-h" style="margin-top:2.4rem">Your briefs this session</div>', unsafe_allow_html=True)
-        labels2 = [f"{x['t']} · week of {week_label(x['meta']['window_start'], x['meta']['window_end'])}"
-                   + ("" if x.get("brief") else " · documents only") for x in mine]
-        i = st.selectbox("Result", range(len(mine)), format_func=lambda k: labels2[k], label_visibility="collapsed") \
-            if len(mine) > 1 else 0
-        show_result(mine[i], i)
-    footer()
-
-
-def run_new(t, monday, user_key, has_key):
-    try:
-        t = service.normalize_ticker(t)
-    except service.ServiceError as e:
-        return st.error(e.message, icon=":material/error:")
-    stored = service._stored_brief(t, monday.isoformat())
-    if stored:
-        meta, items, _ = service.packet_for(t, monday.isoformat(), collect=False)
-        entry = {"t": t, "monday": monday.isoformat(), "brief": stored, "meta": meta, "items": items, "stored": True}
-    else:
-        if has_key and SERVER_KEY and not user_key and not _take_server_run():
-            return st.error("Today's shared runs are used up. Add your own API key or try tomorrow.",
-                            icon=":material/hourglass_empty:")
-        try:
-            with st.status(f"{t}: collecting the week's documents…", expanded=True) as status:
-                st.write("SEC filings, news and prices…")
-                meta, items, _ = service.packet_for(t, monday.isoformat())
-                brief = None
-                if has_key:
-                    status.update(label=f"{t}: Claude is reading {len(items)} documents…")
-                    st.write(f"Claude is reading {len(items)} documents and writing the brief…")
-                    brief = agent.run(meta, items, f"live_{t}_{monday}", backend="anthropic", api_key=user_key or None)
-                    st.write("Checked every quote and number against its source.")
-                status.update(label=f"{t}: {'brief' if brief else 'documents'} ready", state="complete", expanded=False)
-        except service.ServiceError as e:
-            return st.error(e.message + (f" {e.hint}" if e.hint else ""), icon=":material/error:")
-        except Exception as e:  # noqa: BLE001
-            msg = str(e) if type(e).__name__ == "LLMError" else type(e).__name__
-            return st.error(f"Could not finish: {msg} Try again in a minute, or pick another week.",
-                            icon=":material/error:")
-        entry = {"t": t, "monday": monday.isoformat(), "brief": brief, "meta": meta, "items": items}
-    mine = st.session_state.setdefault("my_briefs", [])
-    mine[:] = [x for x in mine if not (x["t"] == entry["t"] and x["monday"] == entry["monday"])]
-    mine.insert(0, entry)
-
-
-def show_result(x, i):
-    meta, items, brief = x["meta"], x["items"], x.get("brief")
-    h1, h2 = st.columns([3, 1.3], vertical_alignment="center")
-    h1.markdown(f'<div class="rc-head"><span class="tk">{esc(x["t"])}</span><span class="nm">{esc(company(x["t"]))}</span></div>'
-                f'<div class="rc-sub">Week of {week_label(meta["window_start"], meta["window_end"])} · '
-                f'{len(items)} documents{" · from the watchlist" if x.get("stored") else ""}</div>',
-                unsafe_allow_html=True)
-    if brief:
-        h2.download_button("Download brief", brief_markdown(x["t"], brief, meta, items),
-                           file_name=f"receipts-{x['t']}-{x['monday']}.md", mime="text/markdown",
-                           icon=":material/download:", width="stretch", key=f"dl_new_{i}")
-        show_brief(brief, items, meta, key=f"new_{i}", ticker=x["t"], monday=x["monday"])
-    else:
-        price_line(meta.get("features") or {})
-        show_gaps(meta, items)
-        st.info(f"These are the {len(items)} documents Claude would read. Add an API key and press Write brief "
-                "to get the brief.", icon=":material/key:")
-        sources_table(items, None, key=f"new_{i}")
 
 
 # ---------------------------------------------------------------- page: how it works
@@ -1081,9 +1172,8 @@ def page_tests():
 # ---------------------------------------------------------------- navigation
 # RECEIPTS_NO_NAV=1 lets a test import this file and call one page function (AppTest cannot switch function pages).
 if os.environ.get("RECEIPTS_NO_NAV") != "1":
-    st.navigation([
-        st.Page(page_watchlist, title="Watchlist", url_path="watchlist", default=True),
-        st.Page(page_new_brief, title="New brief", url_path="new"),
-        st.Page(page_how, title="Method", url_path="how"),
-        st.Page(page_tests, title="Test results", url_path="tests"),
-    ], position="top").run()
+    PAGES.update(
+        briefs=st.Page(page_watchlist, title="Briefs", url_path="briefs", default=True),
+        how=st.Page(page_how, title="Method", url_path="how"),
+        tests=st.Page(page_tests, title="Test results", url_path="tests"))
+    st.navigation(list(PAGES.values()), position="top").run()
