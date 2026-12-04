@@ -154,3 +154,15 @@ def test_plain_words_keep_the_grammar(monkeypatch):
     assert plain("the packet is headlines only") == "this week's reading is headlines only"
     assert plain("This week's packet is thin.") == "This week's reading is thin."
     assert plain("1.35 points ahead of SPY, vs the SPY") == "1.35 points ahead of the S&P 500, vs the S&P 500"
+
+
+def test_a_retried_brief_says_why_it_was_sent_back(monkeypatch):
+    """North Star Capital's review (L2): a brief that passed after one retry hid why the first draft failed."""
+    monkeypatch.delenv("RECEIPTS_NO_NAV", raising=False)  # an earlier test's script sets it for the whole process
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["week"] = "2026-11-16"
+    at.query_params["t"] = "WMT"
+    at.run()
+    assert not at.exception
+    sent_back = [c.value for c in at.caption if c.value.startswith("Why the first draft was sent back")]
+    assert sent_back and "numbers ['2']" in sent_back[0]
