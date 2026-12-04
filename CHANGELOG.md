@@ -120,3 +120,7 @@ Every change to the prompt, the source check or the scoring is logged here with 
 - "Keep this week": a week written on the site can be downloaded as a zip and committed, since the app's disk is wiped
   on restart.
 - Prompt and source check unchanged.
+
+## 2026-12-03
+- A brief that passed after one retry now says why the first draft was sent back (the checker's exact messages).
+  North Star Capital's review (L2) found the retry reason was hidden.

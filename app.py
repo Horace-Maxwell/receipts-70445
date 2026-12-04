@@ -531,6 +531,10 @@ def show_brief(brief, items, meta, note=None, key="b", ticker=None, monday=None)
                    f"{brief.get('confidence')}% confidence. Source check: "
                    + (CHECK_OK.lower() if ok else "a quote or number was not found in its source")
                    + (" after one retry." if len(chk.get("attempts", [])) > 1 else "."))
+        first = (chk.get("attempts") or [{}])[0].get("problems") or []
+        if len(chk.get("attempts", [])) > 1 and first:
+            # shown since North Star Capital's review (L2): a retry's reason was hidden
+            st.caption("Why the first draft was sent back: " + "; ".join(first))
     ev_for, ev_against = brief.get("evidence_for", []), brief.get("evidence_against", [])
     with st.expander(f"Evidence for and against Claude's own call ({brief.get('call')} at {brief.get('confidence')}%) · "
                      f"{len(ev_for) + len(ev_against)}"):
